@@ -6,8 +6,8 @@ or --repo PATH):
   concepts/*.md   one concept per file, edges in frontmatter (files starting
                   with "_" are ignored)
   areas.json      {"areas": {id: {"status", "exam", "title"}}}
-  state.json      {"cards", "log", "relearn", "prereq_checks"}; written only
-                  by this script
+  state.json      {"cards", "log", "relearn", "prereq_checks", "pending"};
+                  written only by this script
 
 Global flags (anywhere on the command line):
   --repo PATH     repo root
@@ -17,8 +17,16 @@ Commands:
   status [--json]                      per-area recall summary + suggested area
   queue --area A [--n 15] [--hops 2] [--json]
                                        ordered review queue for one region
-  record ID --kind core|stretch|recognition --result pass|fail
-         [--facet F] [--note TEXT]     apply a review result
+  ask ID --expected SECONDS [--kind K] [--label TEXT]
+                                       start timing a question (one pending)
+  pause / resume                       stop / restart the clock on the pending
+                                       question (breaks)
+  record ID --kind core|stretch|recognition|recall --result pass|fail
+         [--facet F] [--note TEXT] [--seconds S] [--expected E]
+                                       apply a result; timing comes from the
+                                       pending question if not given
+  timing [--area A] [--n 20]           recent timed answers + per-concept
+                                       median time ratio (fluency)
   checked ID                           a prerequisite probe passed
   learned ID [--level 4]               full learning reached level >= 4
   relearn add ID [--reason TEXT] | list | done ID | drop ID
@@ -55,6 +63,9 @@ BOOST_BELOW = 0.95     # prereqs below this recall get a stability boost
 BOOST = 1.10
 CHECK_FRESH_DAYS = 7
 RELEARN_WARN = 10
+FAST_RATIO = 0.5       # answered in <= half the expected time: FSRS Easy on a pass
+SLOW_RATIO = 2.0       # answered in >= twice the expected time: FSRS Hard on a pass
+KINDS = ("core", "stretch", "recognition", "recall")
 STATUS_RANK = {"active": 0, "maintenance": 1, "archived": 2}
 EDGE_KEYS = ("prereqs", "confusable", "shares_idea")
 
@@ -261,7 +272,8 @@ class Repo:
     def _load_state(self) -> dict:
         path = self.root / "state.json"
         data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-        for k, default in (("cards", {}), ("log", []), ("relearn", []), ("prereq_checks", {})):
+        for k, default in (("cards", {}), ("log", []), ("relearn", []), ("prereq_checks", {}),
+                           ("pending", None)):
             data.setdefault(k, default)
         self.state_path = path
         if not path.exists():
@@ -331,9 +343,12 @@ class Repo:
         out.discard(cid)
         return {x for x in out if x in self.concepts}
 
-    def log(self, cid, kind, result, facet=None, note=None):
-        self.state["log"].append({"ts": iso(self.now), "concept": cid, "kind": kind,
-                                  "result": result, "facet": facet, "note": note})
+    def log(self, cid, kind, result, facet=None, note=None, timing=None):
+        entry = {"ts": iso(self.now), "concept": cid, "kind": kind,
+                 "result": result, "facet": facet, "note": note}
+        if timing:
+            entry.update(timing)
+        self.state["log"].append(entry)
 
     def review(self, cid: str, rating: Rating) -> Card:
         card = self.card(cid) or Card()
@@ -507,34 +522,120 @@ def append_miss_note(path: Path, line: str):
     atomic_write_text(path, "\n".join(lines))
 
 
+def _pending_seconds(repo: Repo, pend: dict) -> float:
+    elapsed = (repo.now - parse_now(pend["asked_at"])).total_seconds()
+    paused = float(pend.get("paused_seconds", 0.0))
+    if pend.get("paused_at"):
+        paused += (repo.now - parse_now(pend["paused_at"])).total_seconds()
+    return max(0.0, elapsed - paused)
+
+
+def _timed_rating(result: str, ratio: float | None) -> Rating:
+    if result == "fail":
+        return Rating.Again
+    if ratio is not None and ratio <= FAST_RATIO:
+        return Rating.Easy
+    if ratio is not None and ratio >= SLOW_RATIO:
+        return Rating.Hard
+    return Rating.Good
+
+
+def cmd_ask(repo: Repo, args):
+    c = repo.concept(args.id)
+    if args.expected <= 0:
+        raise LGError("--expected must be positive (seconds)")
+    old = repo.state.get("pending")
+    if old:
+        print(f"note: replacing unrecorded pending question on {old['concept']}")
+    repo.state["pending"] = {"concept": c.id, "kind": args.kind, "expected": float(args.expected),
+                             "label": args.label, "asked_at": iso(repo.now),
+                             "paused_seconds": 0.0, "paused_at": None}
+    repo.save_state()
+    print(f"asked {c.id} ({args.kind or 'kind tbd'}), expected {args.expected:g}s")
+    return 0
+
+
+def cmd_pause(repo: Repo, args, on: bool):
+    pend = repo.state.get("pending")
+    if not pend:
+        raise LGError("no pending question")
+    if on:
+        if pend.get("paused_at"):
+            print("already paused")
+            return 0
+        pend["paused_at"] = iso(repo.now)
+        print(f"paused {pend['concept']}")
+    else:
+        if not pend.get("paused_at"):
+            print("not paused")
+            return 0
+        pend["paused_seconds"] = float(pend.get("paused_seconds", 0.0)) + \
+            (repo.now - parse_now(pend["paused_at"])).total_seconds()
+        pend["paused_at"] = None
+        print(f"resumed {pend['concept']} (paused {pend['paused_seconds']:.0f}s total)")
+    repo.save_state()
+    return 0
+
+
 def cmd_record(repo: Repo, args):
     c = repo.concept(args.id)
     kind, result = args.kind, args.result
     facet = args.facet or ("recognition" if kind == "recognition" else None)
+
+    # ---- timing: explicit flags win, else the pending question for this id
+    seconds, expected = args.seconds, args.expected
+    pend = repo.state.get("pending")
+    if pend and pend.get("concept") == c.id:
+        if seconds is None:
+            seconds = _pending_seconds(repo, pend)
+        if expected is None:
+            expected = pend.get("expected")
+        repo.state["pending"] = None
+    timing, ratio = None, None
+    if seconds is not None and expected:
+        ratio = seconds / float(expected)
+        timing = {"seconds": round(float(seconds), 1), "expected": float(expected),
+                  "ratio": round(ratio, 2)}
+    elif seconds is not None:
+        timing = {"seconds": round(float(seconds), 1)}
+    if kind == "recall" and result == "pass" and ratio is not None and ratio >= SLOW_RATIO \
+            and not args.facet:
+        facet = "fluency"
+    tstr = f" [{timing['seconds']:.0f}s / {timing['expected']:.0f}s = x{timing['ratio']:.2f}]" \
+        if timing and "ratio" in timing else (f" [{timing['seconds']:.0f}s]" if timing else "")
+
     has_card = repo.card(c.id) is not None
-    log_only_case = result == "fail" and kind in ("stretch", "recognition")
-    if not has_card and not log_only_case:
-        raise LGError(f"{c.id} has no card (not learned yet); run `learned {c.id}` after full learning")
+    if not has_card:
+        # still in full learning: log result + timing, never touch FSRS
+        repo.log(c.id, kind, result, facet, args.note, timing)
+        if args.note:
+            tag = f"{kind}, {facet}" if facet else kind
+            append_miss_note(c.path, f"- {repo.now.date().isoformat()} ({tag}): {args.note}")
+        repo.save_state()
+        print(f"{kind} {result}: logged (no card yet){tstr}")
+        return 0
 
     before = repo.recall(c.id)
     rating = None
     if kind == "core":
-        rating = Rating.Good if result == "pass" else Rating.Again
-    elif kind == "recognition" and result == "pass":
-        rating = Rating.Good
+        rating = _timed_rating(result, ratio)
+    elif kind in ("recognition", "recall") and result == "pass":
+        rating = _timed_rating(result, ratio)
     elif kind == "stretch" and result == "pass" and before < DESIRED_RETENTION:
-        rating = Rating.Good
+        rating = _timed_rating(result, ratio)
 
-    repo.log(c.id, kind, result, facet, args.note)
+    repo.log(c.id, kind, result, facet, args.note, timing)
     if rating is not None:
         repo.review(c.id, rating)
-        print(f"{kind} {result}: FSRS {rating.name}")
+        print(f"{kind} {result}: FSRS {rating.name}{tstr}")
     else:
         why = "not due" if kind == "stretch" and result == "pass" else "miss does not reset"
-        print(f"{kind} {result}: logged only ({why})")
+        print(f"{kind} {result}: logged only ({why}){tstr}")
+    if facet == "fluency":
+        print("slow recall: logged under facet 'fluency' (re-deriving rather than recalling?)")
     if result == "pass" and kind in ("core", "recognition"):
         repo.state["prereq_checks"][c.id] = iso(repo.now)
-    if rating == Rating.Good:
+    if rating is not None and rating != Rating.Again:
         boosted = repo.boost_prereqs(c.id)
         if boosted:
             print("prereqs boosted x1.10: " + ", ".join(boosted))
@@ -562,6 +663,36 @@ def cmd_record(repo: Repo, args):
         append_miss_note(c.path, f"- {repo.now.date().isoformat()} ({tag}): {args.note}")
     repo.save_state()
     print(card_line(repo, c.id))
+    return 0
+
+
+def cmd_timing(repo: Repo, args):
+    entries = [e for e in repo.state["log"] if e.get("ratio") is not None or e.get("seconds") is not None]
+    if args.area:
+        entries = [e for e in entries
+                   if e["concept"] in repo.concepts and args.area in repo.concepts[e["concept"]].areas]
+    if not entries:
+        print("no timed answers yet")
+        return 0
+    print("recent timed answers:")
+    for e in entries[-args.n:]:
+        exp = f"{e['expected']:.0f}s" if e.get("expected") else "?"
+        rat = f"x{e['ratio']:.2f}" if e.get("ratio") is not None else ""
+        print(f"  {e['ts'][:16]}  {e['concept']:<32} {e['kind']:<11} {e['result']:<4} "
+              f"{e.get('seconds', 0):>6.0f}s / {exp:>5} {rat}")
+    by = {}
+    for e in entries:
+        if e.get("ratio") is not None and e["result"] == "pass":  # fluency = speed of correct answers
+            by.setdefault(e["concept"], []).append(e["ratio"])
+    if by:
+        print("median time ratio per concept (passes only):")
+        for cid, rs in sorted(by.items(), key=lambda kv: -sorted(kv[1])[len(kv[1]) // 2]):
+            rs = sorted(rs)
+            n = len(rs)
+            med = rs[n // 2] if n % 2 else (rs[n // 2 - 1] + rs[n // 2]) / 2
+            flag = "  re-deriving / not fluent" if med >= SLOW_RATIO else \
+                "  fluent" if med <= FAST_RATIO else ""
+            print(f"  {cid:<32} x{med:.2f} (n={n}){flag}")
     return 0
 
 
@@ -820,10 +951,25 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("record", parents=[common], help="record a review result")
     s.add_argument("id")
-    s.add_argument("--kind", required=True, choices=["core", "stretch", "recognition"])
+    s.add_argument("--kind", required=True, choices=list(KINDS))
     s.add_argument("--result", required=True, choices=["pass", "fail"])
     s.add_argument("--facet")
     s.add_argument("--note")
+    s.add_argument("--seconds", type=float, help="answer time (default: from pending question)")
+    s.add_argument("--expected", type=float, help="expected seconds (default: from pending question)")
+
+    s = sub.add_parser("ask", parents=[common], help="start timing a question")
+    s.add_argument("id")
+    s.add_argument("--expected", type=float, required=True, help="expected answer time in seconds")
+    s.add_argument("--kind", choices=list(KINDS))
+    s.add_argument("--label")
+
+    sub.add_parser("pause", parents=[common], help="pause the pending question's clock")
+    sub.add_parser("resume", parents=[common], help="resume the pending question's clock")
+
+    s = sub.add_parser("timing", parents=[common], help="recent timed answers and fluency")
+    s.add_argument("--area")
+    s.add_argument("--n", type=int, default=20)
 
     s = sub.add_parser("checked", parents=[common], help="a prereq probe passed")
     s.add_argument("id")
@@ -870,7 +1016,9 @@ def main(argv=None) -> int:
             "status": cmd_status, "queue": cmd_queue, "record": cmd_record,
             "checked": cmd_checked, "learned": cmd_learned, "relearn": cmd_relearn,
             "area": cmd_area, "prereqs": cmd_prereqs, "validate": cmd_validate,
-            "new": cmd_new,
+            "new": cmd_new, "ask": cmd_ask, "timing": cmd_timing,
+            "pause": lambda r, a: cmd_pause(r, a, True),
+            "resume": lambda r, a: cmd_pause(r, a, False),
             "archive": lambda r, a: cmd_archive(r, a, "archived"),
             "unarchive": lambda r, a: cmd_archive(r, a, "maintenance"),
         }
