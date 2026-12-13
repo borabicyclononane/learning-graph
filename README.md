@@ -9,4 +9,3 @@ Aryan's concept graph and review state. Used by the `socratic-tutor` skill in cl
 - `sources/`: lecture notes, PDFs, codebases (submodules), textbook indexes
 
 Setup: `pip install -r requirements.txt`, then `python tools/lg.py status`.
-# learning-graph
