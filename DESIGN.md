@@ -51,6 +51,7 @@ The session then stays in one region of the graph and moves along edges. It does
 
 - **Core**: state it, derive the key step, a direct application. A miss means forgetting and updates the schedule.
 - **Stretch**: far applications, edge cases, variants. A miss counts for little: it is logged and shapes what to ask next, but does not reset the schedule.
+- **Recall**: pure terms, definitions and statements, asked a few related ones at a time. They keep facts fluent so that Aryan, who can rebuild most things from scratch, does not have to. A miss is logged (with a miss note) and does not reset the schedule; a slow pass is logged under the facet "fluency".
 - **Recognition**: a problem that is quick once you see which tool applies. Not heavily disguised; it should not take long if the baseline understanding is solid. Recognition can draw on several concepts at once. A miss is logged against the concept's recognition facet and does not reset the schedule; a pass counts as a pass on the concept.
 
 Questions lean toward using and recognising an idea over stating it. Pure memorisation questions are rare.
@@ -84,6 +85,14 @@ How results update the schedule:
 - Recognition pass: FSRS "Good". Recognition or stretch miss: logged only.
 - Stretch pass: FSRS "Good" only if the concept was due (predicted recall below target), otherwise logged only. This stops easy wins from inflating intervals.
 - Passing a concept gives each of its prerequisites a small stability boost (about 10%, only for prerequisites below 0.95 predicted recall, at most once per prerequisite per day so it cannot compound). Related edges get nothing.
+
+### Response time
+
+Claude privately estimates how long each question should take Aryan, before asking it, and records it with `lg.py ask <id> --expected <seconds>`. The estimate is not shown to him and questions are not labelled short or long. When he answers, `lg.py record` takes the elapsed time from the pending question (or from `--seconds` / `--expected`) and logs seconds, expected and their ratio. Breaks are excluded with `lg.py pause` and `lg.py resume`.
+
+A deviation either way is a signal, related to but not the same as difficulty. On a pass, a ratio of at most 0.5 rates FSRS "Easy" and a ratio of at least 2 rates "Hard"; otherwise "Good". A miss is "Again" as before, whatever the time. A slow pass on something that should be recalled usually means he re-derived it: correct but not fluent. `lg.py timing` lists recent timed answers and the median ratio of each concept's passes, flagging "re-deriving / not fluent" (median at least 2) and "fluent" (at most 0.5). Fluency gaps are fixed with small bundles of recall questions, not with more derivations.
+
+Results for concepts without a card (still in full learning) are logged with their timing but never touch FSRS, so full learning and review share one log.
 
 Queue order inside a session: concepts in the chosen region (the area, plus concepts within two edges), active before maintenance, then by lowest predicted recall. Archived concepts never appear.
 
