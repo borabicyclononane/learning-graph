@@ -1,3 +1,14 @@
 {
-  "areas": {}
+  "areas": {
+    "6.7810": {
+      "exam": "2026-12-18",
+      "status": "active",
+      "title": "6.7810 Algorithms for Inference"
+    },
+    "probability": {
+      "exam": null,
+      "status": "maintenance",
+      "title": "Probability foundations"
+    }
+  }
 }
