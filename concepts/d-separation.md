@@ -45,6 +45,7 @@ $A$ and $B$ are **d-separated** by $C$ if every path between them is blocked.
 - Fig. 4 blocking rules (sources/6.7810/lec03-directed.pdf#p11).
 - Why no DAG represents the 4-cycle: the last node is a collider, $x\to z\leftarrow y$ is unblocked once $z$ is observed (sources/6.7810/lec03-directed.pdf#p8).
 - Moralization sufficiency proof: bypass observed colliders with marriage edges (sources/6.7810/lec04-model-relationships-expfam.pdf#p10).
+- rec01 Ex 4.1: can edges of the given undirected graph be oriented so that $x_1\not\perp\!\!\!\perp x_5\mid x_2,x_4$? No: for observed $x_4$ to be non-blocking it must be a v-node $x_2\to x_4\leftarrow x_5$, but then $x_2$ (observed) is not a v-node on the path and blocks (sources/6.7810/rec01.pdf#p5).
 
 ## Facets
 

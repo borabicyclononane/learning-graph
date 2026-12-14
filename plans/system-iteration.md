@@ -21,3 +21,8 @@ Running notes on what helps Aryan learn; turned into skill / DESIGN.md edits at 
 - Aryan wants a short feedback note on the previous block when switching activity type (e.g. proof work -> drill): what went well, what to fix, open to chatting about it. -> add "block debrief" at transitions.
 - Rule-fluency drills (one small DAG, 3 conditioning sets) are short and well received; use them to fix "knows the idea, re-derives the rule under load".
 - Repair loops: Aryan wants them kept (they test solid ground / fluency). Middle ground adopted: full 2-3 step loop by default, close early only when timing shows a stall on a detail. Don't drill what he already knows; keep interesting new material flowing.
+
+## 2026-12-13 (ingest lec05-23, recitations, midterm quiz)
+
+- Aryan: concepts were too result-focused; wants method-focused concepts (each concept = a move/technique; results become applications). Restructured 49 drafted result-concepts into 42 method/algorithm concepts. -> DESIGN.md Ingest rule added; propose same line in skill references/ingest.md.
+- quiz1-2025 is the MIDTERM; the final is cumulative. Don't treat midterm coverage as exam scope.

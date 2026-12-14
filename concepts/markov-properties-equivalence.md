@@ -45,6 +45,7 @@ Forward implications: each property is a sub-list of the previous one's CIs (loc
 - Summary table of the four properties for both graph types (sources/6.7810/lec04-model-relationships-expfam.pdf#p1).
 - Pairwise ⇒ global induction (sources/6.7810/lec04-model-relationships-expfam.pdf#p7).
 - Positivity discussion and HC (sources/6.7810/lec04-model-relationships-expfam.pdf#p2).
+- rec02 recap: graphs also imply weaker local and pairwise Markov properties; uniqueness of the undirected minimal I-map under positivity is a consequence of pairwise ⇔ global (sources/6.7810/rec02.pdf#p1).
 
 ## Facets
 

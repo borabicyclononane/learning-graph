@@ -39,6 +39,7 @@ Möbius inversion ($\sum_{A\subseteq B\subseteq S}(-1)^{|B\setminus A|} = \mathb
 - Justifies that the 4-cycle is an I-map of $f_1(x,w)f_2(w,y)f_3(y,z)f_4(z,x)$ (sources/6.7810/lec04-model-relationships-expfam.pdf#p3).
 - Basis of the undirected minimal I-map procedure and of moralization (sources/6.7810/lec04-model-relationships-expfam.pdf#p6).
 - Makes MRFs exponential families with clique statistics ([[exponential-family]]).
+- rec01 Ex 2.2: uniform distribution on $x\in\{0,1,2\}^4$ with $x_i\ne x_{i+1}$. Chain potentials $\psi_{i,i+1}=k\,\mathbb 1_{x_i\ne x_{i+1}}$ give it, but $p$ is not positive, so HC's "only if" does not apply; the factorization is checked directly (sources/6.7810/rec01.pdf#p3).
 
 ## Facets
 

@@ -4,8 +4,8 @@ title: Undirected minimal I-map construction
 areas: [6.7810]
 prereqs: [imap-pmap, markov-properties-equivalence]
 confusable: [directed-minimal-imap]
-shares_idea: [moralization]
-sources: [sources/6.7810/lec04-model-relationships-expfam.pdf#p6]
+shares_idea: [moralization, likelihood-as-mutual-information]
+sources: [sources/6.7810/lec04-model-relationships-expfam.pdf#p6, sources/6.7810/lec10-structure-learning-contd.pdf#p1]
 ---
 
 ## Statement
@@ -25,6 +25,7 @@ The result is a minimal I-map, and it is **unique** (the test does not depend on
 - Applied to the CIs of a DAG instead of a distribution: gives the moral graph ([[moralization]]).
 - Sometimes the result is a P-map; for a V-structure it is the complete triangle (not a P-map).
 - Without positivity the procedure can fail to give an I-map (pairwise ⇏ global).
+- From data: test each pair with a conditional G-test, $2K\,\hat I(x_i;x_j\mid x_{V\setminus\{i,j\}})$ against a $\chi^2$ quantile ([[likelihood-as-mutual-information]]). Each test conditions on all $N-2$ other variables, so it needs exponentially many samples; this motivates [[nodewise-logistic-regression-ising]] (sources/6.7810/lec10-structure-learning-contd.pdf#p1).
 
 ## Recognition
 
@@ -35,6 +36,8 @@ The result is a minimal I-map, and it is **unique** (the test does not depend on
 
 - Example 4.5: $p_{z|x,y}p_xp_y$ → no edge removable (removing $x-y$ would assert $x\perp\!\!\!\perp y\mid z$, false by explaining away) → complete triangle (sources/6.7810/lec04-model-relationships-expfam.pdf#p8).
 - Proof template for pairwise ⇒ global (sources/6.7810/lec04-model-relationships-expfam.pdf#p7).
+- rec01 Ex 2.1: $x,y\sim U\{0,1,2\}$ independent, $z=\min(x,y)$. No pair is conditionally independent given the third ($x\not\perp\!\!\!\perp y\mid z$ by explaining away), so no edge can be removed: the minimal UGM is the triangle, which loses the marginal $x\perp\!\!\!\perp y$ (sources/6.7810/rec01.pdf#p2).
+- rec02 recap: under strict positivity the undirected minimal I-map is unique (consequence of pairwise ⇔ global Markov) (sources/6.7810/rec02.pdf#p1).
 
 ## Facets
 

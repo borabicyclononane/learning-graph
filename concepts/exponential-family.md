@@ -5,7 +5,7 @@ areas: [6.7810]
 prereqs: [clique-factorization-mrf]
 confusable: []
 shares_idea: [clique-factorization-mrf]
-sources: [sources/6.7810/lec04-model-relationships-expfam.pdf#p15]
+sources: [sources/6.7810/lec04-model-relationships-expfam.pdf#p15, sources/6.7810/lec08-mle-properties.pdf#p6]
 ---
 
 ## Statement
@@ -29,6 +29,7 @@ with natural parameter space $\Theta = \{\theta\in\mathbb{R}^S: Z(\theta)<\infty
 - Log-partition $\ln Z(\theta)$ is convex; its gradient gives expected statistics (moment matching in learning) — later.
 - Gaussian graphical models, Ising models are exponential families.
 - Gibbs/Boltzmann form $\frac1Z e^{-H}$ is the same shape with $\theta$ absorbed ([[clique-factorization-mrf]]).
+- $\ln Z(\theta)$ has a variational representation, a max over distributions of expected statistics plus entropy ([[variational-representation-logz]]).
 
 ## Recognition
 
@@ -40,6 +41,7 @@ with natural parameter space $\Theta = \{\theta\in\mathbb{R}^S: Z(\theta)<\infty
 
 - MRF ↔ exponential family with indicator statistics (sources/6.7810/lec04-model-relationships-expfam.pdf#p16).
 - Joint of $n$ i.i.d. samples (sources/6.7810/lec04-model-relationships-expfam.pdf#p16).
+- The conditional of one node given the rest is again an exponential family. For Ising it is logistic, with log-odds $\theta_{ii}+\sum_{j\in N(i)}\theta_{ij}x_j$; this is the basis of [[nodewise-logistic-regression-ising]] (sources/6.7810/lec08-mle-properties.pdf#p6).
 
 ## Facets
 

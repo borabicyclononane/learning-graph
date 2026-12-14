@@ -4,8 +4,8 @@ title: Chordal graphs and chordalization
 areas: [6.7810]
 prereqs: [directed-minimal-imap]
 confusable: [moralization]
-shares_idea: []
-sources: [sources/6.7810/lec04-model-relationships-expfam.pdf#p10, sources/6.7810/lec03-directed.pdf#p7]
+shares_idea: [elimination-graph-chordality, junction-tree-construction]
+sources: [sources/6.7810/lec04-model-relationships-expfam.pdf#p10, sources/6.7810/lec03-directed.pdf#p7, sources/6.7810/rec07.pdf#p11, sources/6.7810/lec12-elimination.pdf#p9]
 ---
 
 ## Statement
@@ -21,7 +21,7 @@ Converting an MRF to a DAG (via [[directed-minimal-imap]] on the MRF's CIs) keep
 
 **4-cycle has no DAG P-map** (lec03 §3.2): a DAG must contain the 4 edges; some node comes last in topological order, say $z$, with parents $x,y$. Then $x\to z\leftarrow y$ is a collider that is unblocked when $z$ is observed, so $x\perp\!\!\!\perp y\mid\{w,z\}$ fails. Adding a chord ($x-y$ or $w-z$) is exactly what Example 4.4 produced.
 
-Orienting the edges and placing the chords is done via elimination orderings (later lectures).
+Orienting the edges and placing the chords is done by running elimination ([[elimination-graph-chordality]]): the reconstituted graph of any elimination ordering is chordal (lec12 P2). Undirected → directed (rec07 §5.2): choose a topological sort, run elimination in the **reverse** order of the sort to chordalize, then orient every edge along the sort (sources/6.7810/rec07.pdf#p11). Chordal graphs are also exactly the graphs with a junction tree ([[junction-tree-construction]]).
 
 ## Variants and scaling up
 
@@ -42,6 +42,7 @@ Orienting the edges and placing the chords is done via elimination orderings (la
 - Ising chordalization figure (sources/6.7810/lec04-model-relationships-expfam.pdf#p11).
 - Venn diagram of distribution classes (sources/6.7810/lec04-model-relationships-expfam.pdf#p15).
 - Rooting a tree (sources/6.7810/lec04-model-relationships-expfam.pdf#p12).
+- rec02 recap: converting an undirected model to a directed one is equivalent to chordalizing (greedy minimal directed I-map on the undirected model's CIs) (sources/6.7810/rec02.pdf#p1).
 
 ## Facets
 

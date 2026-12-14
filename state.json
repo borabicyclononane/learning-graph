@@ -1,6 +1,15 @@
 {
   "cards": {},
   "log": [],
+  "pending": {
+    "asked_at": "2026-12-13T23:59:40.621131+00:00",
+    "concept": "kl-decomposition",
+    "expected": 240.0,
+    "kind": "core",
+    "label": null,
+    "paused_at": null,
+    "paused_seconds": 0.0
+  },
   "prereq_checks": {},
   "relearn": []
 }

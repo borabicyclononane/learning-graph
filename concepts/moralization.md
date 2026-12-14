@@ -40,6 +40,7 @@ The **moralization** of a DAG is the undirected graph with an edge for every dir
 - Example 4.5 as the simplest moralization (V-structure → triangle) (sources/6.7810/lec04-model-relationships-expfam.pdf#p8).
 - Proof of Theorem 4.1 (sources/6.7810/lec04-model-relationships-expfam.pdf#p10).
 - V-structure monotonicity argument (sources/6.7810/lec03-directed.pdf#p8).
+- rec02 recap: converting a directed model to an undirected one is equivalent to moralizing (sources/6.7810/rec02.pdf#p1).
 
 ## Facets
 

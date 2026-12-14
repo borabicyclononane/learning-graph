@@ -36,6 +36,7 @@ Special case: no edge $(i,j)$ gives $x_i \perp\!\!\!\perp x_j \mid x_{V\setminus
 - Image models: each pixel independent of the rest given its 4 neighbours (sources/6.7810/lec03-directed.pdf#p9).
 - Fig. 1 example of separation test (sources/6.7810/lec02-undirected.pdf#p2).
 - Undirected minimal I-map construction uses separation-based CIs ([[undirected-minimal-imap]]).
+- rec01 Ex 3.1: conditioning an MRF on $x_3=a$ = delete node 3 and its incident edges; the remaining graph (here edge $x_1$–$x_2$ and isolated $x_4$) represents the conditional (sources/6.7810/rec01.pdf#p4, sources/6.7810/rec01.pdf#p5).
 
 ## Facets
 

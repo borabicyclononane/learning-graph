@@ -33,6 +33,8 @@ I-map: by construction $p = \prod_i p_{x_i|x_{\pi_i}}$, so $p$ factorizes over t
 
 - Example 4.4: 4-cycle MRF $f_1(x,w)f_2(w,y)f_3(y,z)f_4(z,x)$; order $w,x,y,z$ uses $w\perp\!\!\!\perp z\mid\{x,y\}$ to get $p_{z|y,x}$; order $x,w,z,y$ uses $x\perp\!\!\!\perp y\mid\{z,w\}$ to get $p_{y|z,w}$ — two different minimal I-maps, each with a chord (sources/6.7810/lec04-model-relationships-expfam.pdf#p5).
 - Converting undirected to directed models (sources/6.7810/lec04-model-relationships-expfam.pdf#p10).
+- rec01 Ex 2.1: $z=\min(x,y)$ with $x,y$ i.i.d. uniform on $\{0,1,2\}$. Order $x,y,z$: $x\perp\!\!\!\perp y$ drops the $x$–$y$ edge, giving the v-structure $x\to z\leftarrow y$; it captures $x\perp\!\!\!\perp y$, which the minimal UGM (triangle) cannot (sources/6.7810/rec01.pdf#p2).
+- rec02 recap: undirected → directed is the greedy procedure run on the CIs of the undirected model (equivalently, chordalization); a distribution can have many minimal I-maps (sources/6.7810/rec02.pdf#p1).
 
 ## Facets
 

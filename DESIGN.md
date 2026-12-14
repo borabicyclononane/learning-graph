@@ -100,6 +100,7 @@ Queue order inside a session: concepts in the chosen region (the area, plus conc
 
 Ingest turns sources into proposed concepts. Ingest only proposes; Aryan approves the concepts and edges before they are written, because the shape of the graph is a teaching decision.
 
+- Concepts are method-focused: each concept is a move you make in a problem (a technique, a proof engine, an algorithm), and the results it proves are its applications. Do not make a concept per theorem.
 - Lecture PDFs: one lecture at a time. Propose concepts, edges into the existing graph (especially to general maths concepts already known), facets and source pointers (file and page).
 - Topic lists with no notes (6.1810 style): use the list as the skeleton, map each topic to textbook sections or code, and build concepts from those.
 - Codebases: concepts can point to code locations (file and function). This allows questions like "predict what this does without the lock" or "where does this behaviour happen".

@@ -40,6 +40,9 @@ Description size: $\sum_{C} |\mathcal{X}|^{|C|} \sim |G|\,|\mathcal{X}|^{\max_C 
 - Pairwise image MRFs / 2-D Ising for superresolution and denoising (sources/6.7810/lec01-introduction.pdf#p4).
 - 1-D Ising chain (sources/6.7810/lec02-undirected.pdf#p8).
 - Factorization over the 4-cycle $f_1(x,w)f_2(w,y)f_3(y,z)f_4(z,x)$ (sources/6.7810/lec04-model-relationships-expfam.pdf#p3).
+- Single-site conditionals only involve cliques containing the node: $p(x_i\mid x_{-i}) \propto \prod_{C\ni i}\psi_C(x_C)$, everything else cancels with the normaliser — this is what makes [[gibbs-sampling]] updates local (sources/6.7810/lec18-mcmc-algorithms.pdf#p4).
+- rec01 Ex 2.2: hard constraints via zero-valued potentials, $\psi_{i,i+1}(x_i,x_{i+1})=k\,\mathbb 1_{x_i\ne x_{i+1}}$ on the chain, gives the uniform distribution on valid configurations without counting them (sources/6.7810/rec01.pdf#p3).
+- rec01 Ex 3.1: conditioning $\frac1Z\psi_{123}(x_1,x_2,x_3)\psi_{34}(x_3,x_4)$ on $x_3=a$: plug in $a$, absorb into $\tilde\psi_{12}(x_1,x_2)=\psi_{123}(x_1,x_2,a)$, $\tilde\phi_4(x_4)=\psi_{34}(a,x_4)$, $Z'=Z\,p_{x_3}(a)$ (sources/6.7810/rec01.pdf#p4).
 
 ## Facets
 
