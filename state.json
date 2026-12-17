@@ -55,6 +55,50 @@
       "result": "pass",
       "seconds": 300.0,
       "ts": "2026-12-17T18:17:56.019683+00:00"
+    },
+    {
+      "concept": "instrumental-variables",
+      "expected": 150.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 0.77,
+      "result": "pass",
+      "seconds": 114.9,
+      "ts": "2026-12-17T21:57:54.725286+00:00"
+    },
+    {
+      "concept": "instrumental-variables",
+      "expected": 150.0,
+      "facet": null,
+      "kind": "stretch",
+      "note": null,
+      "ratio": 1.33,
+      "result": "fail",
+      "seconds": 200.1,
+      "ts": "2026-12-17T22:01:14.925638+00:00"
+    },
+    {
+      "concept": "instrumental-variables",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 7.13,
+      "result": "pass",
+      "seconds": 1710.7,
+      "ts": "2026-12-17T22:33:45.199569+00:00"
+    },
+    {
+      "concept": "instrumental-variables",
+      "expected": 180.0,
+      "facet": "recognition",
+      "kind": "recognition",
+      "note": null,
+      "ratio": 1.32,
+      "result": "fail",
+      "seconds": 237.3,
+      "ts": "2026-12-17T22:38:45.562304+00:00"
     }
   ],
   "pending": null,
