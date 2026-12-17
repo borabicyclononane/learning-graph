@@ -26,3 +26,4 @@ Running notes on what helps Aryan learn; turned into skill / DESIGN.md edits at 
 
 - Aryan: concepts were too result-focused; wants method-focused concepts (each concept = a move/technique; results become applications). Restructured 49 drafted result-concepts into 42 method/algorithm concepts. -> DESIGN.md Ingest rule added; propose same line in skill references/ingest.md.
 - quiz1-2025 is the MIDTERM; the final is cumulative. Don't treat midterm coverage as exam scope.
+- Aryan (strong): ALWAYS run a diagnostic before teaching any new section, especially when he already has context from the class. I skipped it after he asked to be "taught properly" and jumped into a lesson; he flagged this as bad. -> full-learning.md: per-section diagnostic is mandatory, not just per-scope; "teach me" never skips it.

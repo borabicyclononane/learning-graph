@@ -1,15 +1,63 @@
 {
   "cards": {},
-  "log": [],
-  "pending": {
-    "asked_at": "2026-12-13T23:59:40.621131+00:00",
-    "concept": "kl-decomposition",
-    "expected": 240.0,
-    "kind": "core",
-    "label": null,
-    "paused_at": null,
-    "paused_seconds": 0.0
-  },
+  "log": [
+    {
+      "concept": "adjustment-backdoor",
+      "expected": 150.0,
+      "facet": "recognition",
+      "kind": "recognition",
+      "note": null,
+      "ratio": 0.4,
+      "result": "fail",
+      "seconds": 60.0,
+      "ts": "2026-12-14T03:09:04.546703+00:00"
+    },
+    {
+      "concept": "adjustment-backdoor",
+      "expected": 200.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 261.05,
+      "result": "fail",
+      "seconds": 52209.7,
+      "ts": "2026-12-14T17:39:14.284528+00:00"
+    },
+    {
+      "concept": "instrumental-variables",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 1.73,
+      "result": "fail",
+      "seconds": 414.4,
+      "ts": "2026-12-14T17:46:11.866076+00:00"
+    },
+    {
+      "concept": "adjustment-backdoor",
+      "expected": 120.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 1.28,
+      "result": "pass",
+      "seconds": 153.2,
+      "ts": "2026-12-14T17:48:45.197811+00:00"
+    },
+    {
+      "concept": "do-operator-intervention",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 1.25,
+      "result": "pass",
+      "seconds": 300.0,
+      "ts": "2026-12-17T18:17:56.019683+00:00"
+    }
+  ],
+  "pending": null,
   "prereq_checks": {},
   "relearn": []
 }

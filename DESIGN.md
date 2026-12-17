@@ -56,6 +56,10 @@ The session then stays in one region of the graph and moves along edges. It does
 
 Questions lean toward using and recognising an idea over stating it. Pure memorisation questions are rare.
 
+### Diagnostic before every new section
+
+Before teaching any new section (a lecture, a unit), run a short diagnostic (3-6 questions, no teaching) to find what Aryan already knows, especially when he has met it in class. A request to "teach me" never skips this.
+
 ### Challenge band
 
 Target about 80% success across a session. Track streaks:
