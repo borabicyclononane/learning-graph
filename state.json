@@ -99,6 +99,50 @@
       "result": "fail",
       "seconds": 237.3,
       "ts": "2026-12-17T22:38:45.562304+00:00"
+    },
+    {
+      "concept": "adjustment-backdoor",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 1.37,
+      "result": "fail",
+      "seconds": 328.9,
+      "ts": "2026-12-17T22:46:01.394918+00:00"
+    },
+    {
+      "concept": "adjustment-backdoor",
+      "expected": 90.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 1.53,
+      "result": "pass",
+      "seconds": 137.5,
+      "ts": "2026-12-17T22:48:18.999826+00:00"
+    },
+    {
+      "concept": "adjustment-backdoor",
+      "expected": 150.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 1.45,
+      "result": "pass",
+      "seconds": 218.2,
+      "ts": "2026-12-17T22:51:57.240951+00:00"
+    },
+    {
+      "concept": "adjustment-backdoor",
+      "expected": 120.0,
+      "facet": "recognition",
+      "kind": "recognition",
+      "note": null,
+      "ratio": 1.95,
+      "result": "pass",
+      "seconds": 234.2,
+      "ts": "2026-12-17T22:55:51.507058+00:00"
     }
   ],
   "pending": null,
