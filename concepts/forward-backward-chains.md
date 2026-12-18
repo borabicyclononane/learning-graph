@@ -80,3 +80,4 @@ precisions add, means are precision-weighted ([[gaussian-elimination-schur]]).
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-18 (final exam P1): base case α_1(i)=π_i η_{i,x_1} (dropped π); β_t(i)=P(x_{t+1:T} | z_t=i) is CONDITIONAL (wrote joint); likelihood P(x)=Σ_i α_T(i)=Σ_i π_i η_{i,x_1} β_1(i) (right); running time is O(T K²) — each of T steps is a K×K matrix-vector sum (wrote O(m+k)). Also: joint index convention a_{z_{t-1} z_t} when a_ij = P(z_{t+1}=j|z_t=i).

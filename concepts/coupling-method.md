@@ -76,3 +76,4 @@ Note (errata): lec19 p2 writes $\|\nu-\nu\|_{TV}$ for $\|\mu-\nu\|_{TV}$ in the 
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-18 (final exam P3c(i)): conditioning on the updated index I=i, the other coordinates do not move, so their mismatch is exactly D(t) − 1{x_i≠y_i}; the (1−1/d)D(t) only appears after averaging over I. Wrote "(1−1/d)D(t) given I=d". Final formula right. Also TV = ½Σ|μ−ν| (dropped ½).

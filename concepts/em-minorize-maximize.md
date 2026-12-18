@@ -92,3 +92,5 @@ Note (errata, minor): lec11 eq. (9) indexes $l=1,2,\dots$ but EM starts from $\h
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-18 (final exam P1b): initialized EM for an HMM with a **uniform posterior independent of x** — the symmetric fixed point (pset3 P3.3): uniform q ⇒ M-step gives every state identical emissions/transitions ⇒ stuck forever. Fix: random/asymmetric init (or init θ from a heuristic, e.g. k-means on emissions). Stop on log-likelihood change < tol, not "parameters exactly unchanged".
+- 2026-12-18: the HMM (Baum-Welch) setting was the least-prepared part of the final: E-step = forward-backward for γ_t(i)=P(z_t=i|x) and ξ_t(i,j)=P(z_t=i,z_{t+1}=j|x); M-step = normalized soft counts (π̂=γ_1, â_ij=Σ_t ξ_t(i,j)/Σ_{t<T} γ_t(i), η̂_ij=Σ_t γ_t(i)1{x_t=j}/Σ_t γ_t(i)) — he got the M-step right.

@@ -87,3 +87,4 @@ Note (errata): p1 writes $p^\star(x)\propto(-f(x))$, missing the $\exp$.
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-18 (final exam P2c): sign error. ULA CLIMBS the score: X^{k+1} = X^k + δ ∇log p(X^k) + √(2δ)W = X^k − δ∇f(X^k) + √(2δ)W for p ∝ e^{−f}. Wrote X^k − δ s(X^k) with s = ∇log q. Check: the drift must point toward the mode.

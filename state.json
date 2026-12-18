@@ -703,5 +703,26 @@
   ],
   "pending": null,
   "prereq_checks": {},
-  "relearn": []
+  "relearn": [
+    {
+      "added": "2026-12-18T19:50:54.811332+00:00",
+      "concept": "em-minorize-maximize",
+      "reason": null
+    },
+    {
+      "added": "2026-12-18T19:50:54.878322+00:00",
+      "concept": "forward-backward-chains",
+      "reason": null
+    },
+    {
+      "added": "2026-12-18T19:50:54.939895+00:00",
+      "concept": "langevin-discretization",
+      "reason": null
+    },
+    {
+      "added": "2026-12-18T19:50:55.007742+00:00",
+      "concept": "coupling-method",
+      "reason": null
+    }
+  ]
 }
