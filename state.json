@@ -429,6 +429,47 @@
       "result": "pass",
       "seconds": 470.7,
       "ts": "2026-12-18T03:42:30.220490+00:00"
+    },
+    {
+      "concept": "elimination-graph-chordality",
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "result": "pass",
+      "ts": "2026-12-18T04:06:01.879837+00:00"
+    },
+    {
+      "concept": "variable-elimination",
+      "expected": 180.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 1.0,
+      "result": "pass",
+      "seconds": 180.0,
+      "ts": "2026-12-18T04:06:01.954576+00:00"
+    },
+    {
+      "concept": "sum-product-trees",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 0.93,
+      "result": "pass",
+      "seconds": 224.2,
+      "ts": "2026-12-18T04:09:50.993005+00:00"
+    },
+    {
+      "concept": "junction-tree-construction",
+      "expected": 200.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 1.58,
+      "result": "pass",
+      "seconds": 315.3,
+      "ts": "2026-12-18T04:15:12.424493+00:00"
     }
   ],
   "pending": null,
