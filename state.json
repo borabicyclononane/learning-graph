@@ -297,6 +297,61 @@
       "result": "pass",
       "seconds": 300.0,
       "ts": "2026-12-18T00:23:29.160575+00:00"
+    },
+    {
+      "concept": "em-minorize-maximize",
+      "expected": 300.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 2.0,
+      "result": "pass",
+      "seconds": 600.0,
+      "ts": "2026-12-18T00:45:51.690990+00:00"
+    },
+    {
+      "concept": "em-minorize-maximize",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 3.45,
+      "result": "fail",
+      "seconds": 828.3,
+      "ts": "2026-12-18T00:59:40.035432+00:00"
+    },
+    {
+      "concept": "em-minorize-maximize",
+      "expected": 150.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 2.19,
+      "result": "pass",
+      "seconds": 328.7,
+      "ts": "2026-12-18T01:05:08.816443+00:00"
+    },
+    {
+      "concept": "variational-representation-logz",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 2.62,
+      "result": "pass",
+      "seconds": 628.7,
+      "ts": "2026-12-18T01:15:37.583111+00:00"
+    },
+    {
+      "concept": "naive-mean-field",
+      "expected": 300.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 3.75,
+      "result": "pass",
+      "seconds": 1123.6,
+      "ts": "2026-12-18T01:34:21.246077+00:00"
     }
   ],
   "pending": null,
