@@ -688,6 +688,17 @@
       "result": "pass",
       "seconds": 814.9,
       "ts": "2026-12-18T13:14:38.690243+00:00"
+    },
+    {
+      "concept": "bethe-sum-product",
+      "expected": 120.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 4.34,
+      "result": "fail",
+      "seconds": 520.2,
+      "ts": "2026-12-18T13:25:31.459605+00:00"
     }
   ],
   "pending": null,
