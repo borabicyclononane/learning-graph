@@ -1,0 +1,48 @@
+p1 left top: S1. Representation (L1–4) and Causal Inference (L5)
+p1 left top: Directed models (DAGs)
+p1 left middle: Undirected models (MRFs)
+p1 right top: I-maps, P-maps, conversions
+p1 right bottom: Exponential family
+p1 right bottom: Causal inference: do-operator
+p1 right bottom: Adjustment and backdoor
+p2 left top: Instrumental variables
+p2 left middle: Exam templates
+p2 left middle: Plug-in estimation (L6)
+p2 right top: Dirichlet (Bayesian counts)
+p2 right top: Entropy, KL, MI (nats)
+p2 right middle: KL decomposition, scores, CR, moment matching
+p2 right middle: M-estimators: asymptotics (L8)
+p2 right bottom: Structure learning by likelihood (L9)
+p3 left top: Chow–Liu and trees
+p3 left middle: Z-free M-estimators (L10)
+p3 right top: Finite-sample error bounds
+p3 right middle: EM (L11)
+p3 right bottom: Gaussians: information form
+p4 left top: Exam templates (S2)
+p4 left middle: Variable Elimination (L12)
+p4 right top: Elimination Graphs, Chordality, Treewidth
+p4 right middle: Sum-Product on Trees (L13)
+p5 left top: Forward-Backward (Chains / HMMs)
+p5 left top: Junction Trees (L14)
+p5 left bottom: Variational Principle for log Z (L15)
+p5 right top: Naive and Structured Mean Field
+p5 right top: Tree Reparameterization (L16)
+p5 right middle: Bethe Approximation and Loopy BP
+p6 left top: Exam Templates (S3)
+p6 left middle: Monte Carlo (empirical averages)
+p6 left middle: Importance sampling (IS)
+p6 right top: Accept-reject (AR)
+p6 right top: Markov chain basics
+p6 right middle: Detailed balance (reversibility)
+p6 right middle: Gibbs sampling
+p6 right bottom: Metropolis-Hastings
+p7 left top: MCMC estimator variance
+p7 left top: TV distance, coupling, mixing time
+p7 left middle: Spectral bound (reversible chains)
+p7 left bottom: Wasserstein-2
+p7 right top: Langevin (ULA)
+p7 right bottom: Synchronous coupling for ULA
+p7 right bottom: Score matching (Stein / integration by parts)
+p8 left top: Tweedie / denoising score matching
+p8 left middle: Diffusion models (forward-backward)
+p2 left middle: Exam templates
