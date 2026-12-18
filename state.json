@@ -613,9 +613,59 @@
       "result": "pass",
       "seconds": 550.9,
       "ts": "2026-12-18T11:53:12.526369+00:00"
+    },
+    {
+      "concept": "likelihood-as-mutual-information",
+      "expected": 300.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 2.75,
+      "result": "pass",
+      "seconds": 824.2,
+      "ts": "2026-12-18T12:07:07.860760+00:00"
+    },
+    {
+      "concept": "chow-liu",
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "result": "pass",
+      "seconds": 300.0,
+      "ts": "2026-12-18T12:07:07.947696+00:00"
+    },
+    {
+      "concept": "em-minorize-maximize",
+      "expected": 180.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 2.63,
+      "result": "pass",
+      "seconds": 473.9,
+      "ts": "2026-12-18T12:21:28.344075+00:00"
+    },
+    {
+      "concept": "moment-matching",
+      "expected": 180.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 1.27,
+      "result": "fail",
+      "seconds": 227.7,
+      "ts": "2026-12-18T12:25:16.190563+00:00"
     }
   ],
-  "pending": null,
+  "pending": {
+    "asked_at": "2026-12-18T12:25:18.494083+00:00",
+    "concept": "integration-by-parts-trick",
+    "expected": 240.0,
+    "kind": "core",
+    "label": null,
+    "paused_at": null,
+    "paused_seconds": 0.0
+  },
   "prereq_checks": {},
   "relearn": []
 }
