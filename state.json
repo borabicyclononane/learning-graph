@@ -503,6 +503,116 @@
       "result": "pass",
       "seconds": 593.0,
       "ts": "2026-12-18T05:07:45.401799+00:00"
+    },
+    {
+      "concept": "langevin-discretization",
+      "expected": 120.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 6.0,
+      "result": "pass",
+      "seconds": 720.2,
+      "ts": "2026-12-18T10:14:12.167112+00:00"
+    },
+    {
+      "concept": "langevin-discretization",
+      "expected": 120.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 3.44,
+      "result": "pass",
+      "seconds": 412.2,
+      "ts": "2026-12-18T10:21:04.479011+00:00"
+    },
+    {
+      "concept": "langevin-discretization",
+      "expected": 60.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 2.5,
+      "result": "pass",
+      "seconds": 149.7,
+      "ts": "2026-12-18T10:32:22.678626+00:00"
+    },
+    {
+      "concept": "wasserstein-distance",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 2.37,
+      "result": "fail",
+      "seconds": 568.9,
+      "ts": "2026-12-18T10:41:54.208587+00:00"
+    },
+    {
+      "concept": "wasserstein-distance",
+      "expected": 120.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 2.06,
+      "result": "pass",
+      "seconds": 247.3,
+      "ts": "2026-12-18T10:46:01.617536+00:00"
+    },
+    {
+      "concept": "synchronous-coupling-ula",
+      "expected": 180.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 2.64,
+      "result": "pass",
+      "seconds": 475.5,
+      "ts": "2026-12-18T11:00:34.092491+00:00"
+    },
+    {
+      "concept": "synchronous-coupling-ula",
+      "expected": 300.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 1.95,
+      "result": "pass",
+      "seconds": 585.8,
+      "ts": "2026-12-18T11:10:19.936744+00:00"
+    },
+    {
+      "concept": "synchronous-coupling-ula",
+      "expected": 120.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 2.16,
+      "result": "pass",
+      "seconds": 259.4,
+      "ts": "2026-12-18T11:14:39.408718+00:00"
+    },
+    {
+      "concept": "tweedie-denoising",
+      "expected": 120.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 2.07,
+      "result": "pass",
+      "seconds": 248.5,
+      "ts": "2026-12-18T11:33:29.063353+00:00"
+    },
+    {
+      "concept": "time-reversal-diffusion",
+      "expected": 150.0,
+      "facet": null,
+      "kind": "core",
+      "note": null,
+      "ratio": 3.67,
+      "result": "pass",
+      "seconds": 550.9,
+      "ts": "2026-12-18T11:53:12.526369+00:00"
     }
   ],
   "pending": null,
