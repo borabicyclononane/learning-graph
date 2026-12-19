@@ -1,14 +1,59 @@
 {
   "areas": {
+    "18.303": {
+      "exam": null,
+      "status": "active",
+      "title": "18.303 Linear PDEs: Analysis and Numerics (Johnson, OCW Fa2014)"
+    },
+    "18.335": {
+      "exam": null,
+      "status": "active",
+      "title": "18.335J Introduction to Numerical Methods (Johnson, OCW Sp2019; + Saad)"
+    },
+    "18.S995": {
+      "exam": null,
+      "status": "active",
+      "title": "18.S995 Topics in Deep Learning Theory (Damian, Fa2026) - review"
+    },
+    "6.7220": {
+      "exam": null,
+      "status": "active",
+      "title": "6.7220/15.084 Nonlinear Optimization (Sun, Sp2026) - review"
+    },
+    "6.7720": {
+      "exam": null,
+      "status": "active",
+      "title": "6.7720/18.619 Discrete Probability and Stochastic Processes (Liu, Sp2025) - review, trimmed"
+    },
     "6.7810": {
       "exam": "2026-12-18",
-      "status": "active",
+      "status": "maintenance",
       "title": "6.7810 Algorithms for Inference"
+    },
+    "C6.4": {
+      "exam": null,
+      "status": "maintenance",
+      "title": "Oxford C6.4 Finite Element Methods for PDEs (Farrell notes)"
+    },
+    "inverse-problems": {
+      "exam": null,
+      "status": "maintenance",
+      "title": "Adjoints and PDE-constrained optimization (Ghattas inverse-problems course)"
+    },
+    "nonlinear-solvers": {
+      "exam": null,
+      "status": "maintenance",
+      "title": "Nonlinear solvers: Kelley (SIAM Julia book) + Deuflhard + Saad acceleration review"
     },
     "probability": {
       "exam": null,
       "status": "maintenance",
       "title": "Probability foundations"
+    },
+    "sciml": {
+      "exam": null,
+      "status": "maintenance",
+      "title": "Scientific ML: ETH AISE (Mishra) + PBDL (Thuerey)"
     }
   }
 }
