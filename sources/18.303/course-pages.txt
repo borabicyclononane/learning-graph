@@ -1,0 +1,527 @@
+
+
+===== lecture-summaries/index.html =====
+
+SES #
+
+LECTURE SUMMARIES
+
+HANDOUTS
+
+1
+
+Overview of linear PDEs and analogies with matrix algebra (PDF)
+
+A few important PDEs (PDF)
+
+2
+
+Poisson’s equation and eigenfunctions in 1d: Fourier sine series (PDF)
+
+Fourier sine series examples (PDF)
+
+sine-series Julia notebook
+
+3
+
+Finite-difference methods and accuracy (PDF)
+
+Notes on difference approximations (PDF)
+
+IJulia notebook from the in-class demo
+
+4
+
+Discrete vs. continuous Laplacians: Symmetry and dot products (PDF)
+
+No handouts
+
+Optional
+
+Julia Tutorial
+
+Julia & IJulia Cheat-sheet (PDF)
+
+5
+
+Diagonalizability of infinite-dimensional Hermitian operators (PDF)
+
+No handouts
+
+6
+
+Start with a truly discrete (finite-dimensional) system, and then derive the continuum PDE model as a limit or approximation (PDF)
+
+Notes on from discrete to continuum (PDF)
+
+7
+
+Start in 1d with the “Sturm-Liouville operator”, generalize Sturm-Liouville operators to multiple dimensions (PDF)
+
+Notes on elliptic operators (PDF - 1.2MB)
+
+8
+
+Music and wave equations, Separation of variables, in time and space (PDF)
+
+18.303 and music (PDF)
+
+Music scales and intervals (PDF)
+
+Notes on separation of variables (PDF)
+
+9
+
+Separation of variables in cylindrical geometries: Bessel functions (PDF)
+
+Notes on Bessel functions and cylindrical problems (PDF)
+
+IJulia Bessel-function notebook
+
+10
+
+General Dirichlet and Neumann boundary conditions (PDF)
+
+No handouts
+
+11
+
+Multidimensional finite differences (PDF)
+
+Notes on finite differences in 2(+) dimensions (PDF)
+
+12
+
+Kronecker products (PDF)
+
+IJulia notebook lecture 10
+
+13
+
+The min-max theorem (PDF)
+
+Notes on the min–max theorem (PDF)
+
+14
+
+Green’s functions with Dirichlet boundaries (PDF)
+
+Introduction to Green’s functions (PDF)
+
+Notes on the 1d-Laplacian Green’s function (PDF)
+
+15
+
+Reciprocity and positivity of Green’s functions (PDF)
+
+Notes on reciprocity and positivity of Green’s functions (PDF)
+
+Notes on delta functions and distributions (PDF)
+
+16
+
+Delta functions and distributions (PDF)
+
+No handouts
+
+17
+
+Green’s function of ∇² in 3d for infinite space, the method of images (PDF)
+
+No handouts
+
+18
+
+The method of images, interfaces, and surface integral equations (PDF)
+
+No handouts
+
+19
+
+Green’s functions in inhomogeneous media: Integral equations and Born approximations (PDF)
+
+Notes on Green’s functions in inhomogeneous media (PDF)
+
+20
+
+Dipole sources and approximations, Overview of time-dependent problems (PDF)
+
+No handouts
+
+21
+
+Time-stepping and stability: Definitions, Lax equivalence (PDF)
+
+No handouts
+
+22
+
+Von Neumann analysis and the heat equation (PDF)
+
+No handouts
+
+23
+
+Algebraic properties of wave equations and unitary time evolution, Conservation of energy in a stretched string (PDF)
+
+Notes on the algebraic structure of wave equations (PDF)
+
+24
+
+Staggered discretizations of wave equations (PDF)
+
+No handouts
+
+25
+
+Traveling waves: D’Alembert’s solution (PDF)
+
+Notes on Fourier transforms, wave velocity, and dispersion (PDF - 2.1MB)
+
+26
+
+Group-velocity derivation and dispersion. Please see the related contents in Notes on Fourier transforms, wave velocity, and dispersion (PDF - 2.1MB)
+
+No handouts
+
+27
+
+Material dispersion and convolutions. Please see the related contents in Notes on Fourier transforms, wave velocity, and dispersion (PDF - 2.1MB)
+
+No handouts
+
+28
+
+General topic of waveguides, Superposition of modes, Evanescent modes (PDF)
+
+No handouts
+
+29
+
+Waveguide modes, Reduced eigenproblem (PDF)
+
+Notes on propagating and evanescent modes in waveguides (PDF)
+
+30
+
+Guidance, reflection, and refraction at interfaces between regions with different wave speeds (PDF)
+
+No handouts
+
+31
+
+Numerical examples of total internal reflection (PDF)
+
+Waveguide modes IJulia notebook
+
+Variational proof of slow-wave localization (PDF)
+
+32
+
+Perfectly matched layers (PML) (PDF)
+
+Notes on perfectly matched layers (PDF)
+
+33
+
+Perturbation theory and Hellman-Feynman theorem (PDF)
+
+No handouts
+
+34
+
+Finite element methods: Introduction (PDF)
+
+No handouts
+
+35
+
+Galerkin discretization (PDF)
+
+No handouts
+
+36
+
+Convergence proof for the finite-element method, Boundary conditions and the finite-element method (PDF)
+
+No handouts
+
+37
+
+Finite-element software (PDF)
+
+No handouts
+
+38
+
+Symmetry and linear PDEs (PDF)
+
+No handouts
+
+===== syllabus/index.html =====
+
+Course Meeting Times
+
+Lectures: 3 sessions / week, 1 hour / session
+
+    Prerequisites
+
+18.06 Linear Algebra, 18.700 Linear Algebra or equivalent.
+
+    Description
+
+This course provides students with the basic analytical and computational tools of linear partial differential equations (PDEs) for practical applications in science engineering, including heat/diffusion, wave, and Poisson equations.
+
+Analytics emphasize the viewpoint of linear algebra and the analogy with finite matrix problems including operator adjoints and eigenproblems, series solutions, Green’s functions, and separation of variables.
+
+Numerics focus on finite-difference and finite-element techniques to reduce PDEs to matrix problems, including stability and convergence analysis and implicit/explicit time-stepping.
+
+Julia programming language (a MATLAB®-like environment) is introduced and used in homework for simple examples. Julia is a high-level, high-performance dynamic language for technical computing, with syntax that is familiar to users of other technical computing environments. It provides a sophisticated compiler, distributed parallel execution, numerical accuracy, and an extensive mathematical function library.
+
+    Textbook
+
+There is no required text for this course, though the following books are recommended:
+
+Strang, Gilbert. Computational Science and Engineering. Wellesley-Cambridge Press, 2007. ISBN: 9780961408817.
+
+(emphasizing more the numerical part of the course). More information, including online chapters, can be found on Prof. Strang’s CSE website.
+
+Olver, Peter. Introduction to Partial Differential Equations. Springer, 2013. ISBN: 9783319020983. [Preview with Google Books] (free online book)
+
+    Requirements
+
+There will be five problem sets and a mid-term exam. There is a final project instead of a final exam. Late problem sets are not accepted, however the lowest problem set score will be dropped at the end of the term.
+
+    Grading
+
+ACTIVITIES
+
+PERCENTAGES
+
+Assignments
+
+45%
+
+Midterm exam
+
+25%
+
+Final project
+
+30%
+
+    Calendar
+
+SES #
+
+TOPICS
+
+KEY DATES
+
+L1
+
+Overview of linear PDEs and analogies with matrix algebra
+
+L2
+
+Poisson’s equation and eigenfunctions in 1d: Fourier sine series
+
+L3
+
+Finite-difference methods and accuracy
+
+L4
+
+Discrete vs. continuous Laplacians: Symmetry and dot products
+
+Optional
+
+Julia Tutorial
+
+L5
+
+Diagonalizability of infinite-dimensional Hermitian operators
+
+Problem set 1 due
+
+L6
+
+Start with a truly discrete (finite-dimensional) system, and then derive the continuum PDE model as a limit or approximation
+
+L7
+
+Start in 1d with the “Sturm-Liouville operator”, generalize Sturm-Liouville operators to multiple dimensions
+
+L8
+
+Music and wave equations, Separation of variables, in time and space
+
+Problem set 2 due
+
+L9
+
+Separation of variables in cylindrical geometries: Bessel functions
+
+L10
+
+General Dirichlet and Neumann boundary conditions
+
+L11
+
+Multidimensional finite differences
+
+L12
+
+Kronecker products
+
+Problem set 3 due
+
+L13
+
+The min-max theorem
+
+L14
+
+Green’s functions with Dirichlet boundaries
+
+L15
+
+Reciprocity and positivity of Green’s functions
+
+L16
+
+Delta functions and distributions
+
+L17
+
+Green’s function of ∇2 in 3d for infinite space, the method of images
+
+Problem set 4 due
+
+L18
+
+The method of images, interfaces, and surface integral equations
+
+L19
+
+Green’s functions in inhomogeneous media: Integral equations and Born approximations
+
+L20
+
+Dipole sources and approximations, Overview of time-dependent problems
+
+L21
+
+Time-stepping and stability: Definitions, Lax equivalence
+
+L22
+
+Von Neumann analysis and the heat equation
+
+Problem set 5 due
+
+L23
+
+Algebraic properties of wave equations and unitary time evolution, Conservation of energy in a stretched string
+
+L24
+
+Staggered discretizations of wave equations
+
+L25
+
+Traveling waves: D’Alembert’s solution
+
+L26
+
+Group-velocity derivation, Dispersion
+
+Midterm Exam
+
+L27
+
+Material dispersion and convolutions
+
+L28
+
+General topic of waveguides, Superposition of modes, Evanescent modes
+
+L29
+
+Waveguide modes, Reduced eigenproblem
+
+L30
+
+Guidance, reflection, and refraction at interfaces between regions with different wave speeds
+
+L31
+
+Numerical examples of total internal reflection
+
+L32
+
+Perfectly matched layers (PML)
+
+L33
+
+Perturbation theory and Hellman-Feynman theorem
+
+L34
+
+Finite element methods: Introduction
+
+L35
+
+Galerkin discretization
+
+L36
+
+Convergence proof for the finite-element method, Boundary conditions and the finite-element method
+
+L37
+
+Finite-element software
+
+L38
+
+Symmetry and linear PDEs
+
+Final project due
+
+===== assignments/index.html =====
+
+PROBLEMS
+
+SOLUTIONS
+
+ASSOCIATED FILES
+
+Problem Set 1 (PDF)
+
+Probelm Set Solution 1 (PDF)
+
+Problem Set 2 (PDF)
+
+Probelm Set Solution 2 (PDF)
+
+Problem Set 3 (PDF)
+
+Probelm Set Solution 3 (PDF)
+
+IJulia notebook
+
+Problem Set 4 (PDF)
+
+Probelm Set Solution 4 (PDF)
+
+IJulia notebook
+
+Problem Set 5 (PDF)
+
+Probelm Set Solution 5 (PDF)
+
+===== exams/index.html =====
+
+Midterm Exam (PDF)
+
+Midterm Exam Solution (PDF)

@@ -1,0 +1,1075 @@
+
+
+===== calendar/index.html =====
+
+LEC #
+
+TOPICS
+
+KEY DATES
+
+Week 1 covers Lectures 1 and 2.
+
+1
+
+Course overview, Newton’s method for root-finding
+
+2
+
+Floating-point arithmetic
+
+Week 2 covers Lectures 3–5.
+
+3
+
+Floating-point summation and backwards stability
+
+4
+
+Norms on vector spaces
+
+5
+
+Condition numbers
+
+Problem set 1 due
+
+Week 3 covers Lectures 6–8.
+
+6
+
+Numerical methods for ordinary differential equations
+
+7
+
+The SVD, its applications, and condition numbers
+
+8
+
+Linear regression and the generalized SVD
+
+Week 4 covers Lectures 9–11.
+
+9
+
+Solving the normal equations by QR and Gram-Schmidt
+
+10
+
+Modified Gram-Schmidt and Householder QR
+
+11
+
+Matrix operations, caches, and blocking
+
+Problem set 2 due
+
+Week 5 covers Lectures 12–14.
+
+12
+
+Cache-oblivious algorithms and spatial locality
+
+13
+
+LU factorization and partial pivoting
+
+14
+
+Cholesky factorization and other specialized solvers. Eigenproblems and Schur factorizations
+
+Week 6 covers Lectures 15–17.
+
+15
+
+Eigensolver algorithms: Companion matrices, ill-conditioning, and Hessenberg factorization
+
+16
+
+The power method and the QR algorithm
+
+17
+
+Shifted QR and Rayleigh quotients
+
+Problem set 3 due
+
+Week 7 covers Lectures 18–20.
+
+18
+
+Krylov methods and the Arnoldi algorithm
+
+19
+
+Arnoldi and Lanczos with restarting
+
+20
+
+The GMRES algorithm and convergence of GMRES and Arnoldi
+
+Final project proposal due
+
+Week 8 covers Lectures 21–23.
+
+21
+
+Preconditioning techniques. The conjugate-gradient method
+
+22
+
+Convergence of conjugate gradient
+
+23
+
+Biconjugate gradient algorithms
+
+Problem set 4 due
+
+Week 9 covers Lectures 24–26.
+
+24
+
+Sparse-direct solvers
+
+25
+
+Overview of optimization algorithms
+
+Take-home midterm exam due before Lec #25
+
+26
+
+Adjoint methods
+
+Week 10 covers Lectures 27 and 28.
+
+27
+
+Adjoint methods for eigenproblems and recurrence relations
+
+28
+
+Trust-regions methods and the CCSA algorithm
+
+Week 11 covers Lectures 29–31.
+
+29
+
+Lagrange dual problems
+
+30
+
+Quasi-Newton methods and the BFGS algorithm
+
+31
+
+Derivation of the BFGS update
+
+Week 12 covers Lectures 32–34.
+
+32
+
+Derivative-free optimization by linear and quadratic approximations
+
+33
+
+Numerical integration and the convergence of the trapezoidal rule
+
+34
+
+Clenshaw-Curtis quadrature
+
+Week 13 covers Lectures 35–37.
+
+35
+
+Chebyshev approximation
+
+36
+
+Integration with weight functions, and Gaussian quadrature
+
+37
+
+Adaptive and multidimensional quadrature
+
+Week 14 covers Lectures 38 and 39.
+
+38
+
+The discrete Fourier transform (DFT) and FFT algorithms
+
+39
+
+FFT algorithms and FFTW
+
+Final project due at the end of term
+
+===== syllabus/index.html =====
+
+Course Meeting Times
+
+Lectures: 3 sessions / week, 1 hour / session
+
+    Prerequisites
+
+18.06 Linear Algebra, 18.700 Linear Algebra, or equivalents
+
+    Description
+
+This course is an advanced introduction to numerical linear algebra and related numerical methods. Topics include direct and iterative methods for linear systems, eigenvalue decompositions and QR/SVD factorizations, stability and accuracy of numerical algorithms, the IEEE floating-point standard, sparse and structured matrices, and linear algebra software. Other topics may include memory hierarchies and the impact of caches on algorithms, nonlinear optimization, numerical integration, FFTs, and sensitivity analysis. Problem sets will involve use of Julia, a MATLAB®-like environment (little or no prior experience required; you will learn as you go).
+
+    Required Textbook
+
+Trefethen, Lloyd N. and David Bau III. Numerical Linear Algebra. SIAM: Society for Industrial and Applied Mathematics, 1997. ISBN: 9780898713619.
+
+    Additional Readings
+
+Barrett, Richard, Michael Berry, et al. Templates for the Solution of Linear Systems: Building Blocks for Iterative Methods. SIAM: Society for Industrial and Applied Mathematics, 1987. ISBN: 9780898713282.
+
+Bai, Zhaojun, James Demmel, et al. Templates for the Solution of Algebraic Eigenvalue Problems: a Practical Guide. SIAM: Society for Industrial and Applied Mathematics, 1987. ISBN: 9780898714715.
+
+    Course Requirements
+
+There are four problem sets, a take-home midterm exam, and a final project.
+
+    Collaboration Policies
+
+Talk to anyone you want to and read anything you want to, with three exceptions: First, you may not refer to homework solutions from the previous terms. Second, make a solid effort to solve a problem on your own before discussing it with classmates or googling. Third, no matter whom you talk to or what you read, write up the solution on your own, without having their answer in front of you.
+
+    Final Project
+
+The final project will be a 8–15 page paper (single-column, single-spaced, ideally using the style template from the SIAM Journal on Numerical Analysis), reviewing some interesting numerical algorithm not covered in the course. [Since this is not a numerical Partial Differential Equations course, the algorithm should not be an algorithm for turning PDEs into finite/discretized systems; however, your project may take a PDE discretization as a given “black box” and look at some other aspect of the problem, e.g. iterative solvers.] Your paper should be written for an audience of your peers in the class, and should include example numerical results (by you) from application to a realistic problem (small-scale is fine), discussion of accuracy and performance characteristics (both theoretical and experimental), and a fair comparison to at least one competing algorithm for the same problem. Like any review paper, you should thoroughly reference the published literature (citing both original articles and authoritative reviews/books where appropriate [rarely web pages]), tracing the historical development of the ideas and giving the reader pointers on where to go for more information and related work and later refinements, with references cited throughout the text (enough to make it clear what references go with what results). (Note: you may re-use diagrams from other sources, but all such usage must be explicitly credited; not doing so is plagiarism.) Model your paper on academic review articles (e.g. read SIAM Review and similar journals for examples).
+
+Frequently asked questions about the final project:
+
+Does it have to be about numerical linear algebra? No. It can be any numerical topic (basically, anything where you are computing a conceptually real result, not integer computations), excluding algorithms for discretizing PDEs.
+
+Can I use a matrix from a discretized PDE? Yes. You can take a matrix from the PDE as input and then talk about iterative methods to solve it, etcetera. I just don’t want the paper to be about the PDE discretization technique itself.
+
+How formal is the proposal? Very informal—one page describing what you plan to do, with a couple of references that you are using as starting points. Basically, the proposal is just so that I can verify that what you are planning is reasonable and to give you some early feedback.
+
+How much code do I need to write? A typical project (there may be exceptions) will include a working proof-of-concept implementation, e.g. in Julia or Python or MATLAB, that you wrote to demonstrate that you understand how the algorithm works. Your code does not have to be competitive with “serious” implementations, and I encourage you to download and try out existing “serious” implementations (where available) for any large-scale testing and comparisons.
+
+How should I do performance comparisons? Be very cautious about timing measurements: unless you are measuring highly optimized code or only care about orders of magnitude, timing measurements are more about implementation quality than algorithms. Better to measure something implementation independent (like flop counts, or matrix-vector multiplies for iterative algorithms, or function evaluations for integrators/optimizers), although such measures have their own weaknesses.
+
+    Grading
+
+ACTIVITIES
+
+PERCENTAGES
+
+Problem sets
+
+33%
+
+Mid-term exam
+
+33%
+
+Final project
+
+34%
+
+===== week-1/index.html =====
+
+Lecture 1: Course Overview, Newton’s Method for Root-Finding
+
+    Summary
+
+Brief overview of the huge field of numerical methods and outline of the small portion that this course will cover. Key new concerns in numerical analysis, which don’t appear in more abstract mathematics, are (i) performance (traditionally, arithmetic counts, but now memory access often dominates) and (ii) accuracy (both floating-point roundoff errors and also convergence of intrinsic approximations in the algorithms).
+
+As a starting example, we considered the convergence of Newton’s method (as applied to square roots); see the handout and Julia notebook below.
+
+Lecture 1 handout: Square Roots via Newton’s Method (PDF)
+
+Lecture 1 notebook: Square Roots
+
+    Assignment
+
+Problem set 1 (PDF)
+
+Problem set 1 notebook: Problem set 1
+
+Problem set 1 solutions (PDF)
+
+Problem set 1 solutions notebook: Problem set 1 solutions
+
+    Further Reading
+
+Newton’s method from Wikipedia is a reasonable starting point. Googling “Newton’s method” can find lots of references.
+
+Beware that the terminology for the rate of convergence (linear, quadratic, etc.) is somewhat different in this context from the terminology for discretization schemes (first-order, second-order, etc.); see e.g. the linked Wikipedia article.
+
+    Lecture 2: Floating-Point Arithmetic
+
+    Summary
+
+The basic issue is that, for computer arithmetic to be fast, it has to be done in hardware, operating on numbers stored in a fixed, finite number of digits (bits). As a consequence, only a finite subset of the real numbers can be represented, and the question becomes which subset to store, how arithmetic on this subset is defined, and how to analyze the errors compared to theoretical exact arithmetic on real numbers.
+
+In floating-point arithmetic, we store both an integer coefficient and an exponent in some base: essentially, scientific notation. This allows large dynamic range and fixed relative accuracy: if fl(x) is the closest floating-point number to any real x, then |fl(x)-x| < ε|x| where ε is the machine precision. This makes error analysis much easier and makes algorithms mostly insensitive to overall scaling or units, but has the disadvantage that it requires specialized floating-point hardware to be fast. Nowadays, all general-purpose computers, and even many little computers like your cell phones, have floating-point units.
+
+Went through some simple examples in Julia (see notebook below), illustrating basic syntax and a few interesting tidbits, in particular on the accuracy of summation algorithms, that we will investigate in more detail later.
+
+Overview of floating-point representations, focusing on the IEEE 754 standard (see also handout from previous lecture). The key point is that the nearest floating-point number to x, denoted fl(x), has the property of uniform relative precision (for |x| and 1/|x| less than some range, ≈10308 for double precision) that |fl(x)−x| ≤ εmachine|x|, where εmachine is the relative “machine precision” (about 10−16 for double precision). There are also a few special values: ±Inf (e.g. for overflow), NaN, and ±0 (e.g. for underflow).
+
+Lecture 2 handout:
+
+Floating-Point Arithmetic
+
+Some Myths about Floating-Point Arithmetic (PDF)
+
+    Further Reading
+
+What Every Computer Scientist Should Know About Floating Point Arithmetic by David Goldberg.
+
+How Java’s Floating-Point Hurts Everyone Everywhere (PDF) by William Kahan and Joseph Darcy. This article contains a nice discussion of floating-point myths and misconceptions.
+
+Read “Lecture 13” in the textbook Numerical Linear Algebra.
+
+    Julia Tutorial
+
+We introduced the Julia Programming Language that we will use this term.
+
+Julia & IJulia Cheat-Sheet (PDF)
+
+Introduction to Julia (PDF)
+
+Julia for Numerical Computation in MIT Courses
+
+===== week-2/index.html =====
+
+Lecture 3: Floating-Point Summation and Backwards Stability
+
+    Summary
+
+Analyzed the accumulated floating-point roundoff errors (see handouts below), explaining the results that we observed experimentally in the Julia notebook of the previous lecture. In those experiments, all of the inputs were non-negative, so that the “condition number” factor in the derivation equalled 1. In general, though, if you have cancellations between summands of opposite signs, the same analysis shows that the relative error of the output can be arbitrarily large.
+
+Stability: Gave the obvious definition of accuracy, what we might call “forwards stability” = almost the right answer for the right input. Showed that this is often too strong; e.g. adding a sequence of numbers is not forwards stable. (Basically because the denominator in the relative forwards error, which is the exact sum, can be made arbitrarily small via cancellations.)
+
+Define asymptotic notation O(ε): f(ε) is O(g(ε)) if there exist some constants C, ε0 > 0 such that |f(ε)| < C|g(ε)| for all |ε|<ε\(_0\). That is, g(ε) is an asymptotic upper bound for f(ε) as ε goes to zero, ignoring constant factors C. (A similar notation is used in computational complexity theory, but in the limit of large arguments n.) In the definitions of stability, we technically require uniform convergence: we must have O(ε) errors with the same constants C and ε\(_0\) independent of the inputs x. (The constants can depend on the dimension of x, however.)
+
+More generally, we apply a weaker condition: “stability” = almost the right answer for almost the right input.
+
+Often, it is sufficient to prove “backwards stability” = right answer for almost the right input. Showed that, in our example of adding a sequence of numbers, backwards stability seems to work where forwards stability failed. Then more rigorously proved that floating-point summation of n numbers is backwards stable.
+
+Lecture 3 handout 1: Notes on the Accuracy of Naive Summation (PDF)
+
+Lecture 3 handout 2: Backwards Stability of Recursive Summation (PDF)
+
+    Further Reading
+
+What Every Computer Scientist Should Know About Floating Point Arithmetic by David Goldberg.
+
+How Java’s Floating-Point Hurts Everyone Everywhere (PDF) by William Kahan and Joseph Darcy. This article contains a nice discussion of floating-point myths and misconceptions.
+
+Read “Lectures 3 and 13–15” in the textbook Numerical Linear Algebra.
+
+Wikipedia article on “Big O Notation”; note that for expressions like O(ε) we are looking in the limit of small arguments rather than of large arguments (as in complexity theory), but otherwise the ideas are the same.
+
+    Lecture 4: Norms on Vector Spaces
+
+    Summary
+
+When quantifying errors, a central concept is a norm, and we saw in our proof of backwards stability of summation that the choice of norm seems important. Defined norms (as in Lecture 3 of Trefethen): for a vector space V, a norm takes any v ∈ V and gives you a real number ‖v‖ satisfying three properties:
+
+Positive definite: ‖v‖ ≥ 0, and = 0 if and only if v = 0
+
+Scaling: ‖αv‖ = |α|⋅‖v‖ for any scalar α.
+
+Triangle inequality: ‖v+w‖ ≤ ‖v‖ + ‖w‖
+
+There are many norms, for many different vector spaces. Gave examples of norms of column vectors: L\(_p\) norms (usually \(p\) = 1, 2, or \(\infty\)) and weighted L\(_2\) norms. A complete (= continuous, essentially) normed vector space is called a Banach space, and these error concepts generalize to f(x) when f and x are in any Banach spaces (including scalars, column vectors, matrices, …though infinite-dimensional Banach spaces are trickier).
+
+Especially important in numerical analysis are functions where the inputs and/or outputs are matrices, and for these cases we need matrix norms. The most important matrix norms are those that are related to matrix operations. Started with the Frobenius norm. Related the Frobenius norm ‖A‖F to the square root of the sum of eigenvalues of A*A, which are called the singular values σ2; we will do much more on singular values later, but for now noted that they equal the squared eigenvalues of A if A*=A (Hermitian). Also defined the induced matrix norm, and bounded it below by the maximum eigenvalue magnitude of A (if A is square). For the L2 induced norm, related it (without proof for now) to the maximum singular value. A useful property of the induced norm is ‖AB‖ ≤ ‖A‖⋅‖B‖. Multiplication by a unitary matrix Q (Q* = Q-1) preserves both the Frobenius and L2 induced norms.
+
+Equivalence of norms: Described fact that any two norms are equivalent up to a constant bound, and showed that this means that stability in one norm implies stability in all norms. Sketched proof (only skimmed this): (i) show we can reduce the problem to proving any norm is equivalent to e.g. L1 on (ii) the unit circle; (iii) show any norm is continuous; and (ii) use a result from real analysis: a continuous function on a closed/bounded (compact) set achieves its maximum and minimum, the extreme value theorem. See handout below.
+
+Lecture 4 handout: Notes on the Equivalence of Norms (PDF)
+
+    Further Reading
+
+Read “Lecture 3” in the textbook Numerical Linear Algebra.
+
+If you don’t immediately recognize that A*A has nonnegative real eigenvalues (it is positive semidefinite), now is a good time to review your linear algebra; see also “Lecture 24” in the textbook Numerical Linear Algebra.
+
+    Lecture 5: Condition Numbers
+
+    Summary
+
+Related backwards error to forwards error, and backwards stability to forwards error (or “accuracy” as the book calls it). Show that, in the limit of high precision, the forwards error can be bounded by the backwards error multiplied by a quantity κ, the relative condition number. The nice thing about κ is that it involves only exact linear algebra and calculus, and is completely separate from considerations of floating-point roundoff. Showed that, for differentiable functions, κ can be written in terms of the induced norm of the Jacobian matrix.
+
+Calculated condition number for square root, summation, and matrix-vector multiplication, as well as solving Ax = b, similar to the book. Defined the condition number of a matrix: for f(x) = Ax, the condition number is ‖A‖⋅‖x‖/‖Ax‖, which is bounded above by κ(A) = ‖A‖⋅‖A-1‖.
+
+Related matrix L2 norm to eigenvalues of B = A*A. B is obviously Hermitian (B* = B), and with a little more work showed that it is positive semidefinite: x*Bx ≥ 0 for any x. Reviewed and re-derived properties of eigenvalues and eigenvectors of Hermitian and positive-semidefinite matrices. Hermitian means that the eigenvalues are real, the eigenvectors are orthogonal (or can be chosen orthogonal). Also, a Hermitian matrix must be diagonalizable (I skipped the proof for this; we will prove it later in a more general setting). Positive semidefinite means that the eigenvalues are nonnegative.
+
+Proved that, for a Hermitian matrix B, the Rayleigh quotient R(x) = x*Bx/x*x is bounded above and below by the largest and smallest eigenvalues of B (the “min–max theorem”). Hence showed that the L2 induced norm of A is the square root of the largest eigenvalue of B = A*A. Similarly, showed that the L2 induced norm of A-1, or more generally the supremum of ‖x‖/‖Ax‖, is equal to the square root of the inverse of the smallest eigenvalue of A*A.
+
+Understanding norms and condition numbers of matrices therefore reduces to understanding the eigenvalues of A*A (or AA*). However, looking at it this way is unsatisfactory for several reasons. First, we would like to solve one eigenproblem, not two. Second, working with things like A*A explicitly is often bad numerically, because it squares the condition number [showed that κ(A*A) = κ(A)2] and hence exacerbates roundoff errors. Third, we would really like to get some better understanding of A itself. All of these concerns are addressed by the singular value decomposition or SVD, which we will derive next time.
+
+    Assignment
+
+Problem set 2 (PDF)
+
+Problem set 2 solutions (PDF)
+
+    Further Reading
+
+Read “Lectures 12, 14, 15, and 24” in the textbook Numerical Linear Algebra.
+
+Any linear-algebra textbook for a review of eigenvalue problems, especially Hermitian/real-symmetric ones.
+
+Errors, Norms, and Condition Numbers
+
+===== week-3/index.html =====
+
+Lecture 6: Numerical Methods for Ordinary Differential Equations
+
+    Summary
+
+This lecture is given by MIT Applied Math Instructor, Dr. Christopher Rackauckas. In this lecture we will discuss the current state of software in differential equations and see how the continued advances in computer science and numerical methods are likely to impact our software in the near future. Issues such as efficiency improvements for stiff and non-stiff differential equations will be addressed from a numerical analysis standpoint but backed with recent benchmarking results. Newer mathematical topics like random ordinary differential equations, jump diffusion equations, and adaptivity for stochastic differential equations will be introduced and the successes and limitations in current automatic software solutions will be discussed. We will close with a discussion on how recent computational advancements have been influencing the software implementations, specifically showing the effects of generic typing over abstract algorithms and implicit parallelism.
+
+Lecture 6 handout: Modern Differential Equations Solver Software: Where We Are and Where We’re Headed (PDF - 2.4MB) (Courtesy of Christopher Rackauckas. Used with permission.)
+
+    Further Reading
+
+A Comparison Between Differential Equation Solver Suites In MATLAB, R, Julia, Python, C, Mathematica, Maple, and Fortran by Christopher Rackauckas.
+
+Differential Equations package for Julia by Christopher Rackauckas.
+
+Video of Intro to Solving Differential Equations in Julia by Christopher Rackauckas.
+
+    Lecture 7: The SVD, its Applications, and Condition Numbers
+
+    Summary
+
+This lecture is given by guest lecturer, Prof. Alan Edelman. In this lecture we discussed SVD, relationship to L2 norms and condition numbers, as well as applications (e.g. principal components analysis).
+
+    Further Reading
+
+Read “Lectures 4 and 5” in the textbook Numerical Linear Algebra.
+
+    Lecture 8: Linear Regression and the Generalized SVD
+
+    Summary
+
+This lecture is given by guest lecturer, Prof. Alan Edelman. In this lecture we discussed generalized SVD (GSVD), least-square problems (via QR or SVD) and different viewpoints on linear regression: linear algebra, optimization, statistics, and machine learning.
+
+Lecture 8 notebook: Many Viewpoints on Linear Regression
+
+    Further Reading
+
+Read “Lectures 7 and 11” in the textbook Numerical Linear Algebra.
+
+The GSVD: Where are the Ellipses?, Matrix Trigonometry, and more by Alan Edelman and Yuyang Wang.
+
+===== week-4/index.html =====
+
+Lecture 9: Solving the Normal Equations by QR and Gram-Schmidt
+
+    Summary
+
+Discussed solution of normal equations. Discussed condition number of solving normal equations directly, and noted that it squares the condition number—not a good idea if we can avoid it.
+
+Introduced the alternative of QR factorization (finding an orthonormal basis for the column space of the matrix). Explained why, if we can do it accurately, this will give a good way to solve least-squares problems.
+
+Gave the simple, but unstable, construction of the Gram-Schmidt algorithm, to find a QR factorization. Analyzed its O(mn2) complexity (specifically, 2mn2 flops), and commented that the “same” projection qqᵀa requires O(m2) operations if you perform it as (qqT)a but O(m) operations if you perform it as q(qTa) — matrix operations are associative (but not commutative), but where you put the parentheses can make a big difference in performance!
+
+Discussed loss of orthogonality in classical Gram-Schmidt, using a simple example, especially in the case where the matrix has nearly dependent columns to begin with.
+
+    Further Reading
+
+Read “Lectures 7, 8, 18, and 19” in the textbook Numerical Linear Algebra.
+
+Gram-Schmidt Orthogonalization (PDF) (Courtesy of Per-Olof Persson. Used with permission.)
+
+Gram-Schmidt process on Wikipedia.
+
+    Lecture 10: Modified Gram-Schmidt and Householder QR
+
+    Summary
+
+Discussed loss of orthogonality in classical Gram-Schmidt, using a simple example, especially in the case where the matrix has nearly dependent columns to begin with. Showed modified Gram-Schmidt and argued how it (mostly) fixes the problem. Numerical examples (see notebook below).
+
+Re-interpreted Gram-Schmidt in matrix form as Q = AR1R2…, i.e. as multiplying A on the right by a sequence of upper-triangular matrices to get Q. The problem is that these matrices R may be very badly conditioned, leading to an inaccurate Q and loss of orthogonality.
+
+Instead of multiplying A on the right by R’s to get Q, however, we can instead multiply A on the left by Q’s to get R. This leads us to the Householder QR algorithm. Introduced Householder QR, emphasized the inherent stability properties of multiplying by a sequence of unitary matrices (as shown in Problem set 2). Showed how we can convert a matrix to upper-triangular form (superficially similar to Gaussian elimination) via unitary Householder reflectors.
+
+Lecture 10 handout: Householder Reflectors and Givens Rotations (PDF) (Courtesy of Per-Olof Persson. Used with permission.)
+
+Lecture 10 notebook: Classical vs. Modified Gram-Schmidt
+
+    Further Reading
+
+Read “Lectures 7, 8, 16, 18, and 19” in the textbook Numerical Linear Algebra. It turns out that modified GS is backwards stable in the sense that the product QR is close to A, i.e. the function f(A) = Q*R is backwards stable in MGS; this is why solving systems with Q, R (appropriately used as discussed in Trefethen Lecture 19) is an accurate approximation to solving them with A.
+
+For a review of the literature on backwards-stability proofs of MGS, see Paige, Christopher C., Miroslav Rozlozník, and Zdenvek Strakos “Modified Gram-Schmidt (MGS), Least Squares, and Backward Stability of MGS-GMRES.” SIAM J. Matrix Anal. Appl. 28, pp. 264–284.
+
+    Lecture 11: Matrix Operations, Caches, and Blocking
+
+    Summary
+
+Finished Householder QR derivation, including the detail that one has a choice of Householder reflectors…we choose the sign to avoid taking differences of nearly-equal vectors. Gave flop count, showed that we don’t need to explicitly compute Q if we store the Householder reflector vectors.
+
+Counting arithmetic operation counts is no longer enough. Illustrate this with some performance experiments on a much simpler problem, matrix multiplication (see handouts). This leads us to analyze memory-access efficiency and caches and points the way to restructuring many algorithms.
+
+Outline of the memory hierarchy: CPU, registers, L1/L2 cache, main memory, and presented simple 2-level ideal-cache model that we can analyze to get the basic ideas.
+
+Analyzed cache complexity of simple row-column matrix multiply, showed that it asymptotically gets no benefit from the cache. Presented blocked algorithm, and showed that it achieves optimal Θ(n³/√Z) cache complexity.
+
+Discussed some practical difficulties of the blocked matrix multiplication: algorithm depends on cache-size Z, and multi-level memories require multi-level blocking. Discussed how these ideas are applied to the design of modern linear-algebra libraries (LAPACK) by building them out of block operations (performed by an optimized BLAS).
+
+Lecture 11 handout: Performance Experiments with Matrix Multiplication (PDF)
+
+Ideal-Cache Terminology (PDF)
+
+    Assignment
+
+Problem set 3 (PDF)
+
+Problem set 3 solutions (PDF)
+
+    Further Reading
+
+Wikipedia has a reasonable introduction to “Locality of Reference” that you might find useful.
+
+The optimized matrix multiplication shown on the handouts is called “Automatically Tuned Linear Algebra Software (ATLAS).”
+
+“Cache-Oblivious Algorithms” describes ideal cache model and analysis for various algorithms.
+
+“MATLAB Incorporates LAPACK” is about the switch from LINPACK to LAPACK/BLAS in MATLAB.
+
+The lecture video “Cache-Efficient Algorithms” in 6.172 Performance Engineering of Software Systems include discussions of matrix multiplication.
+
+===== week-5/index.html =====
+
+Lecture 12: Cache-Oblivious Algorithms and Spatial Locality
+
+    Summary
+
+Introduced the concept of optimal cache-oblivious algorithms. Discussed cache-oblivious matrix multiplication in theory and in practice (see handout and Cache-Oblivious Algorithms by Matteo Frigo et al below).
+
+Discussion of spatial locality and cache lines, with examples of dot products and matrix additions (both of which are “level 1 BLAS” operations with no temporal locality); you’ll do more on this in Problem set 3.
+
+Lecture 12 handout: Experiments with Cache-Oblivious Matrix Multiplication (PDF)
+
+Lecture 12 notebook: Experiments with Memory Access and Matrices
+
+    Further Reading
+
+Automatically Tuned Linear Algebra Software (ATLAS)
+
+Cache-Oblivious Algorithms by Matteo Frigo, et al.
+
+Register Allocation in Kernel Generators (PDF) by Matteo Frigo
+
+Row- and column-major order on Wikipedia
+
+    Lecture 13: LU Factorization and Partial Pivoting
+
+    Summary
+
+Review of Gaussian elimination. Reviewed the fact that this gives an A=LU factorization, and that we then solve Ax=b by solving Ly=b (doing the same steps to b that we did to A during elimination to get y) and then solving Ux=y (back substitution). Emphasized that you should almost never compute A-1 explicitly. It is just as cheap to keep L and U around, since triangular solves are essentially the same cost as a matrix-vector multiplication. Computing A-1 is usually a mistake: you can’t do anything with A-1 that you couldn’t do with L and U, and you are wasting both computations and accuracy in computing A-1. A-1 is useful in abstract manipulations, but whenever you see “x=A-1b” you should interpret it for computational purposes as solving Ax=b by LU or some other method.
+
+Introduced partial pivoting, and pointed out (omitting bookkeeping details) that this can be expressed as a PA=LU factorization where P is a permutation. Began to discuss backwards stability of LU, and mentioned example where U matrix grows exponentially fast with m to point out that the backwards stability result is practically useless here, and that the (indisputable) practicality of Gaussian elimination is more a result of the types of matrices that arise in practice.
+
+    Further Reading
+
+Read “Lectures 20–23” in the textbook Numerical Linear Algebra.
+
+    Lecture 14: Cholesky Factorization and other Specialized Solvers. Eigenproblems and Schur Factorizations
+
+    Summary
+
+Briefly discussed Cholesky factorization, which is Gaussian elimination for the special case of Hermitian positive-definite matrices, where we can save a factor of two in time and memory. More generally, if the matrix A has a special form, one can sometimes take advantage of this to have a more efficient Ax=b solver, for example: Hermitian positive-definite (Cholesky), tridiagonal or banded (linear-time solvers), lower/upper triangular (forward/back substitution), sparse (mostly zero—sparse-direct and iterative solvers, to be discussed later; typically only worthwhile when the matrix is much bigger than 1000×1000).
+
+New topic: eigenproblems. Reviewed the usual formulation of eigenproblems and the characteristic polynomial, mentioned extensions to generalized eigenproblems and SVDs. Discussed diagonalization, defective matrices, and the generalization of the Schur factorization.
+
+Discussed diagonalization, defective matrices, and the generalization of the Schur factorization. Proved (by induction) that every (square) matrix has a Schur factorization, and that for Hermitian matrices the Schur form is real and diagonal.
+
+    Further Reading
+
+Read “Lectures 20–23” in the textbook Numerical Linear Algebra.
+
+See all of the special cases of LAPACK’s Linear Equations.
+
+===== week-6/index.html =====
+
+Lecture 15: Eigensolver Algorithms: Companion Matrices, Ill-Conditioning, and Hessenberg Factorization
+
+    Summary
+
+Pointed out that an “LU-like” algorithm for eigenproblems, which computes the exact eigenvalues/eigenvectors (in exact arithmetic, neglecting roundoff) in a finite number of steps involving addition, subtraction, multiplication, division, and roots, is impossible. The reason is that no such algorithm exists (or can ever exist) to find roots of polynomials with degree greater than 4, thanks to a theorem by Abel, Galois and others in the 19th century. Used the companion matrix to show that polynomial root finding is equivalent to the problem of finding eigenvalues. Mentioned the connection to other classic problems of antiquity (squaring the circle, trisecting an angle, doubling the cube), which were also proved impossible in the 19th century.
+
+As a result, all eigenproblem methods must be iterative: they must consist of improving an initial guess, in successive steps, so that it converges towards the exact result to any desired accuracy, but never actually reaches the exact answer in general. A simple example of such a method is Newton’s method, which can be applied to iteratively approximate a root of any nonlinear function to any desired accuracy, given a sufficiently good initial guess.
+
+However, finding roots of the characteristic polynomial is generally a terrible way to find eigenvalues. Actually computing the characteristic polynomial coefficients and then finding the roots somehow (Newton’s method?) is a disaster, incredibly ill-conditioned: gave the example of Wilkinson’s polynomial. If we can compute the characteristic polynomial values implicitly somehow, directly from the determinant, then it is not too bad (if you are looking only for eigenvalues in some known interval, for example), but we haven’t learned an efficient way to do that yet. The way LAPACK and MATLAB actually compute eigenvalues, the QR method and its descendants, wasn’t discovered until 1960.
+
+The key to making most of the eigensolver algorithms efficient is reducing A to Hessenberg form: A=QHQ* where H is upper triangular plus one nonzero value below each diagonal. Unlike Schur form, Hessenberg factorization can be done exactly in a finite number [Θ(m3)] of steps (in exact arithmetic). H and A are similar: they have the same eigenvalues, and the eigenvector are related by Q. And once we reduce to Hessenberg form, all the subsequent operations we might want to do (determinants, LU or QR factorization, etcetera), will be fast. In the case of Hermitian A, showed that H is tridiagonal; in this case, most subsequent operations (even LU and QR factorization) will be Θ(m).
+
+Lecture 15 handout: Hessenberg Factorization (PDF)
+
+    Further Reading
+
+Read “Lectures 24 and 25” in the textbook Numerical Linear Algebra.
+
+See Studying Wilkinson’s Polynomial in Julia for some experiments with polynomial roots.
+
+Eigenvalues: The Key Idea
+
+    Lecture 16: The Power Method and the QR Algorithm
+
+    Summary
+
+Reviewed power method for biggest-|λ| eigenvector/eigenvalue and its convergence rate.
+
+Discussed how to use the power method to get multiple eigenvalues/vectors of Hermitian matrices by “deflation” (using orthogonality of eigenvectors). Discussed how, in principle, QR factorization of An for large n will give the eigenvectors and eigenvalues in descending order of magnitude, but how this is killed by roundoff errors.
+
+Unshifted QR method: proved that repeatedly forming A=QR, then replacing A with RQ (as in Problem set 3) is equivalent to QR factorizing An. But since we do this while only multiplying repeatedly by unitary matrices, it is well conditioned and we get the eigenvalues accurately.
+
+To make the QR method faster, we first reduce to Hessenberg form; you will show in Problem set 3 that this is especially fast when A is Hermitian and the Hessenberg form is tridiagonal. Second, we use shifts. In particular, the worst case for the QR method, just as for the power method, is when eigenvalues are nearly equal. We can fix this by shifting.
+
+Discussed inverse iteration and shifted-inverse iteration. Discussed Rayleigh-quotient iteration (shifted-inverse iteration with the Rayleigh-quotient eigenvalue estimate as the shift) and its convergence rate in the Hermitian case. How, for Hermitian matrix the eigenvalue estimate has a much smaller error than the eigenvector (the error is squared) due to the fact that the eigenvalue is an extremum.
+
+    Further Reading
+
+Read “Lectures 27–30” in the textbook Numerical Linear Algebra.
+
+The QR Algorithm I (PDF) (Courtesy of Per-Olof Persson. Used with permission.)
+
+The QR Algorithm II (PDF) (Courtesy of Per-Olof Persson. Used with permission.)
+
+    Lecture 17: Shifted QR and Rayleigh Quotients
+
+    Summary
+
+Brief discussion of shifted QR method.
+
+There are a number of additional tricks to further improve things, the most important of which is probably the Wilkinson shift: estimating μ from a little 2×2 problem from the last two columns to avoid problems in cases e.g. where there are two equal and opposite eigenvalues. Some of these tricks (e.g. the Wilkinson shift) are described in the book, and some are only in specialized publications. If you want the eigenvectors as well as eigenvalues, it turns out to be more efficient to use a more recent “divide and conquer” algorithm, summarized in the book, but where the details are especially tricky and important. However, at this point I don’t want to cover more gory details in this course. Although it is good to know the general structure of modern algorithms, especially the fact that they look nothing like the characteristic-polynomial algorithm you learn as an undergraduate, as a practical matter you are always just going to call LAPACK if the problem is small enough to solve directly. Matters are different for much larger problems, where the algorithms are not so bulletproof and one might need to get into the guts of the algorithms; this will lead us into the next topic of the course, iterative algorithms for large systems, in subsequent lectures.
+
+Briefly discussed Golub-Kahn bidiagonalization method for SVD, just to get the general flavor. At this point, however, we are mostly through with details of dense linear-algebra techniques: the important thing is to grasp the fundamental ideas rather than zillions of little details, since in practice you’re just going to use LAPACK anyway.
+
+Start discussing (at a very general level) a new topic: iterative algorithms, usually for sparse matrices, and in general for matrices where you have a fast way to compute Ax matrix-vector products but cannot (practically) mess around with the specific entries of A.
+
+Emphasized that there are many iterative methods, and that there is no clear “winner” or single bulletproof library that you can use without much thought (unlike LAPACK for dense direct solvers). It is problem-dependent and often requires some trial and error. Then there is the whole topic of preconditioning, which we will discuss more later, which is even more problem-dependent. Briefly listed several common techniques for linear systems (Ax=b) and eigenproblems (Ax=λx or Ax=λBx).
+
+    Further Reading
+
+Read “Lectures 27–30” in the textbook Numerical Linear Algebra.
+
+The QR Algorithm I (PDF) (Courtesy of Per-Olof Persson. Used with permission.)
+
+The QR Algorithm II (PDF) (Courtesy of Per-Olof Persson. Used with permission.)
+
+===== week-7/index.html =====
+
+Lecture 18: Krylov Methods and the Arnoldi Algorithm
+
+    Summary
+
+Gave simple example of power method, which we already learned. This, however, only keeps the most recent vector Anv and throws away the previous ones. Introduced Krylov subspaces, and the idea of Krylov subspace methods: find the best solution in the whole subspace 𝒦n spanned by {b,Ab,…,An-1b}.
+
+Presented the Arnoldi algorithm. Unlike the book, I start the derivation by viewing it as a modified Gram-Schmidt process, and prove that it is equivalent (in exact arithmetic) to GS on {b,b,Ab,A²b,…}, so it is an orthonormal basis for 𝒦n. Then we showed that this corresponds to partial Hessenberg factorization: AQn = QnHn + h(n+1)nqn+1enᵀ where Hn is upper-Hessenberg.
+
+Discussed what it means to find the “best” solution in the Krylov subspace 𝒦n. Discussed the general principle of Rayleigh-Ritz methods for approximately solving the eigenproblem in a subspace: finding the Ritz vectors/values (= eigenvector/value approximations) with a residual perpendicular to the subspace (a special case of a Galerkin method).
+
+For Hermitian matrices A, I showed that the max/min Ritz values are the maximum/minimum of the Rayleigh quotient in the subspace, via the min-max theorem. In fact, in this case Hn is Hermitian as well, so Hn is tridiagonal and most of the dot products in the Arnoldi process are zero. Hence Arnoldi reduces to a three-term recurrence, and the Ritz matrix is tridiagonal. This is called the Lanczos algorithm.
+
+Noted that n steps of Arnoldi requires Θ(mn²) operations and Θ(mn) storage. If we only care about the eigenvalues and not the eigenvectors, Lanczos requires Θ(mn) operations and Θ(m+n) storage. However, this is complicated by rounding problems that we will discuss in the next lecture.
+
+    Further Reading
+
+Read “Lectures 31–34” in the textbook Numerical Linear Algebra.
+
+Online book Templates for the Solution of Linear Systems: Building Blocks for Iterative Methods by Richard Barrett et al.
+
+Online book Templates for the Solution of Algebraic Eigenvalue Problems: A Practical Guide by Zhaojun Bai et al.
+
+    Lecture 19: Arnoldi and Lanczos with Restarting
+
+    Summary
+
+Showed some computational examples (notebook above) of Arnoldi convergence. Discussed how rounding problems cause a loss of orthogonality in Lanczos, leading to “ghost” eigenvalues where extremal eigenvalues re-appear. In Arnoldi, we explicitly store and orthogonalize against all qj vectors, but then another problem arises: this becomes more and more expensive as n increases.
+
+A solution to the loss of orthogonality in Lanczos and the growing computational effort in Arnoldi is restarting schemes, where we go for n steps and then restart with the k “best” eigenvectors. If we restart with k=1 every step, then we essentially have the power method, so while restarting makes the convergence worse the algorithm still converges, and converges significantly faster than the power method for k>1.
+
+Explained why restarting properly is nontrivial for k>1: we need to restart in such a way that maintains the Arnoldi (or Lanczos) property AQn = QnHn + rnenᵀ where Hn is upper-Hessenberg, rn is orthogonal to Qn, and enᵀ is only nonzero in the last column. In particular, showed that the “obvious” naive restarting algorithm using k Ritz vectors almost works, but messes up the enᵀ property. See the handout and notebook below.
+
+Lecture 19 handout: Why Restarting Arnoldi/Lanczos is not Trivial (PDF)
+
+Lecture 19 notebook: Experiments with Arnoldi Iterations
+
+    Further Reading
+
+See the section on Implicitly Restarted Lanczos Method in Templates for the Solution of Algebraic Eigenvalue Problems: A Practical Guide by Zhaojun Bai et al.
+
+    Lecture 20: The GMRES Algorithm and Convergence of GMRES and Arnoldi
+
+    Summary
+
+Introduced the GMRES algorithm: compute the basis Qn for 𝒦n as in Arnoldi, but then minimize the residual ‖Ax-b‖2 for x∈𝒦n using this basis. This yields a small (n+1)×n least-squares problem involving Hn.
+
+Discussed the convergence rate of GMRES and Arnoldi in terms of polynomial approximations. Following the book closely, showed that the relative errors (the residual norm ‖Ax-νx‖ or ‖Ax-b‖) can be bounded by minimizing the value p(λ) of a polynomial p(z) evaluated at the eigenvalues, where p has degree n after the nth iteration. In Arnoldi, the λn coefficient of p(λ) is 1, whereas in GMRES the constant coefficient p(0)=1. (There is also a factor of the condition number of the eigenvector matrix in GMRES, so it is favorable for the eigenvectors to be near-orthogonal, i.e. for the matrix to be near-normal, see normal matrix.)
+
+Using this, we can see that the most favorable situation occurs when the eigenvalues are grouped into a small cluster, or perhaps a few small clusters, since we can then make p(λ) small with a low-degree polynomial that concentrates a few roots in each cluster. This means that Arnoldi/GMRES will achieve small errors in only a few iterations. Moreover we can see that a few outlying eigenvalues aren’t a problem, since p(z) will quickly attain roots there and effectively eliminate those eigenvalues from the error—this quantifies the intuition that Krylov methods “improve the condition number” of the matrix as the iteration proceeds, which is why the condition-number bounds on the error are often pessimistic. Conversely, the worst case will be when the eigenvalues are all spread out uniformly in some sense. Following examples 35.1 and 35.2 in the book, you can actually have two matrices with very similar small condition numbers but very different GMRES convergence rates, if in one case the eigenvalues are clustered and in the other case the eigenvalues are spread out in a circle around the origin (i.e. with clustered magnitudes |λ| but different phase angles).
+
+Contrasted convergence with Arnoldi/Lanczos. As in the book, showed that Arnoldi also minimizes a polynomial on the eigenvalues, except that in this case the coefficient of the highest degree term is constrained to be 1. (We proceeded somewhat backwards from the book: the book started with polynomial minimization and derived the Rayleigh-Ritz eigenproblem, whereas we went in the reverse direction.) Showed that this set of polynomials is shift-invariant, which explains why (as we saw experimentally) Arnoldi convergence is identical for A and A+μI. This is not true for GMRES, and hence GMRES convergence is not shift-invariant—this is not surprising, since solving Ax=b and (A+μI)x=b can be very different problems.
+
+Like Arnoldi/Lanczos, if GMRES does not converge quickly we must generally restart it, usually with a subspace of dimension 1; restarting GMRES repeatedly after k steps is called GMRES(k). Unfortunately, unlike Arnoldi for the largest |λ|, restarted GMRES is not guaranteed to converge. If it doesn’t converge, we must do something to speed up convergence: preconditioning (next time).
+
+In many practical cases, unfortunately, the eigenvalues of A are not mostly clustered, so convergence of GMRES may be slow (and restarted GMRES may not converge at all). The solution to this problem is preconditioning: finding an easy-to-invert M such that M-1A has clustered eigenvalues (and is not nearly defective).
+
+    Assignment
+
+Problem set 4 (PDF)
+
+Problem set 4 solutions (PDF)
+
+    Further Reading
+
+Read “Lectures 34, 35, and 40” in the textbook Numerical Linear Algebra.
+
+The convergence of GMRES for very non-normal matrices is a complicated subject; see e.g. The Convergence of Krylov Subspace Methods for Large Unsymmetric Linear Systems by Zhongxiao Jia.
+
+Iterative methods for solving Ax=b, GMRES/FOM versus QMR/BiCG (by Jane Cullum) reviews the relationship between GMRES and a similar algorithm called FOM that is more Galerkin-like (analogous to Rayleigh-Ritz rather than least-squares).
+
+===== week-8/index.html =====
+
+Lecture 21: Preconditioning Techniques. The Conjugate-Gradient Method
+
+    Summary
+
+Continued to discuss preconditioning: finding an M such that MA (left preconditioning) or AM (right preconditioning) has clustered eigenvalues (solving MAx=Mb or AMy=b with x=My, respectively). Essentially, one can think of M as a crude approximation for A–1, or rather the inverse of a crude approximation of A that is easy to invert. Brief summary of some preconditioning ideas: multigrid, incomplete LU/Cholesky, Jacobi/block-Jacobi. (Since Jacobi preconditioners only have short-range interactions, they tend not to work well for matrices that come from finite-difference/finite-element discretizations on grids, but they can work well for diagonally dominant matrices that arise in spectral and integral-equation methods.)
+
+Conjugate-gradient methods: Began discussing gradient-based iterative solvers for Ax=b linear systems, starting with the case where A is Hermitian positive-definite. Our goal is the conjugate-gradient method, but we start with a simpler technique. First, we cast this as a minimization problem for f(x)=x*Ax-x*b-b*x. Then, we perform 1d line minimizations of f(x+αd) for some direction d. If we choose the directions d to be the steepest-descent directions b-Ax, this gives the steepest-descent method. Discussed successive line minimization of f(x), and in particular the steepest-descent choice of d=b-Ax at each step. Explained how this leads to “zig-zag” convergence by a simple two-dimensional example, and in fact the number of steps is proportional to κ(A). We want to improve this by deriving a Krylov-subspace method that minimizes f(x) over all previous search directions simultaneously.
+
+Derived the conjugate-gradient method, by explicitly requiring that the nsup step minimize over the whole Krylov subspace (the span of the previous search directions). This gives rise to an orthogonality (“conjugacy”, orthogonality through A) condition on the search directions, and can be enforced with Gram-Schmidt on the gradient directions. Then we will show that a Lanczos-like miracle occurs: most of the Gram-Schmidt inner products are zero, and we only need to keep the previous search direction.
+
+Lecture 21 notebook: Large-Scale Linear Algebra: Dense Matrix Methods
+
+    Further Reading
+
+Chapter on Preconditioners in Templates for the Solution of Linear Systems: Building Blocks for Iterative Methods by Richard Barrett et al.
+
+Chen, Ke. Matrix Preconditioning Techniques and Applications. Cambridge University Press, 2005. ISBN: 9780521838283.
+
+On MINRES and SYMMLQ: Differences in the Effects of Rounding Errors in Krylov Solvers for Symmetric Indefinite Linear Systems by Gerard L.G. Sleijpen et al.
+
+Online book Templates for the Solution of Algebraic Eigenvalue Problems: A Practical Guide by Zhaojun Bai et al.
+
+Read “Lecture 38” in the textbook Numerical Linear Algebra.
+
+An Introduction to the Conjugate Gradient Method without the Agonizing Pain (PDF) by Jonathan Richard Shewchuk.
+
+    Lecture 22: Convergence of Conjugate Gradient
+
+    Summary
+
+Finished derivation of conjugate gradient, by showing that it reduces to a three-term recurrence.
+
+Discussed convergence of conjugate gradient: useless results like “exact” convergence in m steps (not including roundoff), pessimistic bounds saying that the number of steps goes like the square root of the condition number, and the possibility of superlinear convergence for clustered eigenvalues.
+
+    Lecture 23: Biconjugate Gradient Algorithms
+
+    Summary
+
+Derived the preconditioned conjugate gradient method (showing how the apparent non-Hermitian-ness of MA is not actually a problem as long as M is Hermitian positive-definite). Mentioned the connection to approximate Newton methods (which is easy to see if we consider preconditioned steepest-descent with M approximately A\(^-1\)).
+
+As an alternative to GMRES for non-Hermitian problems, considered the biCG algorithm. Derived it as in the van der Vorst notes below: as PCG on the Hermitian-indefinite matrix B=[0,A;A*,0] with the “preconditioner” [0,I;I,0] (in the unpreconditioned case). Because this is Hermitian, there is still a conjugacy condition and it is still a Krylov method. Because it is indefinite, we are finding a saddle point and not a minimum of a quadratic, and breakdown can occur if one of the denominators (e.g. d*Bd) becomes zero. (This is the same as algorithm 39.1 in Trefethen, but derived very differently.) Because of this, you should almost never use the plain biCG algorithm. However, the biCG idea was the starting point for several “stabilized” refinements, culminating in biCGSTAB(L) that try to avoid breakdown by combining biCG with elements of GMRES. Another algorithm worth trying is the QMR algorithm.
+
+Concluded with some rules of thumb about which type of solvers to use: LAPACK for small matrices (\< 1000s×1000s), sparse-direct for intermediate-size sparse cases, and iterative methods for the largest problems or problems with a fast matrix⋅vector but no sparsity. One important point that we will discuss next time is that sparse-direct algorithms scale much better for sparse matrices that come from discretization of 2d PDEs than 3d PDEs. In general, some experimentation is required to find the best technique for a given problem, so software like MATLAB or the Petsc library is extremely helpful in providing a quick way to explore many algorithms.
+
+    Further Reading
+
+Online book Templates for the Solution of Linear Systems: Building Blocks for Iterative Methods by Richard Barrett et al.
+
+A very nice overview of iterative methods for non-Hermitian problems can be found in these Lecture Notes on Iterative Methods by Henk van der Vorst (second section, starting with GMRES).
+
+===== week-9/index.html =====
+
+Lecture 24: Sparse-Direct Solvers
+
+    Summary
+
+Sparse-direct solvers: For many problems, there is an intermediate between the dense Θ(m3) solvers of LAPACK and iterative algorithms: for a sparse matrix A, we can sometimes perform an LU or Cholesky factorization while maintaining sparsity, storing and computing only nonzero entries for vast savings in storage and work. In particular, did a MATLAB demo, a few experiments with a simple test case: the “discrete Laplacian” center-difference matrix on uniform grids that we’ve played with previously in this course. In 1d, this matrix is tridiagonal and LU/Cholesky factorization produces a bidiagonal matrix: Θ(m) storage and work! For a 2d grid, there are 4 off-diagonal elements, and showed how elimination introduces Θ(√m) nonzero entries in each column, or Θ(m3/2) nonzero entries in total. This is still not too bad, but we can do better. First, showed that this “fill-in” of the sparsity depends strongly on the ordering of the degrees of freedom: as an experiment, tried a random reordering, and found that we obtain Θ(m2) nonzero entries (~10% nonzero). Alternatively, one can find re-orderings that greatly reduce the fill-in. One key observation is that the fill-in only depends on the pattern of the matrix, which can be interpreted as a graph: m vertices, and edges for the nonzero entries of A (an adjacency matrix of the graph), and sparse-direct algorithms are closely related to graph-theory problems. For our simple 2d Laplacian, the graph is just the picture of the grid connecting the points. One simple algorithm is the nested dissection algorithm: recursively find a separator of the graph, then re-order the vertices to put the separator last. This reorders the matrix into a mostly block-diagonal form, with large blocks of zeros that are preserved by elimination, and if we do this recursively we greatly reduce the fill-in. Did a crude analysis of the fill-in structure, resulting in the time/space complexity on the last page of the handout, for our 2d grid where separators are obvious; for more general matrices finding separators is a hard and important problem in graph theory.
+
+Lecture 24 handout: Sparse Matrix Algorithms (PDF) (Courtesy of Per-Olof Persson. Used with permission.)
+
+Lecture 24 notebook: Sparse-Direct Solvers in Julia
+
+    Further Reading
+
+Nested Dissection: A Survey and Comparison of Various Nested Dissection Algorithms by Manpreet S. Khaira.
+
+Direct Solvers for Sparse Matrices by Jack Dongarra.
+
+Davis, Timothy. Direct Methods for Sparse Linear Systems. SIAM: Society for Industrial and Applied Mathematics, 2006. ISBN: 9780898716139.
+
+    Take-Home Midterm Exam
+
+The exam is open notes and open book (including any material posted for the class: pset solutions and handouts). No other materials may be used (closed Internet).
+
+It will cover everything in this course up to and including Lecture 20 and Pset 4.
+
+Midterm Exams
+
+Solutions
+
+Spring 2019 Exam (PDF)
+
+Spring 2019 Solutions (PDF)
+
+Midterm Exams and Solutions from Previous Years
+
+Fall 2008 Exam (PDF)
+
+Fall 2008 Solutions (PDF)
+
+Fall 2009 Exam (PDF)
+
+[No Solutions]
+
+Fall 2010 Exam (PDF)
+
+Fall 2010 Solutions (PDF)
+
+Fall 2011 Exam (PDF)
+
+Fall 2011 Solutions (PDF)
+
+Fall 2012 Exam (PDF)
+
+Fall 2012 Solutions (PDF)
+
+Fall 2013 Exam (PDF)
+
+Fall 2013 Solutions (PDF)
+
+Spring 2015 Exam (PDF)
+
+Spring 2015 Solutions (PDF)
+
+    Lecture 25: Overview of Optimization Algorithms
+
+    Summary
+
+Several of the iterative algorithms so far have worked, conceptually at least, by turning the original linear-algebra problem into a minimization problem. It is natural to ask, then, whether we can use similar ideas to solve more general optimization problems, which will be the next major topic in this course.
+
+Broad overview of optimization problems (see handout). The most general formulation is actually quite difficult to solve, so most algorithms (especially the most efficient algorithms) solve various special cases, and it is important to know what the key factors are that distinguish a particular problem. There is also something of an art to the problem formulation itself, e.g. a nondifferentiable minimax problem can be reformulated as a nicer differentiable problem with differentiable constraints.
+
+CG easily generalizes to the nonlinear conjugate gradient method to (locally) minimize an arbitrary twice-differentiable f(x): the only changes are that r=-∇f is not simply b-Ax and that the successive line minimizations min f(x+αd) need to be done numerically (an “easy” 1d optimization problem). The key point being that, near a local minimum of a smooth function, the objective is typically roughly quadratic (via Taylor expansion), and when that happens CG greatly accelerates convergence. (Mentioned Polak–Ribiere heuristic to help “reset” the search direction to the gradient if we are far from the minimum and convergence has stalled; see the Hager survey below for many more.)
+
+Outlined application of nonlinear CG to Hermitian eigenproblems by minimizing the Rayleigh quotient (this is convex, and furthermore we can use the Ritz vectors to shortcut both the conjugacy and the line minimization steps). The generalization of this is the LOBPCG algorithm.
+
+Lecture 25 handout: A Brief Overview of Optimization Problems (PDF)
+
+    Further Reading
+
+Bertsekas, Dimitri P. Nonlinear Programming. Athena Scientific, 2016. ISBN: 9781886529052.
+
+Online book Convex Optimization by Stephen Boyd and Lieven Vandenberghe.
+
+Conn, Andrew R. et al. Introduction to Derivative-Free Optimization. SIAM: Society for Industrial and Applied Mathematics, 2009. ISBN: 9780898716689.
+
+A useful review of topology-optimization methods can be found in Topology Optimization Approaches by Ole Sigmund and Kurt Maute.
+
+There are many variants of nonlinear conjugate-gradient, mainly to avoid bad behavior far from the minimum, as surveyed by William Hager and Hongchao Zhang, A Survey of Nonlinear Conjugate Gradient Methods (PDF). Pacific J. Optim. 2, pp. 35-58 (2006).
+
+    Lecture 26: Adjoint Methods
+
+    Summary
+
+Introduction to adjoint methods and the remarkable fact that one can compute the gradient of a complicated function with about the same number of additional operations as computing the function once. The adjoint method is a numerical method for efficiently computing the gradient of a function or operator in a numerical optimization problem. 
+
+Lecture 26 handout: Adjoint Methods (PDF)
+
+    Further Reading
+
+Backpropagation on Wikipedia
+
+Automatic Differentiation (AD) on Wikipedia
+
+===== week-10/index.html =====
+
+Lecture 27: Adjoint Methods for Eigenproblems and Recurrence Relations
+
+    Summary
+
+Discussed adjoint methods for eigenproblems and recurrence relations. A recurrence relation is an equation that recursively defines a sequence or multidimensional array of values, once one or more initial terms are given: each further term of the sequence or array is defined as a function of the preceding terms.
+
+Lecture 27 handout: Adjoint Methods and Sensitivity Analysis for Recurrence Relations (PDF)
+
+Lecture 27 notebook: Recurrence Relation
+
+    Lecture 28: Trust-Regions Methods and the CCSA Algorithm
+
+    Summary
+
+Discussed some general concepts in local optimization. Global convergence means convergence to a local optimum from any feasible starting point; explained why finding the feasible region from an infeasible starting point is in general as hard as global optimization. A typical trust region approach is to locally approximate the objective and constraint functions by some simple functions that are easy to optimize, optimize them within some localized trust region around a current point x to obtain a candidate step y, and then either take the step (e.g. if y is an improvement) and/or update the approximations and trust region (e.g. if y was not an improvement or the approximation and exact functions differed greatly). There are many, many algorithms that follow this general outline, but they differ greatly in what approximations they use (e.g. linear, quadratic, …), what trust region they use, and what methods they use to update the trust region and to evaluate candidate steps. Often, the approximate functions are convex so that convex-optimization methods can be used to solve the trust-region subproblems.
+
+Went over a particular example of a nonlinear optimization scheme, solving the full inequality-constrained nonlinear-programming problem: the CCSA algorithms, as refined by Svanberg (2002). This is a surprisingly simple algorithm (the NLopt implementation is only 300 lines of C code), but is robust and provably convergent, and illustrates a number of important ideas in optimization: optimizing an approximation to update the parameters x, guarding the approximation with trust regions and penalty terms, and optimizing via the dual function (Lagrange multipliers). Like many optimization algorithms, the general ideas are very straightforward, but getting the details right can be delicate!
+
+Outlined the inner/outer iteration structure of CCSA, and the interesting property that it produces a sequence of feasible iterates from a feasible starting point, which means that you can stop it early and still have a feasible solution (which is very useful for many applications where 99% of optimal is fine, but feasibility is essential).
+
+The inner optimization problem involving the approximate gᵢ functions turns out to be much easier to solve because it is convex and separable (gi = a sum of 1d convex functions of each coordinate xj). Convexity allows us to use the technique of duality to turn the problem into an equivalent “dual” optimization problem, and separability makes this dual problem trivial to formulate and solve. Began discussing the ideas of Lagrangians and duality using the Boyd textbook; we will continue this in the next lecture.
+
+    Further Reading
+
+Pages 1–10 of A Class of Globally Convergent Optimization Methods Based on Conservative Convex Separable Approximations by Krister Svanberg.
+
+===== week-11/index.html =====
+
+Lecture 29: Lagrange Dual Problems
+
+    Summary
+
+Started by reviewing the basic idea of Lagrange multipliers to find an extremum of one function f\(_0\)(x) and one equality constraint h\(_1\)(x)=0. We instead find an extremum of L(x,ν\(_1\))=f\(_0\)(x)+ν\(_1\)h\(_1\)(x) over x and the Lagrange multiplier ν\(_1\). The ν\(_1\) partial derivative of L ensures h\(_1\)(x)=0, in which case L=f\(_0\) and the remaining derivatives extremize f\(_0\) along the constraint surface. Noted that ∇L=0 then enforces ∇f\(_0\)=0 in the direction parallel to the constraint, whereas perpendicular to the constraint ν\(_1\) represents a “force” that prevents x from leaving the h\(_1\)(x)=0 constraint surface.
+
+Generalized to the Lagrangian L(x,λ,ν) of the general optimization problem (the “primal” problem) with both inequality and equality constraints, following chapter 5 of the Boyd and Vandenberghe book (see below) (section 5.1.1).
+
+Described the KKT conditions for a (local) optimum/extremum (Boyd, section 5.5.3). These are true in problems with strong duality, as pointed out by Boyd, but they are actually true in much more general conditions. For example, they hold under the “LICQ” condition in which the gradients of all the active constraints are linearly independents. Gave a simple graphical example to illustrate why violating LICQ requires a fairly weird optimum, at a cusp of two constraints.
+
+Lecture 29 handout: Lagrangian, Lagrange Dual Function and Dual Problem (PDF) in the online book Convex Optimization by Stephen Boyd and Lieven Vandenberghe.
+
+    Further Reading
+
+Chapter 5 in the online book Convex Optimization by Stephen Boyd and Lieven Vandenberghe.
+
+There are many sources on Lagrange multipliers (the special case of equality constraints) online that can be found by googling.
+
+    Lecture 30: Quasi-Newton Methods and the BFGS Algorithm; Lecture 31: Derivation of the BFGS Update
+
+    Summary
+
+Began discussing quasi-Newton methods in general, and the Broyden–Fletcher–Goldfarb–Shanno (BFGS) algorithm in particular, following the handout below. Quasi-Newton methods are methods used to either find zeroes or local maxima and minima of functions, as an alternative to Newton’s method. In numerical optimization, the BFGS algorithm is an iterative method for solving unconstrained nonlinear optimization problems.
+
+Lectures 30–31 handout: Quasi-Newton Optimization: Origin of the BFGS Update (PDF)
+
+    Further Reading
+
+Quasi-Newton method on Wikipedia
+
+Broyden-Fletcher-Goldfarb-Shanno algorithm on Wikipedia
+
+A New Derivation of Symmetric Positive Definite Secant Updates (PDF - 1.4MB) by J.E. Dennis, Jr and Robert B. Schnabel.
+
+The Linear Algebra of Block Quasi-Newton Algorithms (PDF) by Dianne P. O’Leary and A. Yeremin.
+
+===== week-12/index.html =====
+
+Lecture 32: Derivative-Free Optimization by Linear and Quadratic Approximations
+
+    Summary
+
+Introduced derivative-free optimization algorithms, for the common case where you don’t have too many parameters (tens or hundreds) and computing the gradient is inconvenient (complicated programming, even if adjoint methods are theoretically applicable) or impossible (non-differentiable objectives). Started by discussing methods based on linear interpolation of simplices, such as the COBYLA algorithm of Powell.
+
+Discussed derivative-free optimization based on quadratic approximation by symmetric Broyden updates (as in BOBYQA/NEWUOA algorithm of Powell, for example). Updating the Hessian turns into a quadratic programming (QP) problem, and discussed solution of QPs by construction of the dual, turning it into either an unconstrained QP (and hence a linear system) for equality constrained problems, or a bound-constrained QP for inequality-constrained QPs.
+
+Briefly discussed global optimization (GO). For general objectives, there are no “good” GO algorithms; it is easy to devise an objective for which GO is arbitrarily hard (the problem is NP-hard in general). Many (but not all) GO algorithms have a proof (often trivial) that they converge to the global optimum asymptotically, but little can be said about how fast they converge, and in general there is no way to know when the global optimum has been found—stopping criteria for global optimization tend to be “stop when the design is good enough” or “stop when you run out of patience”. In high dimensions, GO is often hopeless unless you have a function that is very “nice” (has only a few local optima). There are a few categories of GO algorithms, depending on how they perform the global and local portions of their search.
+
+Stochastic global & local search: Algorithms like genetic algorithms, simulated annealing, and so on, typically rely on randomized algorithms for both exploring the global search space and for refining local optimum. These algorithms are easy to implement, assume little or nothing about the objective, are easy to parallelize, and have evocative natural analogies. As a result, they perhaps have a disproportionate mind share: they should often be treated as methods of last resort, because they don’t exploit any mathematical structure of the objective (e.g. smoothness or even continuity).
+
+Stochastic global & deterministic local search: The typical algorithm in this category is a “multistart” algorithm: perform repeated local optimizations from randomized starting points. This sort of algorithm can take advantage of very efficient local optimizers, especially if you have a differentiable function and the gradient is available. On the other hand, effective use often requires some tweaking to choose the stopping criteria of the local search, and the algorithms will often search the same local optimum many times. One attempt to deal with the latter problem is the MLSL algorithm, which is a multistart algorithm with a “filter” to prevent repeated searches of the same optimum (the filtering rule for starting points is not perfect, but it provably leads to each optimum being searched a finite number of times asymptotically).
+
+Deterministic global & local search: These are typically “branch-and-bound” algorithms that systematically divide up the search domain and search the whole thing. For a black-box objective, one must asymptotically search the entire domain, but heuristics can be used to identify which subregions to search first, and a typical algorithm of this sort is DIRECT. Given more knowledge of the objective function, one can ideally devise a method to compute a lower bound of the objective in each subregion, and in this way subregions can be eliminated from the search if their lower bound is above the best value found so far. A typical tool to construct such bounds is Taylor arithmetic, e.g. via the COSY INFINITY software. A typical example of branch-and-bound GO software based on analytical lower bounds is the BARON program.
+
+    Further Reading
+
+Conn, Andrew R. et al. Introduction to Derivative-Free Optimization. SIAM: Society for Industrial and Applied Mathematics, 2009. ISBN: 9780898716689.
+
+See also NLopt Algorithms and the references thereof.
+
+Several more stochastic algorithms in Julia are implemented in the BlackBoxOptim package.
+
+    Lecture 33: Numerical Integration and the Convergence of the Trapezoidal Rule
+
+    Summary
+
+New topic: numerical integration (numerical quadrature). Began by basic definition of the problem (in 1d) and differences from general ODE problems. Then gave trapezoidal quadrature rule, and simple argument why the error generally decreases with the square of the number of function evaluations.
+
+Showed numerical experiment (see handout) demonstrating that sometimes the trapezoidal rule can do much better than this: it can even have exponential convergence with the number of points! To understand this at a deeper level, I analyze the problem using Fourier cosine series (see handout), and show that the error in the trapezoidal rule is directly related to the convergence rate of the Fourier series. Claimed that this convergence rate is related to the smoothness of the periodic extension of the function, and in fact an analytic periodic function has Fourier coefficients that vanish exponentially fast, and thus the trapezoidal rule converges exponentially in that case. Proved by integration by parts of the Fourier series. In fact, we find that only the odd-order derivatives at the endpoints need to be periodic to get accelerated convergence.
+
+Lecture 33 handout 1: Numerical Integration and the Redemption of the Trapezoidal Rule (PDF)
+
+Lecture 33 handout 2: Fourier Cosine Series Examples (PDF)
+
+    Lecture 34: Clenshaw-Curtis Quadrature
+
+    Summary
+
+Explained the idea of Clenshaw-Curtis quadrature as a change of variables + a cosine series to turn the integral of any function into the integral of periodic functions. This way, functions only need to be analytic on the interior of the integration interval in order to get exponential convergence. 
+
+Also explained (as in the handout) how to precompute the weights in terms of a discrete cosine transform, rather than cosine-transforming the function values every time one needs an integral, via a simple transposition trick.
+
+Discussed the importance of nested quadrature rules for a posteriori error estimation and adaptive quadrature. Discussed p-adaptive vs. h-adaptive adaptive schemes.
+
+    Further Reading
+
+Trefethen, Lloyd N. Is Gauss Quadrature Better Than Clenshaw-Curtis?, SIAM Review 50 (1), 67–87 (2008).
+
+Gonnet, Pedro. A Review of Error Estimation in Adaptive Quadrature, ACM Computing Surveys 44, article 22 (2012).
+
+===== week-13/index.html =====
+
+Lecture 35: Chebyshev Approximation
+
+    Summary
+
+Explained connection of Clenshaw-Curtis quadrature and cosine series to Chebyshev polynomials. This leads into the general topic of Chebyshev approximation, and how we can approximate any smooth function on a finite interval by a polynomial with exponential accuracy (in the degree of the polynomial) as long as we interpolate via Chebyshev points.
+
+Using Chebyshev approximation, explained how lots of problems can be solved by first approximating a nasty function via a polynomial, at which point one can just use easy methods for polynomials. Showed examples of root finding, minimization, integration, and solving ODEs via the ApproxFun package for Julia, which implements a modern version of these ideas (following in the tracks of the pioneering Chebfun package for MATLAB).
+
+    Further Reading
+
+Chebyshev polynomials on Wikipedia.
+
+Online book Chebyshev and Fourier Spectral Methods by John P. Boyd.
+
+    Lecture 36: Integration with Weight Functions, and Gaussian Quadrature
+
+    Summary
+
+Discussed integration with weight functions: I = ∫w(x)f(x)dx ≈ I\(_n\) = ∑w\(_i\)f(x\(_i\)). Even if the “weight” w(x) is “nasty” (discontinuous, singular, highly oscillatory…), we can do some (possibly expensive) precomputations of w\(_i\) and x\(_i\) once and re-use them for integrating many “nice” (smooth) functions f(x) with only a few quadrature points.
+
+One approach to this is weighted Clenshaw-Curtis quadrature: expand f(x) in Chebyshev polynomials, i.e. f(cosθ) in a cosine series, as before via a trapezoidal rule (DCT), and then compute the integrals ∫w(cosθ)cos(kθ)sin(θ)dθ in whatever way you can … possibly by a very slowly converging method, but you only need to compute these weight integrals once and can then re-use them for many different f(x).
+
+An alternative approach (for real w ≥ 0, and w > 0 almost everywhere) is Gaussian quadrature: fit f(x) to a polynomial of degree n–1 by evaluating at n points consisting of the roots of an orthogonal polynomial q\({n+1}\) of degree n, where the polynomials {q\(_1\),q\(_2\),…} are formed via Gram-Schmidt orthogonalization of the basis {1,x,x\(^2\),…} with the inner product (p,q)=∫w(x)p(x)q(x)dx. There is a beautiful proof that this integrates polynomials exactly up to degree 2n–1, it takes w(x) into account analytically, and by a more complicated analysis it converges exponentially for analytic f. Moreover, it turns out that finding {q\(_1\),q\(_2\),…} is equivalent to performing the Lanczos iteration with the real-symmetric linear operator x, leading to a three-term recurrence. We already saw one such three-term recurrence for the Chebyshev polynomials T\(_n\)(x), corresponding to the weight \(\text{w(x)}=1/\sqrt{1-\text{x}^2}\), and other weight functions give rise to other orthogonal polynomials with their own 3-term recurrences: w=1 gives Legendre polynomials, but there are also Gegenbauer polynomials, Laguerre polynomials for w=e\(^{-x}\) on 0…\(\infty\), Hermite polynomials for w=exp(-x\(^2\)) on -\(\infty\)…+\(\infty\), and others. Moreover, the Lanczos tridiagonal eigenvalues turn out to be precisely the roots of q\({n+1}\) that we want, while the eigenvectors turn out to give the weights, and for a long time this surprising(!) O(n\(^2\)) “Golub-Welsch” method was the method of choice for finding Gaussian quadrature nodes and weights.
+
+    Further Reading
+
+A Comparison of Some Methods for the Evaluation of Highly Oscillatory Integrals (by G.A. Evans and J.R.Webster) describes the weighted Clenshaw-Curtis approach to oscillatory integrals.
+
+Numerical Approximation of Highly Oscillatory Integrals (PDF) by Sheehan Olver.
+
+Read “Lecture 37” in the textbook Numerical Linear Algebra.
+
+O(n) methods have been discovered to find the Gaussian quadrature points and weights; see the references in the Julia FastGaussQuadrature package.
+
+An influential recent comparison of Clenshaw-Curtis and Gaussian quadrature is: Trefethen, Lloyd N. Is Gauss Quadrature Better Than Clenshaw-Curtis?, SIAM Review 50 (1), 67-87 (2008).
+
+    Lecture 37: Adaptive and Multidimensional Quadrature
+
+    Summary
+
+Discussed the importance of nested quadrature rules for a posteriori error estimation (Clenshaw-Curtis, Gauss-Kronrod, Gauss-Patterson) and adaptive quadrature. Discussed p-adaptive vs. h-adaptive adaptive schemes. Talked about multidimensional integration and the curse of dimensionality.
+
+===== week-14/index.html =====
+
+Lecture 38: The Discrete Fourier Transform (DFT) and FFT Algorithms
+
+    Summary
+
+Introduced the discrete Fourier transform (DFT). Talked about its history (Gauss!), properties (unitarity, convolution theorem), aliasing, special case of the type-1 discrete cosine transform (DCT), and applications (Chebyshev and other spectral methods for integration, PDEs, etcetera; signal processing, Schönhage-Strassen algorithm), etc.
+
+A fast Fourier transform (FFT) is an O(N log N) algorithm to compute the discrete Fourier transform. There are many such algorithms, the most famous of which is the Cooley-Tukey algorithm (1965, though there were many precursors dating back to Gauss himself).
+
+Lecture 38 handout: Fast Fourier Transform Algorithms (PDF)
+
+    Lecture 39: FFT Algorithms and FFTW
+
+    Summary
+
+Continued on fast Fourier transform (FFT). Talked about fast Fourier transform in the west (FFTW). The fast Fourier transform in the west is a software library for computing discrete Fourier transforms (DFTs) developed by Matteo Frigo and Steven G. Johnson at MIT. FFTW is known as the fastest free software implementation of the fast Fourier transform (FFT) (upheld by regular benchmarks). Like many other implementations, it can compute transforms of real and complex-valued arrays of arbitrary size and dimension in O(N log N) time.
+
+Lecture 39 handout: Fast Fourier Transform and Fast Fourier Transform in the West (PDF - 2.6MB)
