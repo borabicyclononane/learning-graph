@@ -1,0 +1,16 @@
+[submodule "sources/18.303/github-2023"]
+	path = sources/18.303/github-2023
+	url = https://github.com/mitmath/18303
+	branch = master
+[submodule "18303-fall14"]
+	path = sources/18.303/github-fall14
+	url = https://github.com/mitmath/18303
+	branch = fall14
+[submodule "18335-fall2025"]
+	path = sources/18.335/github-fall2025
+	url = https://github.com/mitmath/18335
+	branch = master
+[submodule "18335-spring19"]
+	path = sources/18.335/github-spring19
+	url = https://github.com/mitmath/18335
+	branch = spring19
