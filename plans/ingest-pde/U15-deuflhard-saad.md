@@ -1,0 +1,290 @@
+# Proposal: U15 = Nonlinear solvers II: Deuflhard (affine invariance, adaptive damping, continuation) + Kelley Acta Numerica survey + Saad acceleration review
+
+Sources read:
+- Local (6.7220 entry point, full text): `sources/6.7220/lec24-generalized-proximal-point-and-newtons-method.pdf` p5-p9 (Newton lemma Thm 4.2, Thm 4.6); `lec25-self-concordant-function-and-ipm.pdf` p1-p10 (all); `pset6-sol.pdf` p4-p8 (Problem 2.1-2.4, self-concordance theory); `rec12.pdf` p1-p2 and `rec12-sol.pdf` p1-p3; `lec26-final-review.pdf` p27-p30 (text only).
+- Deuflhard book (Springer SSCM 35, 2004/2011): **book text not read** (paywalled). Table of contents only: `https://www.zib.de/userpage/deuflhard/pub/contentsnewton.pdf` (the summarizer gave chapter start pages; section titles and page numbers below come from search-result snippets of the same PDF).
+- Deuflhard, "The Grand Four", ZIB Report 17-70 (`https://opus4.kobv.de/opus4-zib/files/6603/ZR%2017-70.pdf`): full text sits behind an Anubis bot check, not circumvented. Read **only search-result snippets**: its contents list (§1.1 global Newton, §1.2 discrete continuation, §2 contravariance, §3 conjugacy, §4 similarity / steady states) and eqs. (3)-(13) of §1.1. The same bot check blocked ZIB 02-14 (adaptive pseudo-transient continuation), 02-33 and 04-01 (affine conjugate Newton); abstracts only.
+- Open stand-ins for Deuflhard (WebFetch summaries, not full text): Weiser-Schiela-Deuflhard, SINUM 42 (2005) `https://www.zib.de/weiser/papers/WsSchDd.pdf` (§1-3); Bock-Kostina-Schlöder 2000 `https://rd.springer.com/content/pdf/10.1007/978-0-387-35514-6_3.pdf` (all; formulas partly garbled in extraction); arXiv 2103.13993 §VI + App. B (NLEQ-ERR implementation); arXiv 2006.00318 §2 (NLEQ-RES / NLEQ-ERR formulas); Timme, arXiv 1902.02968 §2, §4 (Deuflhard-Heindl theorem, Deuflhard 1979 step-size theory); Ypma's review, SIAM Rev. 2005 `https://core.ac.uk/download/232702699.pdf` (the four invariance classes).
+- Continuation: Keller, *Lectures on Numerical Methods in Bifurcation Problems* (TIFR 1987) `https://mathweb.tifr.res.in/sites/default/files/publications/ln/tifr79.pdf` (both halves; OCR garbles some symbols); Kučera, *Numerical Methods for Nonlinear Equations* (Prague 2022) `https://www.karlin.mff.cuni.cz/~kucera/Numerical_Methods_for_Nonlinear_Equations.pdf` (TOC, §3.3.1-3.3.2, §3.5, pp. 47-63).
+- Saad, "Acceleration methods for fixed-point iterations", Acta Numerica 34 (2025) 805-890: arXiv v1 HTML `https://arxiv.org/html/2507.11746v1`, all of it (0-228k chars, in three passes; §7 needed a second targeted pass). Published version via the NSF PAR copy `https://par.nsf.gov/servlets/purl/10635057` (two passes) only to map equation numbers.
+- Kelley, "Numerical methods for nonlinear equations", Acta Numerica 27 (2018) 207-287: **not read**. Searched: the Cambridge article page (abstract and references only; purchase "temporarily unavailable"); the NSF PAR record `par.nsf.gov/biblio/10075349` (no full-text link; the `servlets/purl/10075349` fetch failed on robots.txt); Kelley's publication list `ctk.math.ncsu.edu/lv/lvpub.html` (no PDF links); two web searches for a preprint. No open copy within that scope. Only the abstract is used: classical methods, fixed-point vs equation form, Anderson acceleration, semi-smooth Newton, pseudo-arclength and pseudo-transient continuation.
+- Other web searches: Deuflhard TOC / ZIB reports / natural monotonicity test / restricted monotonicity test / affine conjugate and self-concordance / affine similarity / Deuflhard-Heindl / Deuflhard-Fiedler-Kunkel pathfollowing / Allgower-Georg open copy (none found) / Keller TIFR / natural level function thesis (Steinhoff, TUHH 2011: only the DSpace shell came back, thesis not read).
+- Flagged **memory** below: content I filled in from my own knowledge, with no source above confirming it. Verify before writing the concept file.
+
+Pointer key: L24, L25 = the 6.7220 lecture PDFs above; P6S = `sources/6.7220/pset6-sol.pdf`; R12S = `sources/6.7220/rec12-sol.pdf`; FR = `sources/6.7220/lec26-final-review.pdf`. DTOC = Deuflhard TOC URL (cite as `DTOC#§x.y`). GF = Grand Four (snippets only). WSD, BKS, RBS (= arXiv 2103.13993), PEQ (= arXiv 2006.00318), TIM (= arXiv 1902.02968), YP, KEL (= tifr79.pdf, cite `#secN.M`), KUC (cite `#pN`). SAAD = Saad review; `SAAD§6.7.1`; equation numbers are `P(6.38)` for the published Acta version (per-section numbering, where checked) and `A(166)` for arXiv v1 (global numbering). Section numbers are identical in both versions.
+
+## affine-invariant-newton - Affine-invariant Newton analysis: Lipschitz constants and Kantorovich quantities in the problem's own norm
+- status: REGISTRY (this unit is its home)
+- target: 5 (the "affine invariance / self-concordance" leg of the Newton level-5 target)
+- areas: [nonlinear-solvers]
+- move: When analysing or monitoring Newton, measure nonlinearity only through quantities that are invariant under the transformations Newton itself ignores. Put $F'(\cdot)^{-1}$ inside the Lipschitz condition (affine covariance, $F\to AF$). Then one constant $\omega$ and the computable Kantorovich quantity $h_k=\omega\|\Delta x^k\|$ decide convergence and its rate, and both can be estimated on the fly from a simplified Newton correction.
+- engine: Affine covariant Lipschitz condition $\|F'(z)^{-1}(F'(y)-F'(x))v\|\le\omega\|y-x\|\|v\|$ for collinear $x,y,z$ (WSD (1.2)). Under $F\to AF$ the matrix $A$ cancels inside $(AF')^{-1}(AF'-AF')$. Using $F(x^{k+1})=\int_0^1\big(F'(x^k+s\Delta x^k)-F'(x^k)\big)\Delta x^k\,ds$ gives $\|\Delta x^{k+1}\|=\|F'(x^{k+1})^{-1}F(x^{k+1})\|\le\int_0^1\omega s\|\Delta x^k\|^2ds=\tfrac12\omega\|\Delta x^k\|^2$. Hence $\boxed{h_{k+1}\le\tfrac12h_k^2}$, with convergence for $h_0<2$ inside $S(x^0,\rho)$, $\rho=\|\Delta x^0\|/(1-h_0/2)$ (WSD Thm 1.1, the affine covariant Newton-Mysovskikh theorem).
+- applications:
+  - Invariance of Newton itself: $G(y)=AF(By+b)$ gives iterates independent of $A$ (covariance, KUC Lemma 37) and $x_n=By_n+b$ (contravariance, Lemma 38). Newton has both properties, "a rare occurrence" (Remark 39). Good Broyden is covariant only, bad Broyden contravariant only (KUC#p49, #p57; DTOC#§2.1.4 vs #§2.2.3). Contrast KUC Thm 42 (p51): the classical, non-invariant form, with $\beta=\|F'(x^*)^{-1}\|$, $\gamma$ the Lipschitz constant and condition $\beta\gamma\|x_0-x^*\|\le\frac12$.
+  - The four invariance classes and their natural norms (YP; GF contents list; DTOC#§1.2.2):
+    - covariance, $G=AF$: errors and corrections $\|\Delta x\|$;
+    - contravariance, $x=By$, $G(y)=F(By)$: residuals $\|F\|$;
+    - conjugacy, $g(y)=f(By)$ with $g''=B^\top f''B$: the energy norm $\|f''(x)^{1/2}\cdot\|$ (convex minimization, elliptic PDEs);
+    - similarity, $x'=F(x)$ with $G(y)=B^{-1}F(By)$: steady states (pseudo-transient continuation).
+  - Worked example (computed here from L25 §4 and R12S Ex 2.1; not in the sources as such): $f_\eta=\eta x-\log x$. Newton gives $x^+=2x-\eta x^2$, so $1-\eta x^+=(1-\eta x)^2$. The exact basin is $(0,2/\eta)$, which is exactly the Dikin ball at $x^*=1/\eta$, since $\|x-x^*\|_{x^*}=|1-\eta x|$. The Euclidean radius $\mu/M=x/2$ (L25#p4) is an artefact of the ruler. In affine covariant terms $F'=1/x^2$, $\omega\approx2/x_0$ locally and $\|\Delta x^0\|=x_0|1-\eta x_0|$, so $h_0\approx2|1-\eta x_0|$. This is scale-free under $x\to cx$, $\eta\to\eta/c$, and $h_0<2$ recovers the basin.
+  - Kantorovich form (Deuflhard-Heindl 1979, stated in TIM Thm 2.1):
+    - Hypotheses: Lipschitz condition only with $F'(x^0)^{-1}$; $\beta:=\|\Delta x^0\|$; $h_0=\omega\beta\le\frac12$.
+    - Conclusions: $r^*=(1-\sqrt{1-2h_0})/\omega$; uniqueness in $r^{**}=(1+\sqrt{1-2h_0})/\omega$; error bounds (2.2)-(2.3).
+    - Tell apart from Mysovskikh: Kantorovich needs data at $x^0$ only and proves existence ($h\le\frac12$); Mysovskikh assumes more ($F'(z)^{-1}$ everywhere) and allows $h<2$.
+  - Computable estimates. The simplified Newton correction solves $F'(x^k)\overline{\Delta x}^{k+1}=-F(x^{k+1})$: old Jacobian (and LU), new residual (GF (10)). Then:
+    - contraction $\Theta_k=\|\overline{\Delta x}^{k+1}\|/\|\Delta x^k\|\approx\frac12h_k$;
+    - $[\omega]=2\Theta_0/\|\Delta x^0\|$ (TIM (2.7)), a lower-type estimate, not a guaranteed bound;
+    - termination on $\|\overline{\Delta x}\|$, returning $x^{k+1}+\overline{\Delta x}^{k+1}$ (RBS App. B);
+    - divergence monitor: local codes require $\Theta_k<\frac12$ (**memory**, verify DTOC#§2.1).
+  - Why it is sharper, and mesh independence (WSD §1-3):
+    - With classical constants $\beta=\|F'^{-1}\|$ and $\gamma=\mathrm{Lip}(F')$, $\omega\le\beta\gamma$. Under refinement $\beta_j,\gamma_j$ blow up while $\omega_j\le\omega+\sigma_j$ stays bounded.
+    - Thm 2.2 / Cor 2.5: $\|x_j^k-x^k\|\le2\delta_j/\min\{1,2-h_0\}$ uniformly in $k$.
+    - FEM, Cor 3.2: $\|x_j^k-x^k\|_{H^1}\le2M_1\tau_j/(1-h_0/2)$.
+    - Consequence: Newton iteration counts do not grow with mesh refinement.
+    - The Euclidean proof of L24/L25 bounds $\|[\nabla^2f]^{-1}\|\cdot\|\tilde H_t\|$ separately, which is the $\beta\gamma$ route (L25#p2-p3).
+  - Bridge to self-concordance (affine conjugacy; the formulas are **memory**, verify DTOC#§3.4.1):
+    - The energy norm is L25 Def 5.1's local norm, and $\epsilon_k=\|\Delta x^k\|^2_{x^k}=\lambda(x^k)^2$ is the Newton decrement (L25 Thm 6.10; R12S#p1).
+    - Self-concordance is the "Hessian-Lipschitz constant 2 in the local norm" statement (L25 Def 6.3).
+    - P6S Problem 2.2's "why this is not quadratic convergence" is the cost of changing the base point of the norm. The conjugate / self-concordant theory pays $1/(1-\lambda)$ for it (P6S#p6, Step 3). The covariant theory avoids it by keeping $\|\cdot\|$ fixed and putting $F'(z)^{-1}$ inside $\omega$.
+  - Inner solvers matched to the class (DTOC#§1.4.1-§1.4.2, #§2.1.5, #§2.2.4, #§2.3.3; TOC level only): GMRES minimizes residuals (contravariant Newton-RES), PCG minimizes energy error (conjugate Newton-PCG), error-oriented Newton-ERR.
+- prereqs: [newton-local-convergence]
+- confusable: [newton-kantorovich, self-concordance-ipm]
+- shares_idea: [self-concordance-ipm, newton-kantorovich, conditioning-condition-number, preconditioning, broyden-secant]
+- facets: newton-iterates-invariant, four-invariance-classes, affine-covariant-lipschitz-omega, kantorovich-quantity-h, majorant-h-half-h-squared, mysovskikh-vs-kantorovich, simplified-newton-correction, contraction-theta-estimate, omega-le-beta-gamma, mesh-independence, energy-norm-newton-decrement, reciprocal-iteration-example, inner-solver-matches-norm, broyden-good-bad-invariance
+- sources: [L24#p5-p9, L25#p1-p10, P6S#p4-p8, R12S#p1-p3, FR#p27-p30, WSD#§1-§3, TIM#§2, YP, KUC#p47-p52, KUC#p57, DTOC#§1.2.2, DTOC#§2.1-§2.3, GF#§1.1]
+- notes:
+  - Notation:
+    - Deuflhard: $\Delta x^k$ is the ordinary correction, $\overline{\Delta x}^{k+1}$ the simplified correction, $h_k$ the "Kantorovich quantity", $\Theta_k$ the contraction, and $[\cdot]$ a computational estimate.
+    - RBS writes $\epsilon$ for $\omega$.
+    - TIM's $\beta$ is $\|\Delta x^0\|$, not $\|F'^{-1}\|$ as in KUC and classical Kantorovich. Flag this in teaching.
+    - Terminology: Deuflhard's 1970s "affine invariant" was renamed "affine covariant" when Hohmann (1993) introduced contravariance (GF intro snippet).
+  - Errata noticed in the 6.7220 anchors (homed in U7):
+    - L24 (31) has a stray $(x_t-x^*)$ inside $H_t$; $H_t$ should be the matrix $[\nabla^2f(x_t)]^{-1}\int_0^1\nabla^2f(x^*+\tau(x_t-x^*))d\tau$.
+    - L24 Thm 4.6 and L25 Thm 2.2 write $[\nabla^2f(x_t)]^{-1}f(x_t)$ for $[\nabla^2f(x_t)]^{-1}\nabla f(x_t)$.
+  - Level-5 drill list:
+    - derive $h_{k+1}\le\frac12h_k^2$ in three lines;
+    - show that $A$ cancels;
+    - compute $h_0$ for the reciprocal example;
+    - Kantorovich ($\le\frac12$, existence from $x^0$) vs Mysovskikh ($<2$);
+    - explain $\omega\le\beta\gamma$ and mesh independence in one sentence;
+    - map each class to its norm, its monotonicity test and its inner solver.
+
+## natural-monotonicity-damping - Error-oriented global Newton: natural level function, natural monotonicity test, adaptive damping
+- status: NEW (split off the registry entry `affine-invariant-newton`; see Open questions)
+- target: 4
+- areas: [nonlinear-solvers]
+- move: Globalize Newton without changing its direction. Accept a damped step $x^k+\lambda\Delta x^k$ only if the simplified Newton correction shrinks (the natural monotonicity test, i.e. descent of the residual left-preconditioned by the current Jacobian). Choose $\lambda=\min(1,1/[h_k])$ from the affine covariant model: predict it from the last step, then correct it from the trial step.
+- engine:
+  - Expansion: $F'(x^k)^{-1}F(x^k+\lambda\Delta x^k)=-(1-\lambda)\Delta x^k+F'(x^k)^{-1}\int_0^\lambda\big(F'(x^k+s\Delta x^k)-F'(x^k)\big)\Delta x^k\,ds$.
+  - Bound: $\|\overline{\Delta x}^{k+1}(\lambda)\|\le\big(1-\lambda+\tfrac12\lambda^2h_k\big)\|\Delta x^k\|$ (GF (12); BKS Lemma 3, eq. 6).
+  - Minimising over $\lambda$: $\boxed{\lambda_k^{opt}=\min(1,1/h_k)}$ (GF (13); "Thm 3.12" of the book per RBS). This gives contraction $1-\frac1{2h_k}$ when $h_k\ge1$, and full steps when $h_k<1$.
+  - Reading the bound backwards gives the correction estimate $[h_k]=2\|\overline{\Delta x}^{k+1}-(1-\lambda)\Delta x^k\|/(\lambda^2\|\Delta x^k\|)$.
+- applications:
+  - Why not residual descent:
+    - Level functions $T(x|A)=\frac12\|AF(x)\|^2$ (GF (6); RBS (VI.25)). The Newton direction is a descent direction for every $A$. The residual choice ($A=I$) fails for ill-conditioned $J$ (GF (7)-(8)).
+    - BKS worked example: a Rosenbrock-type 2D system with $\kappa(J)\approx50$, $x^0=(50,1)$. The full Newton step is fine (local theorem's hypotheses hold), yet the optimal damping for $\|F\|^2$ is $0.077$, with $\cos(-\nabla T,\Delta x^0)\approx0.040$. The cosine is bounded by about $1/\mathrm{cond}(J)$.
+    - The natural choice $A=F'(x^k)^{-1}$ makes the Newton direction the steepest-descent direction of the natural level function at $x^k$, and it is affine invariant (BKS Lemma 2).
+  - Newton path (GF (4); DTOC#§3.1.4):
+    - $\bigcap_AG(x|A)=\{x(\lambda):F(x(\lambda))=(1-\lambda)F(x^0)\}$; its tangent at $x^0$ is $\Delta x^0$ ("direction right, step may be too large").
+    - Davidenko ODE $\dot x=-F'(x)^{-1}F(x)$ (BKS (16)-(18)). Damped Newton is explicit Euler on it, and the restrictive test is Euler error control (BKS §5). This is the shared object with continuation-homotopy.
+  - NLEQ-ERR algorithm (RBS App. B; PEQ (9)-(15)):
+    - Prediction: $\lambda^0_k=\min(1,\mu_k)$ with $\mu_k=\frac{\|\Delta x^{k-1}\|\,\|\overline{\Delta x}^k\|}{\|\overline{\Delta x}^k-\Delta x^k\|\,\|\Delta x^k\|}\lambda_{k-1}$.
+    - Trial: compute $\Theta_k$ and the correction $\mu'_k=\frac{\frac12\|\Delta x^k\|\lambda_k^2}{\|\overline{\Delta x}^{k+1}-(1-\lambda_k)\Delta x^k\|}$.
+    - If $\Theta_k\ge1$, reject and set $\lambda\leftarrow\min(\mu'_k,\lambda/2)$. If $\lambda'\ge4\lambda$, redo the trial with the larger $\lambda'$.
+    - Stop with failure if $\lambda<\lambda_{min}$ (near-singular Jacobian).
+  - Restricted test $\Theta_k\le1-\lambda/4$ (PEQ, residual version; BKS "restrictive monotonicity test"):
+    - Lemma 6 (BKS) excludes 2-cycles for $\eta=\frac12$.
+    - The level function changes every iteration, so classical descent proofs break. Cycling examples exist (Ascher-Osborne; BKS §6). Book global convergence: "Thm 3.14" (per RBS; not read).
+  - Affine contravariant twin, NLEQ-RES (PEQ (3)-(8); GF §2; DTOC#§3.2):
+    - $\theta=\|F(x^{k+1})\|/\|F(x^k)\|$;
+    - $\mu=\frac{\frac12\|F(x^k)\|\lambda^2}{\|F(x^{k+1})-(1-\lambda)F(x^k)\|}$;
+    - prediction $\mu^k=\frac{\|F(x^{k-1})\|}{\|F(x^k)\|}\mu^{k-1}$.
+    - Same template with residuals in place of corrections. It pairs with GMRES inner solves (GF §2: inexact Newton with GMRES).
+  - Affine conjugate twin (convex minimization; **memory**, verify DTOC#§3.4):
+    - Test $f(x^{k+1})<f(x^k)$.
+    - Bound $f(x^k+\lambda\Delta x^k)\le f(x^k)-(\lambda-\frac12\lambda^2-\frac16\lambda^3h_k)\epsilon_k$.
+    - The maximizer solves $1-\lambda-\frac{h_k}2\lambda^2=0$: $\lambda=2/(1+\sqrt{1+2h_k})$. Compare the self-concordant damped step $1/(1+\lambda(x))$ (Nesterov; memory).
+  - Field evidence:
+    - Phase equilibrium, 2x2 (PEQ §3-4): NLEQ-ERR gives the cleanest basins near the singular-Jacobian curve, but costs more $F$-evaluations and does not converge faster.
+    - Rotating boson stars: a large finite-difference PDE system solved with NLEQ-ERR, switching to QNERR near the solution (RBS §VI).
+    - Code pointers: NLEQ1 (`https://www.zib.de/codelib/newton_testset/methods/nleq1.f`, data only); Kaskade7 `DampedCovariantNewtonMethod`.
+- prereqs: [affine-invariant-newton]
+- confusable: [line-search-globalization, pseudo-transient-continuation]
+- shares_idea: [line-search-globalization, continuation-homotopy, preconditioning, self-concordance-ipm, pseudo-transient-continuation]
+- facets: level-function-family, residual-test-ill-conditioning, natural-level-function, newton-path-davidenko, natural-monotonicity-test, damping-bound-quadratic-in-lambda, lambda-min-1-over-h, prediction-strategy, correction-strategy, restricted-test-1-minus-lambda-over-4, cycling-caveat, nleq-res-twin, affine-conjugate-damping, damping-as-trust-region
+- sources: [GF#§1.1, BKS, RBS#§VI, RBS#appB, PEQ#§2, DTOC#§3.1-§3.4, L25#p9]
+- notes:
+  - Edge meanings:
+    - Confusable with line-search-globalization (Kelley's Armijo test on $\|F\|$): same damped step, different test quantity and different invariance.
+    - Confusable with pseudo-transient-continuation: both damp early Newton with an adaptive parameter.
+    - shares_idea preconditioning: the natural level function is the residual of the ideally left-preconditioned system. Left preconditioning changes which norm GMRES and any monitor sees.
+  - Deuflhard frames the damping as an adaptive trust region (DTOC#§3.1.3, #§3.3.3). The BKS equations (7) and (12) are garbled in extraction; use the GF and RBS forms.
+  - The PEQ NLEQ-ERR eq. (12) is garbled; the RBS App. B form is used instead.
+
+## continuation-homotopy - Continuation: predictor-corrector path following, pseudo-arclength through folds
+- status: REGISTRY (this unit is its home)
+- target: 4
+- areas: [nonlinear-solvers]
+- move: To solve $F(x)=0$ from a poor guess, or to follow solutions as a parameter moves, embed the problem in $G(u,\lambda)=0$ with a known solution at one end and trace the solution curve. Predict along the tangent (implicit differentiation), correct with Newton, parametrize by pseudo-arclength so folds don't stop you, and size the steps by how fast the corrector contracts.
+- engine:
+  - Tangent: differentiate $G(u(s),\lambda(s))=0$ to get $G_u\dot u+G_\lambda\dot\lambda=0$ with $\|\dot u\|^2+\dot\lambda^2=1$ (KEL (4.24)-(4.28)). At regular points $\dot u=-G_u^{-1}G_\lambda$ per unit $\lambda$ (KEL#sec2.27(iv)).
+  - Pseudo-arclength constraint (KEL (4.7)): $N=\dot u_0^\top(u-u_0)+\dot\lambda_0(\lambda-\lambda_0)-\Delta s=0$.
+  - Newton on $(G,N)$ uses the bordered matrix $\boxed{\tilde A=\begin{bmatrix}G_u&G_\lambda\\\dot u_0^\top&\dot\lambda_0\end{bmatrix}}$ (4.8).
+  - At a simple fold ($\dim N(G_u)=1$, $G_\lambda\notin R(G_u)$) $G_u$ is singular but $\tilde A$ is not, by the bordering lemma (KEL 4.9-(4.10)).
+  - Cramer's rule gives $\dot\lambda=\det G_u/\det\tilde A$ (3.12a), so $\dot\lambda$ and $\det G_u$ change sign together at a fold.
+- applications:
+  - Natural-parameter continuation and its failure at folds:
+    - IFT (KEL#sec2.7). The step bound shrinks as $\|(G_u^0)^{-1}\|\to\infty$ (KEL#sec2.14-2.20, (2.17b)).
+    - KUC §3.5 (KUC#p58-p63): algorithm (3.33), trivial vs tangent predictor (3.34). Failure modes in Fig. 3.1: escape to infinity, discontinuity, turning point, bifurcation.
+  - Newton (global) homotopy:
+    - $H(x,\lambda)=F(x)-(1-\lambda)F(x^0)$ (KUC (3.31)); convex homotopy $tF+(1-t)F_0$ (3.30). A path exists if $\|F'^{-1}\|\le\beta$ everywhere (Lemma 48). Davidenko ODE (3.35).
+    - $F'(u)\dot u+\alpha F(u)=0$ (KEL (3.21)): explicit Euler with $\alpha\Delta t=1$ is exactly Newton. This links to the Newton path (natural-monotonicity-damping) and to pseudo-transient continuation.
+    - Branin and Smale use a sign-of-determinant arclength system. Their path crosses $\lambda=0$ an odd number of times, each crossing a root (KEL Thm 3.24).
+    - KUC Exercise 15: make Newton for $\arctan x=0$ global by continuation [exercise].
+  - Pseudo-arclength in practice (KEL#sec6.16 algorithm):
+    - Euler predictor $u^{(1)}=u^0+\Delta s\,\dot u$, Newton on (4.8).
+    - Tangent orientation: choose the sign so that $a[\dot u_{-1}^\top\phi_0+\dot\lambda_{-1}]>0$.
+    - Bordering algorithm (KEL#sec4.11): solve $Ay=b$ and $Az=g$; set $\xi=(\gamma-c^\top z)/(d-c^\top y)$ and $x=z-\xi y$. The denominator is a Schur complement. A singular-$A$ variant uses null vectors (4.15)-(4.23).
+  - Step-size control:
+    - Keller: $\Delta_{new}=2^{(4-U)/3}\Delta_{old}$, with $U$ the last Newton count (KEL#sec6.16).
+    - Deuflhard (affine covariant): for a predictor of order $p$ ($\|\hat x(t)-x(t)\|\le\eta_pt^p$), the feasible step is $t^*=\big((\sqrt{1+2h}-1)/(\omega\eta_p)\big)^{1/p}$. Choosing $h\le h(a)=2(\sqrt{4a^4+a^2}-2a^2)$ guarantees corrector contraction $a^{2^j}$ (TIM Thm 4.1 = Deuflhard 1979, Cor 4.2; DTOC#§5.1.2-§5.1.3).
+    - A posteriori: shrink the step from the first corrector contraction $\Theta$ (TIM (4.4)).
+  - Worked examples (KEL#sec1.2, #sec6.16):
+    - $-u^2+\lambda_1u+\lambda_2=0$, fold at $\lambda_2=-(\lambda_1/2)^2$ (1.10). This is the smallest exercise: compute the tangent and watch $\dot\lambda\to0$ at the fold.
+    - Cusp $\lambda_1^3=\frac{27}4\lambda_2^2$ (1.17).
+    - $u''+u^3+\lambda=0$: a fold at $\lambda\approx1.1$ ($\langle\psi,G_\lambda\rangle\approx120$) vs a bifurcation at $\lambda\approx-8.07$ ($\langle\psi,G_\lambda\rangle\approx10^{-4}$).
+    - A radial problem followed past two folds.
+  - The interior-point method is path following (L25#p3 Def 3.1, #p9-p10 Thm 7.2; R12S#p3 Ex 3.1(d)):
+    - $\eta_{k+1}=(1+\frac1{8\sqrt\nu})\eta_k$ with one Newton corrector per step keeps $\lambda\le1/9$.
+    - This is continuation in $\eta$ with an affine-invariant (self-concordant) step rule. The $\sqrt\nu$ "speed limit" of the central path (L25#p9) plays the role of $\eta_p$ in Deuflhard's rule.
+  - Vocabulary only:
+    - simple bifurcation vs fold: $\ddot\lambda=-\psi^\top G_{uu}\phi\phi/\psi^\top G_\lambda$ (KEL Lemma 4.2, §4.1-4.4);
+    - branch switching (KEL ch. 5; DTOC ch. 5);
+    - Gauss-Newton continuation beyond turning points (DTOC#§5.2.1);
+    - polynomial homotopy for all roots, Padé predictor of order $L+M+1$ (TIM §3-4).
+- prereqs: [newton-local-convergence]
+- confusable: [pseudo-transient-continuation, natural-monotonicity-damping]
+- shares_idea: [pseudo-transient-continuation, natural-monotonicity-damping, self-concordance-ipm, implicit-differentiation, affine-invariant-newton, gaussian-elimination-schur]
+- facets: embedding-homotopy, natural-parameter-continuation, tangent-predictor-implicit-diff, secant-predictor, newton-corrector, simple-fold-definition, pseudo-arclength-constraint, bordered-jacobian-nonsingular-at-fold, fold-detection-sign-change, tangent-orientation, bordering-algorithm-schur, newton-homotopy-davidenko, euler-on-davidenko-is-newton, sign-det-global-newton, step-size-from-contraction, feasible-stepsize-omega-eta-p, ipm-as-path-following, fold-vs-bifurcation-vocab
+- sources: [KEL#sec1.2, KEL#sec2.7-2.27, KEL#sec3.11-3.24, KEL#sec4.1-4.28, KEL#sec6.16, KUC#p58-p63, TIM#§4, DTOC#§5.1-§5.2, L25#p3, L25#p9-p10, R12S#p3, GF#§1.2]
+- notes:
+  - Edge meanings:
+    - Confusable with pseudo-transient-continuation: $\Psi$tc marches pseudo-time on $\dot x=-F(x)$ to one steady state; it does not track a family in a real parameter (Kelley-Liao-Qi-Chu, projected $\Psi$tc paper, intro; seen in a search snippet).
+    - Confusable with natural-monotonicity-damping: both live on the Davidenko / Newton path.
+    - shares_idea implicit-differentiation: the tangent predictor is implicit differentiation of the solution branch, the same linear solve as in implicit or DEQ layers.
+    - shares_idea gaussian-elimination-schur: bordering is block elimination with a Schur-complement pivot.
+  - Needs the implicit function theorem. No unit has proposed a math-foundations IFT / contraction-mapping concept yet. KEL#sec2.2-2.18 states both; add the prerequisite if one is created.
+  - Kelley's Acta survey (pseudo-arclength section) was not read; Keller is the stand-in.
+  - Errata and uncertainty:
+    - KEL Ch. 6 gives the second singular point as both $-8.07$ and $-8.10$.
+    - TIM Alg. 4.3 / (4.4) exponent "$2-k$" is probably $2^{-k}$ (not checked against Deu79).
+    - Keller's OCR garbles some superscripts.
+  - Candidate cross-stream edges for U17 to decide (**memory**, not in the sources read):
+    - PINN curriculum regularization (Krishnapriyan et al. 2021) is continuation in a PDE coefficient;
+    - 2D Bratu has a fold near $\lambda\approx6.8$. Saad's Bratu runs use $\lambda=0.5$, below it.
+
+## vector-extrapolation - Sequence and vector extrapolation: Aitken, Shanks, RRE/MPE
+- status: NEW (optional extra from Saad's review)
+- target: 2
+- areas: [nonlinear-solvers]
+- move: Speed up a sequence you can only observe, with no access to the map. Assume an error model the sequence would satisfy exactly (geometric decay, or a linear recurrence of length $m$) and solve for its limit from a few iterates. For vectors, choose affine weights $\sum\alpha_i=1$ on the iterates that minimize the combined difference (RRE), or that satisfy a Galerkin condition (MPE / MMPE).
+- engine:
+  - Aitken: on the kernel $x_{j+1}-x_*=\lambda(x_j-x_*)$, eliminate $\lambda$ to get $x_*=x_j-(\Delta x_j)^2/\Delta^2x_j$ (SAAD§2.1, P(2.3), P(2.5) = A(11), A(13)).
+  - RRE: $y=\sum_{i=0}^m\alpha_ix_i$ with $\sum\alpha_i=1$ and $\min\|\sum\alpha_i\Delta x_i\|_2$ (SAAD§2.6-§2.7, A(47)-(48)).
+  - Linear iteration $x_{i+1}=Mx_i+f$: $\Delta x_i=-r(x_i)$ with $r(x)=(I-M)x-f$ affine, so $\sum\alpha_i\Delta x_i=-r(y)$. Thus $\boxed{\text{RRE}=\min\|r\|\text{ over }x_0+\mathcal K_m(M,r_0)}$, i.e. $r_m=p_m(M)r_0$ with $p_m(1)=1$ (A(41)-(46)): GMRES on $(I-M)x=f$. This one-line derivation is mine; the classical equivalence is Sidi's (**memory**).
+- applications:
+  - Aitken equals Steffensen when restarted, giving quadratic convergence (A(14)).
+  - Shanks kernel $\sum a_i(x_{j+i}-x_*)=0$ (A(15)-(16)) and Wynn's $\epsilon$-algorithm (A(22)) [vocab].
+  - Vector Aitken (A(29)). Projection form with a test matrix $W$ (A(36)-(38)): RRE uses $W=\Delta^2X$, MPE uses $W=\Delta X$, MMPE an arbitrary $W$ (SAAD§2.4-§2.7).
+  - AA's intermediate iterate $\bar x_j$ equals the RRE output (SAAD§6.7.2): AA = RRE plus a mixing step.
+  - Numerics (SAAD§6.6, Fig. 6.1): on Bratu, AA and AA-TGS beat the RRE variants; on Lennard-Jones, RRE(3) does well.
+  - RRE on SGD (MNIST MLP), applied as inner iterations on one batch with restarts (SAAD§8.3).
+  - Regularized nonlinear acceleration (Scieur-d'Aspremont-Bach) is Tikhonov-regularized RRE used in ML (**memory**, not in sources read).
+- prereqs: [krylov-polynomial-argument]
+- confusable: [anderson-acceleration]
+- shares_idea: [anderson-acceleration, gmres, chebyshev-acceleration, krylov-polynomial-argument]
+- facets: iterates-only-acceleration, geometric-kernel, aitken-delta-squared, steffensen-restart, shanks-epsilon-vocab, rre-constrained-least-squares, mpe-galerkin, projection-viewpoint, linear-case-is-gmres, rre-equals-aa-intermediate
+- sources: [SAAD§1, SAAD§2.1-§2.8, SAAD§6.6, SAAD§6.7.2, SAAD§8.3]
+- notes:
+  - Justification:
+    - It is a genuinely distinct class in Saad's taxonomy (Fig. 1.1, class 1: iterates only, versus FP-accelerators, quasi-Newton and inexact Newton, which call the map).
+    - It is the one tool that post-processes a black-box solver or trainer without modifying it.
+  - Target 2, because its engine collapses into krylov-polynomial-argument (a level-5 target) and anderson-acceleration once those are known. Promote to 4 if a project uses it.
+  - Chebyshev vs RRE: the same polynomial-acceleration template, with coefficients fixed from spectral bounds vs chosen from data.
+  - Saad's §2.3 numerical illustration was not inspected in detail.
+
+## Contributions to concepts homed elsewhere
+- anderson-acceleration (U14):
+  - Saad's taxonomy: AA is an FP-accelerator (uses iterates plus $g$) (SAAD§1, Fig. 1.1).
+  - SCF origin (SAAD§4.2-§4.4, A(100)-(116)): simple mixing, Anderson mixing, DIIS/Pulay; DIIS applied to simple mixing equals AA (A(116)).
+  - AA($m$) Algorithm 4: window $m$, mixing $\beta$, least squares $\min\|f_j-\mathcal F_j\gamma\|$ (P(6.6) = A(134)); update $x_{j+1}=x_j+\beta f_j-(\mathcal X_j+\beta\mathcal F_j)\theta^{(j)}$ (A(164)). Reformulation $\theta_i=\gamma_{i+1}-\gamma_i$ (§6.1).
+  - Implementations: normal equations with Tikhonov (A(140)), downdating QR (§6.3), AA-TGS with truncated Gram-Schmidt and restart safeguard (§6.5, Alg. 5; Prop 6.1).
+  - Multisecant view: $G_j=-\beta I+(\mathcal X_j+\beta\mathcal F_j)(\mathcal F_j^\top\mathcal F_j)^{-1}\mathcal F_j^\top$ minimizes $\|G+\beta I\|_F$ subject to $G\mathcal F_j=\mathcal X_j$, a type-II block Broyden (P(6.38), P(6.40) = A(166), A(168); §6.7.1).
+  - Linear case:
+    - AA-TGS($\infty$) is GMRES followed by one Richardson step (Prop 6.2, §6.7.3).
+    - Walker-Ni, Thm 6.4 (§6.7.5): $\bar x_j=x_j^{GMRES}$, $x_{j+1}=g(x_j^{GMRES})$.
+    - Symmetric case: bandwidth 3, so AA-TGS(3) = AA-TGS($\infty$) (Thm 6.2, §6.7.4).
+  - Convergence (§6.7.6):
+    - Toth-Kelley local r-linear rate (Thm 6.5); for $m=1$ it needs $\hat c=(3c-c^2)/(1-c)<1$.
+    - AA improves linearly convergent iterations but slows quadratically convergent ones (Evans-Pollock-Rebholz-Xiao, ref [28]).
+  - Experiments: Bratu $\Delta u+\lambda e^u=0$, $\lambda=0.5$, $n=10^4$, $g=x-0.1f$ (§6.6.1); Lennard-Jones (§6.6.2).
+  - ML (§8.2-§8.3): the challenges (stochasticity, nonconvexity, generalization, memory of about $2m$ vectors). Use batch-overlapping secant columns rather than inner loops; short windows (AA-TGS(3), nlTGCR(2)) act like infinite windows near the optimum.
+- broyden-secant (U14):
+  - Secant condition plus no-change condition; Broyden I (A(125)) on $J$, Broyden II (A(127)) on $J^{-1}$ (SAAD§5.2).
+  - Invariance decides which one fits a class: good Broyden is affine covariant (error-oriented, DTOC#§2.1.4), bad Broyden is contravariant (residual-based, DTOC#§2.2.3) (KUC#p57).
+  - Multisecant generalizations: AA as type-II (SAAD§6.7.1); nlTGCR $G_{j+1}=P_jV_j^\top$ (SAAD§7.4).
+- inexact-newton-forcing (U14):
+  - A GMRES inner solve defines a local inverse $B=V_j(JV_j)^\dagger$ (SAAD§5.1, A(122)).
+  - Eisenstat-Walker forcing in Saad's Lennard-Jones run: $\eta$ falls from $4.5\times10^{-2}$ to $2.4\times10^{-5}$ while $\|\nabla E\|$ falls from 1.9 to $7\times10^{-9}$ in four outer steps (Table 7.1, superlinear).
+  - Deuflhard matches inner accuracy to the invariance class: Newton-ERR, Newton-RES with GMRES, Newton-PCG (DTOC#§1.4, #§2.1.5, #§2.2.4, #§2.3.3; TOC only).
+- newton-krylov-jfnk (U14):
+  - Finite-difference $J p\approx(f(x+\epsilon p)-f(x))/\epsilon$ (P(7.6) = A(196)).
+  - nlTGCR (SAAD§7, Alg. 6) as a facet "Krylov directions recycled across outer steps":
+    - keep $P_j$ and $V_j\approx JP_j$ orthonormal over a window $m$; $y_j=V_j^\top r_j$, $x_{j+1}=x_j+P_jy_j$;
+    - linear updates $\tilde r_{j+1}=r_j-V_jy_j$ (A(198)) when $d_j<\tau=0.01$ (P(7.7));
+    - multisecant $G_{j+1}V_j=P_j$ with minimum-Frobenius $G_{j+1}=P_jV_j^\top$ (Prop 7.2, P(7.16)).
+- line-search-globalization (U14):
+  - Failure of residual descent for ill-conditioned $J$ (BKS example: optimal step 0.077, cosine about $1/\mathrm{cond}\,J$; GF (7)-(8)).
+  - The natural monotonicity test as the affine covariant alternative (natural-monotonicity-damping). NLEQ-RES as the residual-based version with model-based $\lambda$ prediction (PEQ (5)-(8)).
+- pseudo-transient-continuation (U14):
+  - Its invariance class is affine similarity: $x=By$, $G(y)=B^{-1}F(By)$, $G'=B^{-1}F'B$ (YP).
+  - Deuflhard covers it in DTOC ch. 6 ("pseudo-transient continuation for steady state problems"), GF §4 and ZIB 02-14 (linearly implicit Euler; exact, approximate-Jacobian and inexact variants; abstract only).
+  - Keller (3.21): Euler on $F'(u)\dot u+\alpha F(u)=0$ with $\alpha\Delta t=1$ is Newton, the same limit as $\Psi$tc with infinite pseudo-time step.
+- newton-local-convergence (U7):
+  - WSD Thm 1.1 is the invariant version of L25 Thm 2.2. Its majorant $h_{k+1}\le\frac12h_k^2$ replaces $s_{t+1}\le s_t^2$, and $\omega\le\beta\gamma$ explains why the Euclidean basin $2\mu/3M$ can be needlessly small.
+  - Errata L24 (31) and the $f$-for-$\nabla f$ slip are listed under affine-invariant-newton.
+- self-concordance-ipm (U7), four bridge facets:
+  1. P6S Problem 2.2 vs 2.3: changing the norm base point costs $1/(1-\lambda)$; the covariant theory avoids it.
+  2. Newton decrement $\lambda(x)^2=\epsilon_k$, Deuflhard's energy-norm correction.
+  3. Damped step $1/(1+\lambda)$ vs affine-conjugate $2/(1+\sqrt{1+2h})$ (memory).
+  4. The IPM is continuation in $\eta$ with an affine-invariant step rule (L25 §7.2 vs TIM Thm 4.1).
+- newton-kantorovich (U13): the affine covariant Kantorovich theorem (Deuflhard-Heindl; TIM Thm 2.1, $h_0=\omega\beta\le\frac12$, $r^*$, $r^{**}$, (2.2)-(2.3)) as the invariant form of the C6.4 theorem. Keller states Newton-Kantorovich for continuation steps (KEL#sec2.23-2.24).
+- chebyshev-acceleration (U12): Chebyshev min-max (A(56)-(58)), Algorithm 1 and the merged form (A(69)-(70)). Stationary Chebyshev is heavy ball with $\eta=\rho^2$, $\nu=2\rho/\delta$, rate $\rho$ (Prop 3.3, A(77); SAAD§3.2, §3.4).
+- momentum-heavy-ball (U8): the same identity (SAAD§3.4.1-§3.4.2). Nesterov is momentum with the gradient taken at the look-ahead point (A(88)-(89)).
+- gmres (U12): GCR (A(73)-(74)), truncated TGCR($m$) and Lemma 3.1 ($y_j=V_j^\top r_j$) (SAAD§3.3.3); AA(∞) equals GMRES (Walker-Ni).
+- krylov-polynomial-argument (U12): extrapolation on linear iterations gives $r_m=p_m(M)r_0$ with $p_m(1)=1$ (A(41)-(46)).
+- stationary-iterations-splitting (U12): Richardson $x_{j+1}=x_j+\gamma r_j$, $\gamma_{opt}=2/(\alpha+\beta)$ (A(50)-(51)); Gauss-Seidel as a fixed-point map (SAAD§1).
+- preconditioning (U12): left preconditioning fixes which residual norm is minimized or monitored. The natural level function is the residual under the ideal left preconditioner $J^{-1}$ (GF (6), (9)).
+- implicit-differentiation (U16): the continuation tangent $\dot u=-G_u^{-1}G_\lambda$ (KEL#sec2.27) is implicit differentiation of a solution branch.
+- gaussian-elimination-schur (existing, 6.7810): new application, the bordering algorithm for $\begin{bmatrix}A&b\\c^\top&d\end{bmatrix}$ with pivot $d-c^\top A^{-1}b$ (KEL#sec4.11, Lemma 4.9).
+- conditioning-condition-number (U11): $\cos(-\nabla\|F\|^2,\Delta x)$ is bounded by about $1/\mathrm{cond}(J)$ (BKS), and $\omega\le\beta\gamma$ (WSD).
+- sgd-analysis (U6): SAAD§8.1-§8.3, extrapolation and AA applied on top of SGD (MNIST experiment) [stretch application only].
+
+## Not proposed (and why)
+- Kelley Acta Numerica 2018 survey: could not access (search scope in Sources read). Its pseudo-transient continuation and Anderson material belongs to U14's concepts anyway; its pseudo-arclength material is covered from Keller.
+- Semi-smooth Newton: only in Kelley's survey (unread) and not in the plan. If wanted later, home it with constrained or inverse problems (U16) or a later unit.
+- nlTGCR: a facet of newton-krylov-jfnk and anderson-acceleration, not a concept. It is inexact Newton whose Krylov directions persist across outer steps, it satisfies AA's multisecant condition, and Saad reports it behaving like RRE / AA / AA-TGS on Bratu (SAAD§7.5, Fig. 7.1).
+- SCF / Kohn-Sham, DIIS / Pulay: application facets of anderson-acceleration.
+- Saad §3 (Richardson, Chebyshev, Krylov, momentum): homed in U12 and U8; contributions above.
+- Affine similarity: a facet of affine-invariant-newton plus a contribution to pseudo-transient-continuation. Its algorithmic content (Deuflhard's adaptive $\Psi$tc, ZIB 02-14) was behind the bot check.
+- Gauss-Newton and underdetermined systems (DTOC ch. 4): not in the plan. If anywhere, it belongs with inverse problems (U16).
+- DTOC ch. 6-8 (stiff ODE IVPs, multiple shooting, periodic orbits, multilevel FEM Newton): beyond plan scope. Mesh independence is kept as an application of affine-invariant-newton.
+- Trust-region forms of the affine-invariant globalizations (DTOC#§3.1.3, #§3.2.2, #§3.3.3, #§3.4.2): a facet `damping-as-trust-region`, not a separate concept.
+- Higher-order Newton-like methods (third to sixth order): trimmed. PEQ shows worse basins than Newton.
+
+## Open questions for Aryan
+- Split of the registry entry. I split Deuflhard into `affine-invariant-newton` (local theory, target 5) and `natural-monotonicity-damping` (global damping, target 4). They are different moves (a proof and monitoring device vs a globalization algorithm), and only the first is part of the level-5 Newton target. If you prefer one concept, merge `natural-monotonicity-damping` into `affine-invariant-newton` as the facets `natural-level-function`, `natural-monotonicity-test`, `lambda-min-1-over-h` and `prediction-correction`. In that case remap every edge that points at `natural-monotonicity-damping` (from line-search-globalization, continuation-homotopy, preconditioning, pseudo-transient-continuation) to `affine-invariant-newton`.
+- `vector-extrapolation`: keep at target 2 (my proposal), raise to 4 (cheap once the Krylov polynomial view is at level 5; relevant if you post-process solver or training iterates), or drop and fold Aitken / RRE into anderson-acceleration as facets?
+- Unverified content. The affine-conjugate damping formulas, the $\Theta<\frac12$ local divergence rule and Deuflhard's $\Psi$tc are from my memory, because the book and the ZIB reports were unreachable. You should have MIT Libraries access to SpringerLink (Deuflhard SSCM 35) and Cambridge (Kelley 2018). If you download them into `sources/nonlinear-solvers/`, the concept files can cite real pages and these items can be checked. Otherwise I would teach them flagged as unverified, or leave them out.
+- Where to teach the affine-conjugacy / self-concordance link: inside affine-invariant-newton (my proposal; best placed right after the lec25 review for spaced bridging), or as a facet of `self-concordance-ipm` in U7 with affine-invariant-newton only pointing to it?
+- `continuation-homotopy`: keep fold-vs-bifurcation and branch switching at vocabulary level (my proposal), or drop bifurcation entirely?
