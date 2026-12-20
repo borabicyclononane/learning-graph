@@ -54,3 +54,17 @@ Euclidean projection (in convex-separation-farkas); saddle points (in lagrangian
 - U16 read Ghattas's own notes only partly (host blocked); substitutes are marked in the proposal.
 - U12 Saad-derived equations and some bridge citations are from summaries or memory: verify when writing the concept files.
 - Randomized NLA still has no home (U01 and U12 both flagged it): left out for now.
+
+## Compressed plan (approved 2026-12-19: "ingest everything")
+
+Courses: 6.7720 (trimmed) + 6.7220 (full) + 18.S995 (review); 18.303; 18.335J (incl. its Fall 2025 version for stationary iterations); Oxford C6.4 (Farrell notes); Kelley 2022 (companion notebooks on GitHub); ETH AISE (taught from primary papers on arXiv); spring 18.336. Papers are valid sources; some topics are taught directly (no course), marked "taught directly" with the papers/notes used.
+
+- Dropped concepts: natural-monotonicity-damping, vector-extrapolation (U15).
+- affine-invariant-newton: NOT a separate concept. Its material becomes facets: the affine-covariant Lipschitz condition / Kantorovich quantities in the problem's own norm -> newton-kantorovich (C6.4); the self-concordance link -> self-concordance (6.7220). Edges pointing at affine-invariant-newton remap to newton-kantorovich (theory) or self-concordance (geometry).
+- continuation-homotopy: kept (target 4), area nonlinear-solvers, sourced from Kelley's notebooks (pseudo-arclength continuation for the H-equation) and the U15 proposal; fold vs bifurcation at vocab.
+- Deuflhard, Saad's acceleration review, Kelley's Acta Numerica survey: not sources. U15 content that survives is taught directly, flagged.
+- Ghattas course: kept only as its local files (regularization notes ch.1, calculus of variations ch.3, numopt, assignments). Adjoint theory home = Johnson's 18.335 notes (lec26-27); Hessian actions, Newton-CG and Bayesian inversion from Ghattas-Willcox Acta Numerica 2021 (local). bayesian-inversion-laplace kept at target 2.
+- Area for the adjoint concepts stays inverse-problems (also tag 18.335 where Johnson is the source).
+- Multigrid stays in 18.335 area (Fall 2025 notes if present, else taught directly) and is revisited in 18.336.
+- Remaining textbook-only items (Trefethen & Bau proofs, Saad, Strang, LeVeque, Photonic Crystals): taught from the course notes; the textbook proof is marked "optional depth" or deferred to 18.336; never stated as verified.
+- Targets live in plans/pde-curriculum.md (tier list), not in concept frontmatter.

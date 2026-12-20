@@ -40,6 +40,11 @@
       "status": "maintenance",
       "title": "Adjoints and PDE-constrained optimization (Ghattas inverse-problems course)"
     },
+    "math-foundations": {
+      "exam": null,
+      "status": "maintenance",
+      "title": "General maths foundations (prerequisites from Aryan's background)"
+    },
     "nonlinear-solvers": {
       "exam": null,
       "status": "maintenance",
