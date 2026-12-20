@@ -1,11 +1,11 @@
 ---
 id: reversibility-detailed-balance
 title: Designing chains by detailed balance
-areas: [6.7810]
+areas: [6.7810, 6.7720]
 prereqs: [markov-chain-basics]
 confusable: []
-shares_idea: [metropolis-hastings, gibbs-sampling, spectral-contraction]
-sources: [sources/6.7810/lec18-mcmc-algorithms.pdf#p2, sources/6.7810/lec18-mcmc-algorithms.pdf#p4, sources/6.7810/lec18-mcmc-algorithms.pdf#p7, sources/6.7810/lec18-mcmc-algorithms.pdf#p8, sources/6.7810/lec19-mcmc-mixing.pdf#p4, sources/6.7810/lec19-mcmc-mixing.pdf#p6, sources/6.7810/lec19-mcmc-mixing.pdf#p7, sources/6.7810/lec19-mcmc-mixing.pdf#p8]
+shares_idea: [metropolis-hastings, gibbs-sampling, spectral-contraction, data-augmentation-chains, dirichlet-form-poincare, pde-operators-as-linear-algebra]
+sources: [sources/6.7810/lec18-mcmc-algorithms.pdf#p2, sources/6.7810/lec18-mcmc-algorithms.pdf#p4, sources/6.7810/lec18-mcmc-algorithms.pdf#p7, sources/6.7810/lec18-mcmc-algorithms.pdf#p8, sources/6.7810/lec19-mcmc-mixing.pdf#p4, sources/6.7810/lec19-mcmc-mixing.pdf#p6, sources/6.7810/lec19-mcmc-mixing.pdf#p7, sources/6.7810/lec19-mcmc-mixing.pdf#p8, sources/6.7720/lec17.pdf#p2, sources/6.7720/lec17.pdf#p4, sources/6.7720/lec17.pdf#p5, sources/6.7720/lec17.pdf#p6, sources/6.7720/lec18.pdf#p1, sources/6.7720/lec18.pdf#p2, sources/6.7720/lec18.pdf#p3, sources/6.7720/lec20.pdf#p2, sources/6.7720/lec20.pdf#p8, sources/6.7720/lec21.pdf#p5]
 ---
 
 ## Statement
@@ -50,6 +50,20 @@ Read it as: probability flow $\pi_iP_{ij}$ from $i$ to $j$ equals the flow back,
 - Lemma 19.1: real spectrum, $L^2(\pi)$-orthonormal eigenvectors, contraction of mean-zero functions ([[spectral-contraction]], sources/6.7810/lec19-mcmc-mixing.pdf#p4, #p8).
 - $f^{(t)} = Pf^{(t-1)}$ in the spectral mixing proof (sources/6.7810/lec19-mcmc-mixing.pdf#p6, #p7).
 
+### From 6.7720 (lec17-18, lec20-21)
+
+Every detailed-balance proof in 6.7720 has one shape: **write the flow $\mu(x)P(x\to y)$ as an expression visibly symmetric in $x\leftrightarrow y$.** Glauber: $\frac1n\frac{\mu(\sigma)\mu(\sigma^{\oplus i})}{\mu(\sigma)+\mu(\sigma^{\oplus i})}$; Metropolis: $\min\{w(x)Q(x\to y),w(y)Q(y\to x)\}$; noise+posterior: $\sum_y\frac{\mu(x)N(x\to y)\mu(x')N(x'\to y)}{\nu(y)}$ ([[data-augmentation-chains]]).
+
+- **Simple random walk** is reversible w.r.t. $\deg$: $\mu_G(u)P_G(u\to v)\propto A_G(u,v)$ (sources/6.7720/lec17.pdf#p4).
+- **Reversible = random walk on a weighted undirected graph** with conductances $c(x,y)=\mu(x)P(x\to y)$ (lec17 Ex. 6; sources/6.7720/lec17.pdf#p4). Bridge (taught directly): $\mathrm{Id}-P=D_\mu^{-1}L_c$ with $L_c$ the Laplacian of the conductance graph ([[dirichlet-form-poincare]]).
+- **Birth-death chains are all reversible:** $b_kw_k=d_{k+1}w_{k+1}$ gives $\pi_k\propto\prod_{i\le k}b_{i-1}/d_i$ (sources/6.7720/lec17.pdf#p2, #p4).
+- **Symmetric $P$ means uniform is stationary** (perfect-matching swap chain; sources/6.7720/lec17.pdf#p4, #p5); Lemma 3.1 proof (sources/6.7720/lec17.pdf#p6).
+- **Glauber, Metropolis filter, noise+posterior chains** (sources/6.7720/lec17.pdf#p5, sources/6.7720/lec18.pdf#p1, #p2, #p3).
+- **Reversible iff self-adjoint in $\langle\cdot,\cdot\rangle_\mu$ (Fact 1.3):** detailed balance is exactly $\langle\mathbb 1_x,P\mathbb 1_y\rangle_\mu=\langle P\mathbb 1_x,\mathbb 1_y\rangle_\mu$; extend by linearity (lec17 Remark 1; sources/6.7720/lec20.pdf#p2, #p8). Same "symmetrize by a weight" move as $B^{-1}A$ being self-adjoint in $\langle\cdot,\cdot\rangle_B$ ([[pde-operators-as-linear-algebra]]; edge from the U09 proposal).
+- **Reversibility makes $(X,X')$, $X\sim\mu$, $X'\sim P(X\to\cdot)$, an exchangeable pair**, the input to Stein's method for concentration (sources/6.7720/lec21.pdf#p5; [[lipschitz-concentration-isoperimetry]]).
+
+Note (6.7720): lec17 p4 writes $\mu_G(u)P_G(u\to v)=A_G(u,v)$, dropping the factor $\frac1{2|E|}$ (harmless).
+
 ## Facets
 
 - statement
@@ -62,6 +76,12 @@ Read it as: probability flow $\pi_iP_{ij}$ from $i$ to $j$ equals the flow back,
 - only-connected-pairs-checked
 - symmetrisation-D-half
 - density-ratio-evolves-by-P
+- symmetric-flow-expression
+- reversible-is-weighted-graph-walk
+- birth-death-product-formula
+- symmetric-P-uniform
+- self-adjoint-on-indicators
+- exchangeable-pair-at-stationarity
 
 ## Miss notes
 

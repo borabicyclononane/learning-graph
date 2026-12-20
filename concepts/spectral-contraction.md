@@ -1,11 +1,11 @@
 ---
 id: spectral-contraction
 title: Spectral contraction bound on mixing
-areas: [6.7810]
+areas: [6.7810, 6.7720]
 prereqs: [markov-chain-basics, reversibility-detailed-balance, coupling-method]
 confusable: [coupling-method, synchronous-coupling-ula]
-shares_idea: [synchronous-coupling-ula, reversibility-detailed-balance]
-sources: [sources/6.7810/lec19-mcmc-mixing.pdf#p3, sources/6.7810/lec19-mcmc-mixing.pdf#p4, sources/6.7810/lec19-mcmc-mixing.pdf#p5, sources/6.7810/lec19-mcmc-mixing.pdf#p6, sources/6.7810/lec19-mcmc-mixing.pdf#p7, sources/6.7810/lec19-mcmc-mixing.pdf#p8, sources/6.7810/lec19-mcmc-mixing.pdf#p9]
+shares_idea: [synchronous-coupling-ula, reversibility-detailed-balance, stationary-iterations-splitting, gd-quadratic-stability, dirichlet-form-poincare, power-inverse-rayleigh-iteration, ode-stability-regions-stiffness, poincare-friedrichs-coercivity, descent-lemma-rate-hierarchy, pde-operators-as-linear-algebra]
+sources: [sources/6.7810/lec19-mcmc-mixing.pdf#p3, sources/6.7810/lec19-mcmc-mixing.pdf#p4, sources/6.7810/lec19-mcmc-mixing.pdf#p5, sources/6.7810/lec19-mcmc-mixing.pdf#p6, sources/6.7810/lec19-mcmc-mixing.pdf#p7, sources/6.7810/lec19-mcmc-mixing.pdf#p8, sources/6.7810/lec19-mcmc-mixing.pdf#p9, sources/6.7720/lec20.pdf#p1, sources/6.7720/lec20.pdf#p2, sources/6.7720/lec20.pdf#p3, sources/6.7720/lec20.pdf#p4, sources/6.7720/lec20.pdf#p6, sources/6.7720/lec20.pdf#p7, sources/6.7720/lec20.pdf#p8, sources/6.7720/lec20.pdf#p9, sources/6.7720/pset5.pdf#p2]
 ---
 
 ## Statement
@@ -54,6 +54,24 @@ Read it as: the spectral gap $1-\lambda_\star$ is the per-step contraction rate 
 
 Note (errata): Lemma 19.1(b) indexes the eigenvectors $\{v_j\}_{j=1}^M$; $M=|\mathcal X|$. The proof of (a)-(b) writes "$\pi(x)>0$ by the detailed balance condition"; positivity comes from ergodicity.
 
+### From 6.7720 (lec20)
+
+Notation map: 6.7720 writes $\mu$ (stationary), $\lambda_*$, $\gamma=\lambda_1-\lambda_2$ (spectral gap), $\gamma_*=1-\lambda_*$ (absolute gap), eigenfunctions $\psi_i$; 6.7810 writes $\pi$, $\lambda_\star$, $f=\mu/\pi-1$. 6.7720 states the contraction in $\chi^2$: $\chi^2(\nu P\|\mu)\le\lambda_*^2\chi^2(\nu\|\mu)$, with $\chi^2(\nu\|\mu)=\mathrm{Var}_\mu(\frac{d\nu}{d\mu})$ and $\frac{d(\nu P)}{d\mu}=P\frac{d\nu}{d\mu}$ by reversibility; $\|\mu-\nu\|_{TV}^2\le\frac14\chi^2(\nu\|\mu)$ (Lemma 1.2) (sources/6.7720/lec20.pdf#p2, #p4).
+
+- **Theme 1.1:** TV does not contract per step (cutoff), so contract $\chi^2$, KL, $W$ or a transportation metric and convert to TV at the end (sources/6.7720/lec20.pdf#p1; pset5 Ex4, sources/6.7720/pset5.pdf#p2).
+- **Thm 1.5:** $T_{mix}(\epsilon)\le\frac1{\gamma_*}(\frac12\log\frac1{\mu_{min}}+\log\frac1{2\epsilon})$, identical to (19.7) once expanded. Proof via the Dirichlet form of $P^2$ ([[dirichlet-form-poincare]]), or via the spectral decomposition (sources/6.7720/lec20.pdf#p2, #p3, #p4, #p7, #p8).
+- **Spectral decomposition (Lemma A.1):** $\frac{P^t(x\to y)}{\mu(y)}=\sum_i\lambda_i^t\psi_i(x)\psi_i(y)$, built from $A_\mu=D_\mu^{1/2}PD_\mu^{-1/2}$; $P^t\to\mathbf1\mu^\top$, the rank-one projector onto the top eigenspace, at rate $\lambda_*^t$ (sources/6.7720/lec20.pdf#p3, #p6, #p7).
+- **Converse, the eigenfunction test (Lemma 1.6):** for $P\psi=\lambda_*\psi$ (so $\langle\psi,\mathbf1\rangle_\mu=0$), $\lambda_*^t|\psi(x)|=|\sum_y(P^t(x\to y)-\mu(y))\psi(y)|\le2\max|\psi|\cdot\|\delta_xP^t-\mu\|_{TV}$; at the maximizing $x$, $\lambda_*^{T_{mix}(\epsilon)}\le2\epsilon$, hence $T_{mix}(\epsilon)\ge(\frac1{\gamma_*}-1)\log\frac1{2\epsilon}$ (sources/6.7720/lec20.pdf#p3, #p8).
+- **Spectrum characterizes ergodicity (Fact 1.4):** irreducible iff $\lambda_2<1$; aperiodic iff $\lambda_{|\Omega|}>-1$ (a bipartite chain has the $\pm1$ sign function as a $-1$ eigenfunction); lazification makes $\gamma=\gamma_*$ (sources/6.7720/lec20.pdf#p2, #p8, #p9).
+
+**Bridges: the spectral view of an iteration (taught directly).**
+- *Jacobi on a graph Laplacian is a random walk.* For $L_Gx=b$ with $L_G=D-A$, Jacobi is $x^+=D^{-1}(Ax+b)$, iteration matrix $D^{-1}A=P_G$; damped Jacobi with $\omega=\frac12$ is the lazy walk. The error contracts at rate $\lambda_*$ off the null space. With Dirichlet boundary values the walk is killed at the boundary: Jacobi for 1D Poisson has $\rho=\cos(\pi h)\approx1-\frac{\pi^2h^2}2$, so $O(n^2)$ sweeps, the same $O(n^2)$ as mixing on a path ([[stationary-iterations-splitting]]).
+- *GD on a quadratic*, $e^+=(I-\eta H)e$: same picture, rate = spectral radius of the iteration matrix ([[gd-quadratic-stability]]); $(1-\mu/L)^T$ vs $\lambda_\star^t$, both about $\frac1{\text{gap}}\log\frac1\epsilon$ iterations ([[descent-lemma-rate-hierarchy]]; edge from U05).
+- *Power iteration:* $\mu P^t\to\pi$ at rate $\lambda_\star$ is power iteration, with the dominant direction known and the mean-zero part decaying ([[power-inverse-rayleigh-iteration]]; edge from U11).
+- *Stiffness:* ULA's mean factor $1-\delta/\sigma^2$ is forward-Euler stability, and an orthonormal eigenbasis from reversibility plays the role of normality ([[ode-stability-regions-stiffness]]; edge from U10). Symmetrizing by a weight ($DP=P^\top D$) is the same move as making $B^{-1}A$ self-adjoint in $\langle\cdot,\cdot\rangle_B$ ([[pde-operators-as-linear-algebra]]; edge from U09). A gap above the kernel controlling mean-zero functions is also what Poincare-Friedrichs gives ([[poincare-friedrichs-coercivity]]; edge from U13).
+
+Note (errata, 6.7720): lec20 Thm 1.5 writes $T_{mix}(\epsilon;\delta_x,P)$ with $\chi^2(\mu_0\|\mu)$ on the right; it should be $T_{mix}(\epsilon;\mu_0,P)$. Proof of Lemma 1.6 drops $|\cdot|$ on $(P^t\psi)(x)$ and takes eigenvalue $\lambda_*$ where it could be $-\lambda_*$ (harmless).
+
 ## Facets
 
 - statement
@@ -68,6 +86,15 @@ Note (errata): Lemma 19.1(b) indexes the eigenvectors $\{v_j\}_{j=1}^M$; $M=|\ma
 - symmetrised-matrix-S
 - two-state-eigenvalue
 - lambda-star-includes-negative-eigs
+- chi2-formulation
+- tv-le-half-sqrt-chi2
+- spectral-decomposition-kernel
+- rank-one-projector-limit
+- eigenfunction-test-lower-bound
+- gap-vs-absolute-gap
+- spectrum-characterizes-ergodicity
+- contract-in-a-nicer-divergence
+- jacobi-is-random-walk
 
 ## Miss notes
 

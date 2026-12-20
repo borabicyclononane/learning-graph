@@ -1,11 +1,11 @@
 ---
 id: gibbs-sampling
 title: Gibbs sampling
-areas: [6.7810]
+areas: [6.7810, 6.7720]
 prereqs: [reversibility-detailed-balance, clique-factorization-mrf, markov-chain-basics]
 confusable: [metropolis-hastings, naive-mean-field]
-shares_idea: [reversibility-detailed-balance, metropolis-hastings, partition-function-free-surrogates, naive-mean-field]
-sources: [sources/6.7810/lec18-mcmc-algorithms.pdf#p3, sources/6.7810/lec18-mcmc-algorithms.pdf#p4, sources/6.7810/lec18-mcmc-algorithms.pdf#p5, sources/6.7810/lec19-mcmc-mixing.pdf#p11, sources/6.7810/lec19-mcmc-mixing.pdf#p12, sources/6.7810/rec09.pdf#p6, sources/6.7810/rec09.pdf#p7, sources/6.7810/rec10.pdf#p5]
+shares_idea: [reversibility-detailed-balance, metropolis-hastings, partition-function-free-surrogates, naive-mean-field, stationary-iterations-splitting, data-augmentation-chains, path-coupling-dobrushin]
+sources: [sources/6.7810/lec18-mcmc-algorithms.pdf#p3, sources/6.7810/lec18-mcmc-algorithms.pdf#p4, sources/6.7810/lec18-mcmc-algorithms.pdf#p5, sources/6.7810/lec19-mcmc-mixing.pdf#p11, sources/6.7810/lec19-mcmc-mixing.pdf#p12, sources/6.7810/rec09.pdf#p6, sources/6.7810/rec09.pdf#p7, sources/6.7810/rec10.pdf#p5, sources/6.7720/lec17.pdf#p5, sources/6.7720/lec18.pdf#p2, sources/6.7720/lec18.pdf#p3, sources/6.7720/lec18.pdf#p4, sources/6.7720/lec19.pdf#p1, sources/6.7720/lec19.pdf#p4, sources/6.7720/lec20.pdf#p5, sources/6.7720/lec21.pdf#p1, sources/6.7720/pset5.pdf#p2, sources/6.7720/pset5.pdf#p3, sources/6.7720/pset6.pdf#p1, https://arxiv.org/abs/1505.03512]
 ---
 
 ## Statement
@@ -57,6 +57,18 @@ The middle expression is symmetric in $x_k\leftrightarrow x'_k$ — that is the 
 - rec09 §5: Ising Gibbs update $\frac{1+\tanh A_j}{2}$ vs mean-field update (sources/6.7810/rec09.pdf#p6, #p7).
 - Example 19.3 / rec10: hypercube Gibbs sampler, coupled chains with shared $Z\sim\mathrm{Ber}(1/2)$, $P(X^t\ne Y^t)\le N(1-\frac1N)^t$ by union bound, $t = \alpha N\log N$ (sources/6.7810/lec19-mcmc-mixing.pdf#p11, #p12, sources/6.7810/rec10.pdf#p5).
 
+### From 6.7720 (lec17-21): heat-bath Glauber dynamics
+
+Notation: $\sigma\in\{\pm1\}^n$ (or $[q]^n$), $\sigma^{\oplus i}$ flips coordinate $i$, $\sigma^{i\leftarrow c}$ sets it to $c$, target $\mu$.
+
+- **Flip probability:** $P(\sigma\to\sigma^{\oplus i})=\frac1n\frac{\mu(\sigma^{\oplus i})}{\mu(\sigma)+\mu(\sigma^{\oplus i})}$; for the ferromagnetic Ising model $\mu(\sigma)\propto\exp(\frac\beta2\sigma^\top A_G\sigma)$ this is $\frac1n\big(1+\exp(2\beta\sum_{j\sim i}\sigma_i\sigma_j)\big)^{-1}$. On $[q]^n$: resample $\sigma_i$ from $\mu(\sigma^{i\leftarrow c})/\sum_b\mu(\sigma^{i\leftarrow b})$ (sources/6.7720/lec17.pdf#p5).
+- **Glauber is MH with heat-bath (Barker) acceptance** $\frac{\mu(\sigma^{\oplus i})}{\mu(\sigma)+\mu(\sigma^{\oplus i})}$ on the flip proposal (sources/6.7720/lec18.pdf#p2; [[metropolis-hastings]]), and **noise + posterior** with the channel "erase a random coordinate" (sources/6.7720/lec18.pdf#p3; [[data-augmentation-chains]]).
+- **Fast mixing under Dobrushin's condition:** Curie-Weiss $\beta<1$, hardcore $\lambda<\frac1{\Delta-1}$, colourings $q\ge2\Delta+1$ give $O(n\log n)$ (sources/6.7720/lec19.pdf#p4; [[path-coupling-dobrushin]]); [pset] pset5 Ex4 is the proof (sources/6.7720/pset5.pdf#p2, #p3).
+- **Torpid mixing at low temperature:** Curie-Weiss $\beta>1$ has conductance $e^{-Cn}$ (sources/6.7720/lec20.pdf#p5; [[conductance-cheeger]]); Swendsen-Wang's cluster moves are the fix (sources/6.7720/lec18.pdf#p4).
+- **Uniform hypercube:** gap $1/n$, mixing by coupon collector (sources/6.7720/lec19.pdf#p1; sources/6.7720/lec21.pdf#p1).
+- [pset] Under Holley's condition the Glauber chains for $\mu$ and $\nu$ can be coupled monotonically (pset6 Ex1(b); sources/6.7720/pset6.pdf#p1; no official solution).
+- **Bridge: Gaussian Gibbs is Gauss-Seidel (taught directly; from paper: Fox-Parker 2017, Bernoulli 23(4B), arXiv 1505.03512, abstract read).** For $x\sim N(A^{-1}b,A^{-1})$ the site update is $x_i\leftarrow\frac{b_i-\sum_{j\ne i}A_{ij}x_j}{A_{ii}}+N(0,\frac1{A_{ii}})$; the deterministic part is exactly the Gauss-Seidel update, and systematic-scan Gibbs has the same iteration operator, convergence condition and rate as Gauss-Seidel (Fox-Parker). Random scan corresponds to randomized Gauss-Seidel, i.e. randomized coordinate descent on $\frac12x^\top Ax-b^\top x$ (the analogous claim; check before teaching as a theorem) ([[stationary-iterations-splitting]]).
+
 ## Facets
 
 - statement
@@ -72,6 +84,13 @@ The middle expression is symmetric in $x_k\leftrightarrow x'_k$ — that is the 
 - block-gibbs
 - gibbs-vs-mean-field-ising
 - hypercube-gibbs-coupling
+- ising-flip-probability
+- glauber-on-q-colors
+- heat-bath-as-barker-acceptance
+- glauber-as-erase-and-resample
+- dobrushin-regime-fast
+- low-temperature-bottleneck
+- gaussian-gibbs-is-gauss-seidel
 
 ## Miss notes
 

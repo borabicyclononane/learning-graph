@@ -1,11 +1,11 @@
 ---
 id: coupling-method
 title: The coupling method: TV, mixing time, coupling bounds
-areas: [6.7810]
+areas: [6.7810, 6.7720]
 prereqs: [markov-chain-basics]
 confusable: [spectral-contraction, wasserstein-distance]
-shares_idea: [wasserstein-distance, synchronous-coupling-ula]
-sources: [sources/6.7810/lec19-mcmc-mixing.pdf#p1, sources/6.7810/lec19-mcmc-mixing.pdf#p2, sources/6.7810/lec19-mcmc-mixing.pdf#p3, sources/6.7810/lec19-mcmc-mixing.pdf#p9, sources/6.7810/lec19-mcmc-mixing.pdf#p10, sources/6.7810/lec19-mcmc-mixing.pdf#p11, sources/6.7810/lec19-mcmc-mixing.pdf#p12, sources/6.7810/lec19-mcmc-mixing.pdf#p13, sources/6.7810/lec19-mcmc-mixing.pdf#p14, sources/6.7810/rec10.pdf#p1, sources/6.7810/rec10.pdf#p2, sources/6.7810/rec10.pdf#p3, sources/6.7810/rec10.pdf#p4, sources/6.7810/rec10.pdf#p5, sources/6.7810/rec10.pdf#p6, sources/6.7810/rec10.pdf#p7]
+shares_idea: [wasserstein-distance, synchronous-coupling-ula, path-coupling-dobrushin, martingale-concentration]
+sources: [sources/6.7810/lec19-mcmc-mixing.pdf#p1, sources/6.7810/lec19-mcmc-mixing.pdf#p2, sources/6.7810/lec19-mcmc-mixing.pdf#p3, sources/6.7810/lec19-mcmc-mixing.pdf#p9, sources/6.7810/lec19-mcmc-mixing.pdf#p10, sources/6.7810/lec19-mcmc-mixing.pdf#p11, sources/6.7810/lec19-mcmc-mixing.pdf#p12, sources/6.7810/lec19-mcmc-mixing.pdf#p13, sources/6.7810/lec19-mcmc-mixing.pdf#p14, sources/6.7810/rec10.pdf#p1, sources/6.7810/rec10.pdf#p2, sources/6.7810/rec10.pdf#p3, sources/6.7810/rec10.pdf#p4, sources/6.7810/rec10.pdf#p5, sources/6.7810/rec10.pdf#p6, sources/6.7810/rec10.pdf#p7, sources/6.7720/lec19.pdf#p1, sources/6.7720/lec19.pdf#p2, sources/6.7720/lec19.pdf#p3, sources/6.7720/lec19.pdf#p4, sources/6.7720/lec19.pdf#p8, sources/6.7720/lec20.pdf#p1, sources/6.7720/lec08.pdf#p5, sources/6.7720/lec08.pdf#p6, sources/6.7720/lec08.pdf#p7, sources/6.7720/lec08.pdf#p8, sources/6.7720/lec11.pdf#p4, sources/6.7720/pset5.pdf#p2, sources/6.7720/pset6.pdf#p1, sources/6.7720/pset6.pdf#p2]
 ---
 
 ## Statement
@@ -55,6 +55,22 @@ Since $\sum_xf=0$, with $B=\{f\ge0\}$: $\sum_Bf=-\sum_{B^c}f$, so $\sum_x\max\{f
 
 Note (errata): lec19 p2 writes $\|\nu-\nu\|_{TV}$ for $\|\mu-\nu\|_{TV}$ in the "$\le1$" bullet; (19.4a) omits "for all $\mu$" (it should read $\inf\{t:\max_\mu\|\mu^TP^t-\pi^T\|_{TV}\le\epsilon\}$); the proof of Lemma 19.2 writes $\min\{p_X(x),p_Y(y)\}$ for $\min\{p_X(x),p_Y(x)\}$.
 
+### From 6.7720 (lec08 §4, lec19-20, pset5-6)
+
+- **Markovian coupling (lec19 Def 1):** a kernel $Q((x,y)\to\cdot)$ on $\Omega\times\Omega$ whose marginals are $P(x\to\cdot)$ and $P(y\to\cdot)$; coalescence can always be enforced. Lemma 1.1: $\|\mu_0P^t-\nu_0P^t\|_{TV}\le\Pr[X_t\ne Y_t]$ (sources/6.7720/lec19.pdf#p1, #p2).
+- **Fundamental Theorem via Doeblin contraction.** With $Q=P^{t^*}$ and $\epsilon=\min_{x,y}Q(x\to y)>0$: couple independently until the chains meet, together afterwards, from a TV-optimal start. Since $\|Q(x\to\cdot)-Q(y\to\cdot)\|_{TV}\le1-\epsilon$, $\|\mu_0Q-\nu_0Q\|_{TV}\le(1-\epsilon)\|\mu_0-\nu_0\|_{TV}$; write $t=st^*+r$ (sources/6.7720/lec19.pdf#p2, #p3). The Banach-contraction pattern in TV.
+- **Data processing for TV (Lemma 2.1)**, $\|\mu P-\nu P\|_{TV}\le\|\mu-\nu\|_{TV}$; tight even for hypercube Glauber started at all $+1$ vs all $-1$ (disjoint supports after one step); extends to KL, $\chi^2$, $f$-divergences (sources/6.7720/lec19.pdf#p3, #p8).
+- **$T_{mix}=T_{mix}(1/4)$; rapid vs torpid mixing.** [pset] $T_{mix}(\epsilon)\le L\,T_{mix}(1/4)\log\frac1\epsilon$ (pset5 Ex3; sources/6.7720/pset5.pdf#p2; no official solution; the submultiplicativity argument is LPW §4.5, optional depth: Levin-Peres-Wilmer 2e).
+- **Hypercube Glauber, $\pm1$ version:** same coordinate and same new value in both chains; $\|\mu_0P^T-\mu\|_{TV}\le n(1-\frac1n)^T\le\epsilon$ at $T=n\ln(n/\epsilon)$; cutoff at $\frac12n\ln n+cn$, and $\Omega(n\log n)$ is necessary (sources/6.7720/lec19.pdf#p1, #p3, #p4).
+- **Limits of coupling:** TV cannot contract per step (cutoff; pset5 Ex4(a)); for the Jerrum-Sinclair matchings chain every Markovian coupling is exponentially slow (Kumar-Ramesh), while conductance proves fast mixing (sources/6.7720/lec20.pdf#p1; [[conductance-cheeger]]). Contract a transportation metric instead ([[path-coupling-dobrushin]]).
+- **Binomial-Poisson approximation (lec08 Thm 4.1):** $\|\mathrm{Bin}(n,d/n)-\mathrm{Poi}(d)\|_{TV}\le d^2/n$. Write $\mathrm{Poi}(d)$ as a sum of $n$ independent $\mathrm{Poi}(d/n)$ (Lemma 4.3), couple summand by summand with TV-optimal couplings, union bound: $\le n\|\mathrm{Ber}(d/n)-\mathrm{Poi}(d/n)\|_{TV}=n\cdot\frac dn(1-e^{-d/n})\le\frac{d^2}n$. Le Cam: $\sum_ip_i^2$ for $\mathrm{Ber}(p_i)$ summands (sources/6.7720/lec08.pdf#p5, #p6, #p7).
+- **Coupling Lemma via overlap:** $\|\mu-\nu\|_{TV}=1-\sum_x\min\{\mu(x),\nu(x)\}$; TV as a transportation distance, test-function vs coupling forms as LP duality (Remark 3). **TV-optimal coupling, explicit:** diagonal $\xi(x,x)=\min\{\mu(x),\nu(x)\}$, off-diagonal mass only in the $A\times B$ block ($A=\{\mu>\nu\}$, $B=\{\nu>\mu\}$), e.g. $\xi(x,y)=\frac{(\mu(x)-\xi(x,x))(\nu(y)-\xi(y,y))}{1-\sum_z\xi(z,z)}$ (App. A, Remark 5; sources/6.7720/lec08.pdf#p6, #p7, #p8).
+- **Coupling inside a martingale argument:** lec11 Cor 3.2 couples the still-unrevealed points identically to bound a Doob increment by the expected effect of one point (sources/6.7720/lec11.pdf#p4; [[martingale-concentration]]).
+- [pset] **Monotone coupling** (pset6 Ex1): a monotone Markovian coupling of $P_\mu,P_\nu$ gives stochastic domination of the stationary laws (via a stationary law of the coupled chain); Holley's condition $\nu(A\cup B)\mu(A\cap B)\ge\mu(A)\nu(B)$ gives a monotone coupling of the two Glauber chains; FKG for log-supermodular $\mu$; examples ferromagnetic Ising and bipartite hardcore (sources/6.7720/pset6.pdf#p1, #p2; no official solution).
+- **Ghost coupling in 18.S995:** the mean-field limit theorem couples each neuron to a "ghost" driven by the limiting dynamics and closes with Gronwall (lecture-04 notes p6, https://alex-damian.github.io/18-s995/notes/lecture-04.pdf; from the U08 proposal, not re-read here).
+
+Note (errata, 6.7720): lec08 p6 says "coupling of $X_i\sim\mathrm{Ber}(d/n)$ with $Y_i\sim\mathrm{Poi}(d)$"; it should be $\mathrm{Poi}(d/n)$.
+
 ## Facets
 
 - statement
@@ -72,6 +88,17 @@ Note (errata): lec19 p2 writes $\|\nu-\nu\|_{TV}$ for $\|\mu-\nu\|_{TV}$ in the 
 - coupon-collector-union-bound
 - coalescence
 - tv-as-inf-hamming-cost
+- markovian-coupling-kernel
+- doeblin-minorization-contraction
+- independent-until-meet
+- data-processing-tv
+- tmix-quarter-boosting
+- rapid-vs-torpid
+- cutoff-phenomenon
+- markovian-coupling-limits
+- monotone-coupling
+- binomial-poisson-coupling
+- tv-optimal-coupling-formula
 
 ## Miss notes
 

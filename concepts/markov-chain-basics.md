@@ -1,11 +1,11 @@
 ---
 id: markov-chain-basics
 title: Finite Markov chains: stationarity and ergodicity
-areas: [6.7810]
+areas: [6.7810, 6.7720]
 prereqs: []
-confusable: []
-shares_idea: [reversibility-detailed-balance, spectral-contraction]
-sources: [sources/6.7810/lec18-mcmc-algorithms.pdf#p1, sources/6.7810/lec18-mcmc-algorithms.pdf#p2, sources/6.7810/lec18-mcmc-algorithms.pdf#p6, sources/6.7810/lec18-mcmc-algorithms.pdf#p7, sources/6.7810/lec19-mcmc-mixing.pdf#p4, sources/6.7810/lec19-mcmc-mixing.pdf#p5, sources/6.7810/lec19-mcmc-mixing.pdf#p8]
+confusable: [optional-stopping]
+shares_idea: [reversibility-detailed-balance, spectral-contraction, stationary-iterations-splitting, greens-functions-distributions, maximum-principle]
+sources: [sources/6.7810/lec18-mcmc-algorithms.pdf#p1, sources/6.7810/lec18-mcmc-algorithms.pdf#p2, sources/6.7810/lec18-mcmc-algorithms.pdf#p6, sources/6.7810/lec18-mcmc-algorithms.pdf#p7, sources/6.7810/lec19-mcmc-mixing.pdf#p4, sources/6.7810/lec19-mcmc-mixing.pdf#p5, sources/6.7810/lec19-mcmc-mixing.pdf#p8, sources/6.7720/lec17.pdf#p1, sources/6.7720/lec17.pdf#p2, sources/6.7720/lec17.pdf#p3, sources/6.7720/lec17.pdf#p4, sources/6.7720/lec17.pdf#p5, sources/6.7720/lec17.pdf#p6, sources/6.7720/lec19.pdf#p2, sources/6.7720/lec19.pdf#p8, sources/6.7720/pset6.pdf#p1, sources/6.7720/lec10.pdf#p5]
 ---
 
 ## Statement
@@ -46,6 +46,23 @@ Read it as: $\pi$ is the left eigenvector for eigenvalue 1, $\mathbf 1$ the righ
 - Lemma 19.1 spectrum ordering and left/right eigenvectors; Example 19.1 two-state chain (sources/6.7810/lec19-mcmc-mixing.pdf#p4, #p5).
 - Eigenvalue bound $|\lambda|\le1$ in the proof of Lemma 19.1 (sources/6.7810/lec19-mcmc-mixing.pdf#p8).
 
+### From 6.7720 (lec17, lec19 App. A)
+
+6.7720 writes $\Omega$, $\mu$ for the stationary law and $P(x\to y)$, and frames the move as the "MCMC paradigm": design an ergodic $P$ with stationary $\mu$ and efficiently implementable transitions, run it $T$ steps from any start (lec17 p3).
+
+- **Markov property and $\mu_t=\mu_0P^t$**; $P$ as a random walk on a weighted digraph (sources/6.7720/lec17.pdf#p1).
+- **Simple random walk on a graph** $P_G=D_G^{-1}A_G$ with $\mu_G(v)=\deg(v)/2|E|$ (check: $\mu_GP_G=\frac1{2|E|}d^\top D^{-1}A=\frac1{2|E|}\mathbf 1^\top A=\mu_G$); irreducible iff $G$ connected; every vertex has period $\le2$ ($P^2(v,v)>0$), so aperiodic iff $G$ is not bipartite (sources/6.7720/lec17.pdf#p2, #p4).
+- **Birth-death chains** on $\{0..n\}$ with $(d_k,r_k,b_k)$; stationary law $\pi_k\propto w_k=\prod_{i=1}^k b_{i-1}/d_i$ via [[reversibility-detailed-balance]] (sources/6.7720/lec17.pdf#p2, #p4).
+- **A stationary law always exists (Lemma 2.1):** take $v$ with $vP=v$ (exists since $P\mathbf1=\mathbf1$ and $P^\top$ has the same eigenvalues), set $\mu\propto|v|$; $|v(x)|\le\sum_y|v(y)|P(y\to x)$, and strict inequality anywhere would contradict $\sum_x P(y\to x)=1$ after summing over $x$ (sources/6.7720/lec17.pdf#p6).
+- **Two barriers and the Fundamental Theorem (Thm 2.2):** disconnected chains have many stationary laws, a deterministic cycle never converges; irreducible gives uniqueness, aperiodic gives convergence. Proof by Doeblin coupling, lec19 §1.1 ([[coupling-method]]) (sources/6.7720/lec17.pdf#p3).
+- **Ergodic implies $P^{t^*}>0$ entrywise (Lemma 1.2):** $P^{s+\ell}(x,y)\ge P^s(x,x)P^\ell(x,y)$, and returns at coprime times $j,k$ give returns at all times $\ge$ the Frobenius number (sources/6.7720/lec19.pdf#p2, #p8).
+- **Lazification** $\frac{\mathrm{Id}+P}2$ keeps irreducibility and stationary laws (sources/6.7720/lec17.pdf#p3, #p4).
+- **Perfect matchings by random swaps:** $P$ symmetric so uniform is stationary, but the chain is reducible on $C_{2n}$ (two disjoint matchings) (sources/6.7720/lec17.pdf#p4, #p5).
+- [pset] **A Markovian coupling is itself a chain on $\Omega^2$**, so it has a stationary law by Lemma 2.1; used to get stochastic domination (pset6 Ex1(a); sources/6.7720/pset6.pdf#p1; no official solution).
+- **Hitting times: first-step analysis vs martingales.** First-step recurrences (e.g. $\Pr[T_B<\infty]$ with characteristic roots $1$ and $\frac p{1-p}$) need Markov structure; optional stopping does not (lec10 footnote 2, sources/6.7720/lec10.pdf#p5; [[optional-stopping]]). Bridges (taught directly): hitting probabilities are discrete-harmonic and obey a maximum principle ([[maximum-principle]]); expected hitting times are sums of the killed chain's Green's function ([[greens-functions-distributions]]); Jacobi on a graph Laplacian is a lazy-able random walk ([[stationary-iterations-splitting]]).
+
+Note (errata, 6.7720): lec17 eq. (1) conditions on $X_{t-1}=x_t$ (should be $x_{t-1}$); Ex. 4 prints $w_k=\prod_{i=1}^kb_{k-1}/d_k$ (should be $b_{i-1}/d_i$); lec19 p8 says $s^*(x)=\mathrm{LCM}(j,k)=jk$ "suffices" (true but loose: the Frobenius number is $jk-j-k$).
+
 ## Facets
 
 - statement
@@ -58,6 +75,15 @@ Read it as: $\pi$ is the left eigenvector for eigenvalue 1, $\mathbf 1$ the righ
 - eigenvalue-at-most-one
 - two-state-chain
 - transient-zero-probability-states
+- markov-property
+- srw-on-graph
+- degree-stationary
+- bipartite-periodicity
+- stationary-exists-abs-trick
+- two-barriers
+- ergodic-implies-primitive
+- perfect-matching-swap-reducible
+- mcmc-paradigm
 
 ## Miss notes
 

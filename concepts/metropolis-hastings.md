@@ -1,11 +1,11 @@
 ---
 id: metropolis-hastings
 title: Metropolis-Hastings (incl. MALA)
-areas: [6.7810]
+areas: [6.7810, 6.7720]
 prereqs: [reversibility-detailed-balance, change-of-measure, markov-chain-basics]
-confusable: [change-of-measure, gibbs-sampling, langevin-discretization]
-shares_idea: [reversibility-detailed-balance, change-of-measure, gibbs-sampling, langevin-discretization]
-sources: [sources/6.7810/lec18-mcmc-algorithms.pdf#p5, sources/6.7810/lec18-mcmc-algorithms.pdf#p6, sources/6.7810/lec18-mcmc-algorithms.pdf#p7, sources/6.7810/lec18-mcmc-algorithms.pdf#p8, sources/6.7810/lec18-mcmc-algorithms.pdf#p9, sources/6.7810/lec21-langevin.pdf#p9, sources/6.7810/lec21-langevin.pdf#p10, sources/6.7810/lec21-langevin.pdf#p11]
+confusable: [change-of-measure, gibbs-sampling, langevin-discretization, data-augmentation-chains]
+shares_idea: [reversibility-detailed-balance, change-of-measure, gibbs-sampling, langevin-discretization, bayesian-inversion-laplace]
+sources: [sources/6.7810/lec18-mcmc-algorithms.pdf#p5, sources/6.7810/lec18-mcmc-algorithms.pdf#p6, sources/6.7810/lec18-mcmc-algorithms.pdf#p7, sources/6.7810/lec18-mcmc-algorithms.pdf#p8, sources/6.7810/lec18-mcmc-algorithms.pdf#p9, sources/6.7810/lec21-langevin.pdf#p9, sources/6.7810/lec21-langevin.pdf#p10, sources/6.7810/lec21-langevin.pdf#p11, sources/6.7720/lec18.pdf#p1, sources/6.7720/lec18.pdf#p2]
 ---
 
 ## Statement
@@ -61,6 +61,19 @@ Note (errata, MALA): lec21 says "otherwise, return to step (a)" on rejection. Re
 - MALA needs only $\nabla\log\tilde p$ and ratios of $\tilde p$ (sources/6.7810/lec21-langevin.pdf#p11).
 - Worked check: $f = x^2/2$, $\delta = 1$ ⇒ $q(y|x) = N(0,2)$ independent of $x$; ratio $\frac{e^{-y^2/2}e^{-x^2/4}}{e^{-x^2/2}e^{-y^2/4}} = e^{-(y^2-x^2)/4}$ — an independence sampler; ULA at this step would be biased.
 
+### From 6.7720 (lec18 §1): the Metropolis filter
+
+6.7720 puts a "Metropolis filter" on any irreducible proposal $Q$ with target weights $w$ ($\mu\propto w$). **One-line detailed balance with no WLOG case split (Lemma 1.1):** for $x\ne y$,
+$$w(x)P(x\to y)=w(x)Q(x\to y)\min\Big\{1,\frac{w(y)Q(y\to x)}{w(x)Q(x\to y)}\Big\}=\min\{w(x)Q(x\to y),\,w(y)Q(y\to x)\},$$
+symmetric in $x\leftrightarrow y$ (sources/6.7720/lec18.pdf#p1, #p2).
+
+- **Acceptance rules are not unique:** Glauber is MH with heat-bath (Barker) acceptance $\frac{\mu(\sigma^{\oplus i})}{\mu(\sigma)+\mu(\sigma^{\oplus i})}$ instead of $\min\{1,\frac{\mu(\sigma^{\oplus i})}{\mu(\sigma)}\}$; any $a(x,y)$ making $w(x)Q(x\to y)a(x,y)$ symmetric works (sources/6.7720/lec18.pdf#p2; [[gibbs-sampling]]).
+- **Hard-sphere gas** (the original application): move a random particle uniformly within radius $L$; accept iff no overlap and inside the box. Target uniform and proposal symmetric, so "accept iff valid" (sources/6.7720/lec18.pdf#p2).
+- **vs noise+posterior chains:** MH proposes and may reject; data-augmentation chains always move by an exact posterior draw ([[data-augmentation-chains]]).
+- **Inverse-problem posteriors:** random-walk MH with optimal acceptance $\approx0.234$, linearized and adaptive proposals, as the sampler for Bayesian inversion (Bui-Thanh 2012 notes §7.3; from the U16 proposal, not re-read here; [[bayesian-inversion-laplace]]).
+
+Note (6.7720): the notes require only that $Q$ be irreducible; aperiodicity is implicit (rejection self-loops). Missing citation "[???]" for the hard-spheres scheme (Metropolis et al. 1953).
+
 ## Facets
 
 - statement
@@ -78,6 +91,9 @@ Note (errata, MALA): lec21 says "otherwise, return to step (a)" on rejection. Re
 - mala-ula-step-as-proposal
 - mala-asymmetric-proposal-ratio
 - reject-means-stay
+- min-flow-symmetric-proof
+- barker-vs-metropolis-acceptance
+- hard-spheres-local-moves
 
 ## Miss notes
 
