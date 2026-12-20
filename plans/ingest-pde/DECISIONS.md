@@ -68,3 +68,11 @@ Courses: 6.7720 (trimmed) + 6.7220 (full) + 18.S995 (review); 18.303; 18.335J (i
 - Multigrid stays in 18.335 area (Fall 2025 notes if present, else taught directly) and is revisited in 18.336.
 - Remaining textbook-only items (Trefethen & Bau proofs, Saad, Strang, LeVeque, Photonic Crystals): taught from the course notes; the textbook proof is marked "optional depth" or deferred to 18.336; never stated as verified.
 - Targets live in plans/pde-curriculum.md (tier list), not in concept frontmatter.
+
+## Correction (Aryan, 2026-12-19): compression = depth, not cuts
+
+Compressing means more of the core goes to level 5 and boundary material is kept at level 2, taught as an extension of a strong level-4/5 base (which in practice behaves like level ~3.5). Nothing is dropped.
+
+- Restored at target 2 (supersedes the "Dropped concepts" line above): natural-monotonicity-damping, vector-extrapolation, affine-invariant-newton (a short concept built on self-concordance and newton-kantorovich; the facets added there stay). Sources: the U15 proposal, labelled "(taught directly)" where Deuflhard/Saad are not local; Saad's acceleration review is a paper and may be cited "(from paper)".
+- Promoted to level 5 (core the boundary rests on): arnoldi-lanczos, gmres, chebyshev-acceleration, multigrid-two-grid, fft-dft, svd-low-rank-approximation, eigenfunction-expansion, convex-conjugate-duality, anderson-acceleration, adjoint-hessian-action, implicit-differentiation.
+- Target-2 concepts are still written correctly and completely at statement level, with explicit prereq edges to their level-4/5 base and a "Builds on:" line saying which base move it extends.
