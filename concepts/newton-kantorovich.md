@@ -65,9 +65,9 @@ So $(x_n)$ is Cauchy (dominated by the convergent $t_n$), $x_n\to x^*$ with $\|x
 - **Affine covariance** (Rem 12.4.1, 12.5.4) (sources/C6.4/farrell-notes.pdf#p98, sources/C6.4/farrell-notes.pdf#p100).
 - **Further questions** (§12.7): linearised problem well-posedness (needs inf-sup), inexact Newton, a posteriori error estimates, globalisation by line search or continuation (sources/C6.4/farrell-notes.pdf#p102, sources/C6.4/farrell-notes.pdf#p103, sources/C6.4/farrell-notes.pdf#p104).
 - **Frechet and Gateaux derivative** of $G$: the residual form of the Euler-Lagrange equation (6.1.6) (sources/C6.4/farrell-notes.pdf#p45, sources/C6.4/farrell-notes.pdf#p46).
-- **6.7220 (pset 6, Q2.4)**: existence of a minimiser from a point with small Newton decrement is a semilocal application in the self-concordant setting (from the U07 proposal; [[self-concordance]]).
-- **Carrier equation** $\varepsilon^2u''+2(1-x^2)u+u^2=1$, $\varepsilon=0.1$, with many solutions: a computational project on finding all of them (special-topics project 4, Chapman-Farrell 2017; from the proposal, not local).
-- **Deuflhard's form** (from the U15 proposal, not local): $h_0=\omega\beta\le\frac12$ with $r_*$, $r_{**}$ is the affine-covariant statement above; Keller uses Newton-Kantorovich for continuation steps.
+- **6.7220 (pset 6, Q2.4)**: existence of a minimiser from a point with small Newton decrement is a semilocal application in the self-concordant setting: from $\lambda(x_0)<1/4$ the iterated bound $\lambda(x_{t+1})\le2\lambda(x_t)^2$ makes Newton Cauchy and its limit a minimiser (bonus Problem 2.4, solution exists; sources/6.7220/pset6-sol.pdf#p7; [[self-concordance]]).
+- **Carrier equation** $\varepsilon^2u''+2(1-x^2)u+u^2=1$, $\varepsilon=0.1$, with many solutions: a computational project on finding all of them (taught directly: listed as a C6.4 special-topics project in the ingest proposal; not in the local notes).
+- **Deuflhard's form** (taught directly; Deuflhard is not local): Deuflhard writes $\|\Delta x^0\|\le\alpha$ and $h_0=\alpha\omega\le\frac12$, with $r_*$, $r_{**}$ as above; his $\alpha$ is this file's $\eta$ (not the $\beta=\|H'(x_0)^{-1}\|$ of the classical form). Keller uses Newton-Kantorovich to certify continuation steps.
 
 ## Facets
 

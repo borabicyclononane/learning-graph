@@ -28,8 +28,8 @@ Read it as: Weierstrass needs three things (continuity, closedness, boundedness)
    - Extend $\phi(x)=x\log x$ by $\phi(0)=0$. It is continuous at $0^+$: with $t=1/x$, $x\log x=-\ln t/t\to0$ (pset1-sol p2).
    - Apply Weierstrass to the extension $\tilde f$ on the closed simplex $\Delta^{n-1}$ (pset1-sol P1.3(c)).
    - Push off the boundary: if $x^*_i=0$, pick $j$ with $x^*_j>0$ and move mass $\epsilon$ from $j$ to $i$. Then
-     $$\frac{\tilde f(x^*)-\tilde f(x^*+\epsilon e_i-\epsilon e_j)}{\epsilon}=c_j-c_i-\mu\big(\log(x^*_j-\epsilon)+\log\epsilon\big)+\mu x^*_j\frac{\log(x^*_j-\epsilon)-\log x^*_j}{-\epsilon}\ \xrightarrow{\epsilon\to0}\ +\infty,$$
-     because $\log\epsilon\to-\infty$ while the last term tends to $\mu x^*_j\cdot\frac1{x^*_j}=\mu$. So a small move strictly improves $\tilde f$, which contradicts optimality. The minimizer is interior, and there $\tilde f=f$ (pset1-sol P1.3(d), p3).
+     $$\frac{\tilde f(x^*)-\tilde f(x^*+\epsilon e_i-\epsilon e_j)}{\epsilon}=c_j-c_i+\mu\big(\log(x^*_j-\epsilon)-\log\epsilon\big)+\mu x^*_j\frac{\log(x^*_j-\epsilon)-\log x^*_j}{-\epsilon}\ \xrightarrow{\epsilon\to0}\ +\infty,$$
+     because $-\log\epsilon\to+\infty$, $\log(x^*_j-\epsilon)\to\log x^*_j$ stays bounded, and the last term tends to $\mu x^*_j\cdot\frac1{x^*_j}=\mu$. So a small move strictly improves $\tilde f$, which contradicts optimality. The minimizer is interior, and there $\tilde f=f$ (pset1-sol P1.3(d), p3).
 
 ## Variants and scaling up
 
@@ -55,6 +55,8 @@ Read it as: Weierstrass needs three things (continuity, closedness, boundedness)
 - **Before KKT**: $\min c^\top x$ s.t. $\frac12\|x\|^2\le\frac12$ has a minimizer by compactness, then KKT applies (lec06 Ex 4.10, sources/6.7220/lec06-polar-cone-farkas-and-kkt.pdf#p7; [[kkt-conditions]]).
 - **Existence of the Euclidean projection onto a closed convex set** is exactly this step (lec08 Thm 5.1, Remark 5.3), the floor of the duality tower ([[convex-separation-farkas]]) (sources/6.7220/lec08-saddle-points-strong-duality-and-duality-tower.pdf#p7).
 - **Link to 6.7810**: the push-off-the-boundary step is the rigorous form of "entropy forces an interior solution" in [[lagrangian-derivation]].
+
+Note (errata): pset1-sol P1.3(d) eq. (5) has $-\mu\log(x^*_j-\epsilon)$; expanding $-(x^*_j-\epsilon)\log(x^*_j-\epsilon)$ gives $+\mu\epsilon\log(x^*_j-\epsilon)$, so the sign is $+$ (the term is bounded either way, so the conclusion stands).
 
 ## Facets
 

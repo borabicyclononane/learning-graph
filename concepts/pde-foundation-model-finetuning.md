@@ -18,7 +18,7 @@ with $\hat\eta_r$ small. Metrics (from paper: arXiv:2405.19101, Eq. 11; the slid
 $$\boxed{\mathrm{AG}_S=\frac{E_S(\mathrm{FNO})}{E_S(\mathrm{model})},\qquad\mathrm{EG}_S=\frac{S}{s}\ \ \text{where }E_s(\mathrm{model})=E_S(\mathrm{FNO}).}$$
 AG is the accuracy ratio at a fixed data budget; EG is how many times fewer trajectories the model needs to match FNO's error at $S$. (The paper's printed EG formula is garbled in the extraction; this is the reading consistent with Table 1, where $S=1024$ for EG and $S=128$ for AG on time-dependent tasks.)
 
-Read it as: instead of asking "how good is the model at 1024 samples", ask "how many samples does it need to reach the baseline's 1024-sample error". Poseidon-L's median answer is about 20 (from paper: median EG about 50, median AG about 6.5, computed from the Table 1 values quoted in the extraction, not stated in the paper's text).
+Read it as: instead of asking "how good is the model at 1024 samples", ask "how many samples does it need to reach the baseline's 1024-sample error". Poseidon's headline answer is about 20 samples to reach FNO's 1024-sample error (from paper: arXiv:2405.19101, "a mere 20 samples"), i.e. $\mathrm{EG}\approx1024/20\approx50$; the median AG of about 6.5 was computed from Table 1 values in the extraction, not stated in the text.
 
 ## Why it works
 

@@ -30,7 +30,7 @@ Pinning $v$ out deletes $v$; pinning it in deletes $N[v]$ (Fact 2.1). Partition 
 
 - Weitz: for $\lambda<\lambda_c(d)$ SSM holds on **every** graph of max degree $d+1$ (self-avoiding-walk tree reduction; cited).
 - Computational phase transition (Thm 3.1, informal): $\lambda\le\lambda_c$ polynomial-time sampling (and FPTAS for $Z$ for $\lambda<\lambda_c$); $\lambda>\lambda_c$ no efficient algorithm unless NP=RP. Zeros of the independence polynomial, SSM, dynamics mixing and hardness often all switch at one point.
-- Averaged decay: reconstruction on the broadcast tree is $\mathbb{E}_{\tau,\sigma}\|\mu^\tau_r-\mu^\sigma_r\|_{TV}\lesssim e^{-O(\ell)}$ (Ising Gibbs measure).
+- Averaged decay: reconstruction on the broadcast tree is $\mathbb{E}_{\tau,\sigma}\|\mu^\tau_r-\mu^\sigma_r\|_{TV}\lesssim e^{-\Omega(\ell)}$ (Ising Gibbs measure).
 - Curie-Weiss: energy $\frac\beta2(1-2k/n)^2$ vs entropy $H(k/n)$; $\beta<1$ CLT regime, $\beta>1$ bimodal (lec16 p4, informal).
 
 ## Recognition

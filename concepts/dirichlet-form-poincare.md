@@ -20,7 +20,7 @@ Setting (lec20 §1, $P$ reversible w.r.t. $\mu$, $\langle f,g\rangle_\mu=\sum_x\
 - **Fact 1.7.**
 $$\boxed{\gamma=\inf_{f\ne\text{const}}\frac{\mathcal E_P(f,f)}{\mathrm{Var}_\mu(f)}}$$
 so $\gamma$ is the best Poincare constant ("the Poincare constant of $P$").
-- **$\chi^2$ contraction (proof of Thm 1.5).** $\chi^2(\nu\|\mu)-\chi^2(\nu P\|\mu)=\mathcal E_{P^2}(\frac{d\nu}{d\mu},\frac{d\nu}{d\mu})\ge(1-\lambda_*^2)\chi^2(\nu\|\mu)$, hence $\chi^2(\nu P\|\mu)\le\lambda_*^2\chi^2(\nu\|\mu)$ and $T_{mix}(\epsilon)\le\frac1{\gamma_*}\big(\frac12\log\frac1{\mu_{min}}+\log\frac1{2\epsilon}\big)$.
+- **$\chi^2$ contraction (proof of Thm 1.5).** $\chi^2(\nu\|\mu)-\chi^2(\nu P\|\mu)=\mathcal E_{P^2}(\frac{d\nu}{d\mu},\frac{d\nu}{d\mu})\ge(1-\lambda_*^2)\chi^2(\nu\|\mu)$, hence $\chi^2(\nu P\|\mu)\le\lambda_*^2\chi^2(\nu\|\mu)$ and (Thm 1.5) $T_{mix}(\epsilon;\mu_0)\le\frac1{\gamma_*}\log\frac{\sqrt{\chi^2(\mu_0\|\mu)}}{2\epsilon}$; worst start ($\chi^2\le\frac1{\mu_{min}}$): $T_{mix}(\epsilon)\le\frac1{\gamma_*}\big(\frac12\log\frac1{\mu_{min}}+\log\frac1{2\epsilon}\big)$.
 
 Read it as: $\mathcal E_P(f,f)$ is the expected squared jump of $f$ along one step from stationarity, $\mathrm{Var}_\mu f$ is the expected squared jump between two *independent* draws. The gap says one step already captures a $\gamma$ fraction of the full variance. In PDE language: $\mathrm{Id}-P$ is a (weighted, random-walk) Laplacian, $\mathcal E$ is its energy, $\mathrm{Var}$ is the $L^2$ norm of the mean-zero part, and $\gamma$ is its smallest nonzero eigenvalue.
 
@@ -47,6 +47,7 @@ $P^2$ is reversible with eigenvalues $\lambda_i^2$, so its gap is $1-\lambda_*^2
 **PDE bridges (taught directly; the course does not make them).**
 - *Graph Laplacian.* For simple random walk on $G$, $P_G=D_G^{-1}A_G$ (lec17 p2), so $\mathrm{Id}-P_G=D_G^{-1}L_G$ with $L_G=D_G-A_G$, the random-walk normalization of the graph Laplacian. For a general reversible chain, $\mathrm{Id}-P=D_\mu^{-1}L_c$ with $L_c$ the Laplacian of the conductance graph $c(x,y)=\mu(x)P(x\to y)$.
 - *Discrete Laplacian spectrum.* SRW on the $n$-cycle: $\mu$ uniform, $(\mathrm{Id}-P)f(i)=-\frac12(f(i+1)-2f(i)+f(i-1))$, $\mathcal E(f,f)=\frac1{2n}\sum_i(f(i+1)-f(i))^2$ (a discrete $\int|u'|^2$), eigenvalues of $P$ are $\cos(2\pi k/n)$, so $\gamma=1-\cos(2\pi/n)\approx2\pi^2/n^2$: the scaled smallest nonzero eigenvalue of the periodic second difference ([[discrete-laplacian-spectrum]]). Slow mixing on a path or cycle, $\Theta(n^2)$ steps, is the same fact as $O(n^2)$ Jacobi sweeps for the 1D Poisson problem ([[stationary-iterations-splitting]]).
+- *Jacobi on a graph Laplacian is a random walk.* For $L_Gx=b$, Jacobi's iteration matrix is $I-D_G^{-1}L_G=D_G^{-1}A_G=P_G$, the simple random walk; damped Jacobi with $\omega=\frac12$ has iteration matrix $\frac12(I+P_G)$, the lazy walk. Off the constants (the kernel of $L_G$), the error contracts by $\lambda_*$ per sweep for plain Jacobi and by $1-\frac\gamma2$ for the damped one, so the spectral gap is the convergence rate ([[stationary-iterations-splitting]]).
 - *Continuum Poincare.* $\mathrm{Var}_\mu f\le\frac1\gamma\mathcal E(f,f)$ is the discrete form of the Neumann (Poincare-Wirtinger) inequality $\int_0^L|u-\bar u|^2\le(L/\pi)^2\int_0^L|u'|^2$, constant $\propto\mathrm{diam}^2$; Poincare-Friedrichs $\|u\|^2\le C_P\|\nabla u\|^2$ uses **zero boundary values instead of mean zero** to kill the constants ([[poincare-friedrichs-coercivity]]). Both say "the energy controls the $L^2$ norm off the kernel"; the coercivity that Lax-Milgram needs is the same inequality.
 - *Optimization.* The PL inequality $\|\nabla f\|^2\ge2\mu(f-f^*)$ plays the same role for gradient flow: dissipation ($\|\nabla f\|^2$, like $\mathcal E$) controls the distance to equilibrium ($f-f^*$, like $\mathrm{Var}$), giving exponential decay by Gronwall ([[descent-lemma-rate-hierarchy]]; edge from the U05 proposal).
 
@@ -68,7 +69,7 @@ $P^2$ is reversible with eigenvalues $\lambda_i^2$, so its gap is $1-\lambda_*^2
 - **Poincare-type constant for a path (18.303 bridge).** $\Delta x^2K$ (the path-graph Laplacian with killing at both ends) has $\lambda_1=4\sin^2(\frac{\pi}{2(N+1)})\approx\pi^2/N^2$, the slow-mixing rate on a path; the min-max principle is in sources/18.303/minmax.pdf#p1, #p2 (eigenvalue formula from the U09 proposal, taught directly here).
 - Fact 1.7 cites Courant-Fischer without proof; the full spectral theory is LPW §13.2, Lemmas 13.6-13.7 and Remark 13.8 (optional depth: Levin-Peres-Wilmer 2e).
 
-Note (errata): lec21 p1 states $\mathrm{Var}_\mu(f)\le L/\gamma$ for transition-Lipschitz $f$; the correct bound is $L^2/(2\gamma)$ (and $\mathrm{Var}\le n$ for the hypercube is loose: $nL^2/4$ with the lazy Glauber chain).
+Note (errata): lec21 p1 states $\mathrm{Var}_\mu(f)\le L/\gamma$ for transition-Lipschitz $f$; the correct bound is $L^2/(2\gamma)$ (its $\mathrm{Var}_\mu f\le n$ for Hamming-1-Lipschitz $f$ on the hypercube is true but loose: the generic bound gives $n/2$, and the pair-form computation above gives $n/4$).
 
 ## Facets
 

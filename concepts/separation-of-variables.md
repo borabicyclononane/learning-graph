@@ -33,7 +33,7 @@ Builds on: [[eigenfunction-expansion]] (what to do once eigenfunctions are known
 6. **Large $r$.** Try $\rho=r^pe^{ikr}$ (the notes use $r^p\cos kr$; same computation): $\rho'=(p/r+ik)\rho$, and $r^2\rho''+r\rho'+k^2r^2\rho=[p^2+ikr(2p+1)]\rho$. The $O(r)$ term must vanish, so $p=-\frac12$: Bessel functions are sinusoids decaying like $1/\sqrt r$, $J_m\approx\sqrt{2/\pi kr}\cos(kr-m\pi/2-\pi/4)$ (the phase is quoted from "fancier analysis", not derived) (sources/18.303/Lec9.pdf#p3). Dirichlet eigenvalues then come from the roots $\xi_{m,n}$ of $J_m$ (also #p3).
 7. **Weighted orthogonality.** Orthogonality of the 2D eigenfunctions in $\int\!\!\int\bar uv\,r\,dr\,d\theta$, after the $\theta$ integral, gives $\int_0^RrJ_m(k_{mn}r)J_m(k_{mn'}r)\,dr=0$ for $n\ne n'$: the radial operator is Sturm-Liouville with weight $r$ (sources/18.303/Lecture9.pdf#p1; pset 3 P3).
 
-**Worked example** (computed here): Dirichlet box $L_x=1$, $L_y=2$. $-\lambda/\pi^2=n_x^2+n_y^2/4$: $(1,1)\to1.25$, $(1,2)\to2$, $(1,3)\to3.25$, $(2,1)\to4.25$, $(1,4)\to5$. The first three modes all have $n_x=1$ and add half-wavelengths along the long $y$ side; the first $x$-oscillation is only the 4th mode. This is the min-max rule "oscillate along the long axis first" ([[min-max-rayleigh]]) made exact.
+**Worked example** (computed here): Dirichlet box $L_x=1$, $L_y=2$. $-\lambda/\pi^2=n_x^2+n_y^2/4$: $(1,1)\to1.25$, $(1,2)\to2$, $(1,3)\to3.25$, $(2,1)\to4.25$, then $(1,4)$ and $(2,2)$ tied at $5$. The first three modes all have $n_x=1$ and add half-wavelengths along the long $y$ side; the first $x$-oscillation is only the 4th mode. This is the min-max rule "oscillate along the long axis first" ([[min-max-rayleigh]]) made exact.
 
 ## Variants and scaling up
 

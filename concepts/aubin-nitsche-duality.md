@@ -58,7 +58,7 @@ Where the extra $h$ comes from, in one line: step 6 gives one power of $h$ from 
 - **Dual data is an $H^{-1}$ element**: $e^*\in H^{-1}=(H^1_0)^*$ and $w$ is its Riesz representative (sources/C6.4/farrell-notes.pdf#p89, sources/C6.4/farrell-notes.pdf#p20).
 - **18.303**: the first-order bound for first-order elements versus the "typically second-order" error is the motivation (sources/18.303/Lecture36.pdf#p1).
 - **1D nodal exactness** (taught directly), above.
-- **Output and eigenvalue superconvergence, DWR a posteriori estimates, parabolic Ritz-projection $L^2$ bounds** (taught directly; the last two are from Suli's notes, not local).
+- **Output and eigenvalue superconvergence, DWR a posteriori estimates, parabolic Ritz-projection $L^2$ bounds** (taught directly; standard results, no local source).
 - **Adjoint methods** ([[adjoint-method]]): the dual PDE with output data is the adjoint solve; for self-adjoint problems the adjoint equals the forward one.
 
 ## Facets

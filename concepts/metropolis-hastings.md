@@ -70,9 +70,9 @@ symmetric in $x\leftrightarrow y$ (sources/6.7720/lec18.pdf#p1, #p2).
 - **Acceptance rules are not unique:** Glauber is MH with heat-bath (Barker) acceptance $\frac{\mu(\sigma^{\oplus i})}{\mu(\sigma)+\mu(\sigma^{\oplus i})}$ instead of $\min\{1,\frac{\mu(\sigma^{\oplus i})}{\mu(\sigma)}\}$; any $a(x,y)$ making $w(x)Q(x\to y)a(x,y)$ symmetric works (sources/6.7720/lec18.pdf#p2; [[gibbs-sampling]]).
 - **Hard-sphere gas** (the original application): move a random particle uniformly within radius $L$; accept iff no overlap and inside the box. Target uniform and proposal symmetric, so "accept iff valid" (sources/6.7720/lec18.pdf#p2).
 - **vs noise+posterior chains:** MH proposes and may reject; data-augmentation chains always move by an exact posterior draw ([[data-augmentation-chains]]).
-- **Inverse-problem posteriors:** random-walk MH with optimal acceptance $\approx0.234$, linearized and adaptive proposals, as the sampler for Bayesian inversion (Bui-Thanh 2012 notes §7.3; from the U16 proposal, not re-read here; [[bayesian-inversion-laplace]]).
+- **Inverse-problem posteriors:** random-walk MH with optimal acceptance $\approx0.234$, linearized and adaptive proposals, as the sampler for Bayesian inversion (optional depth: Bui-Thanh 2012 lecture notes §7.3, not local; content from the U16 proposal, not re-read here; [[bayesian-inversion-laplace]]).
 
-Note (6.7720): the notes require only that $Q$ be irreducible; aperiodicity is implicit (rejection self-loops). Missing citation "[???]" for the hard-spheres scheme (Metropolis et al. 1953).
+Note (6.7720): the notes require only that $Q$ be irreducible and never address aperiodicity. Reversibility holds for any $Q$ (Lemma 1.1), but the Metropolized chain can be periodic if no proposal is ever rejected and $Q$ has no self-loops (e.g. uniform target, symmetric $Q$ on a bipartite graph); lazify or ensure some rejection. Missing citation "[???]" for the hard-spheres scheme (Metropolis et al. 1953).
 
 ## Facets
 

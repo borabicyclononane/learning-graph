@@ -1,11 +1,11 @@
 ---
 id: conditional-independence
 title: Conditional independence
-areas: [probability, 6.7810]
+areas: [probability, 6.7810, 6.7720]
 prereqs: []
 confusable: []
 shares_idea: []
-sources: [sources/6.7810/lec02-undirected.pdf#p5, sources/6.7810/lec04-model-relationships-expfam.pdf#p7]
+sources: [sources/6.7810/lec02-undirected.pdf#p5, sources/6.7810/lec04-model-relationships-expfam.pdf#p7, sources/6.7720/pset5.pdf#p2]
 ---
 
 ## Statement
@@ -42,6 +42,7 @@ Intersection: with $p>0$, $p_{x|y,w} = p_{x|y,z,w} = p_{x|z,w}$, so $p_{x|y,w}$ 
 - "If" direction of [[hammersley-clifford]]: clique factorization splits into $\xi(x_{A^+\cup C})\xi(x_{B^+\cup C})$ (sources/6.7810/lec02-undirected.pdf#p5).
 - Pairwise ⇒ global Markov induction (sources/6.7810/lec04-model-relationships-expfam.pdf#p7).
 - Reading CIs off a DAG factorization by matching the chain rule ([[dag-factorization]]).
+- **From 6.7720: influence multiplies along a path** [pset]: on the 1D Ising path, $\Psi(i\to j)=\Pr[\sigma_j=+1\mid\sigma_i=+1]-\Pr[\sigma_j=+1\mid\sigma_i=-1]$ satisfies $\Psi(i\to k)=\Psi(i\to j)\Psi(j\to k)$ for $i<j<k$ (pset5 Ex2(b); sources/6.7720/pset5.pdf#p2; no official solution). Sketch (taught directly): $\sigma_i\perp\!\!\!\perp\sigma_k\mid\sigma_j$, so with $q_b=\Pr[\sigma_k=+1\mid\sigma_j=b]$, $\Pr[\sigma_k=+1\mid\sigma_i=a]=q_-+\Pr[\sigma_j=+1\mid\sigma_i=a](q_+-q_-)$; differencing over $a$ gives the product. With $|\Psi|\le\tanh\beta$ per edge this is exponential decay of correlations (no phase transition in 1D; [[spatial-mixing-tree-recursion]]).
 
 ## Facets
 

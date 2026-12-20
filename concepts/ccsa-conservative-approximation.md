@@ -14,7 +14,7 @@ The move: for an inequality-constrained NLP $\min f_0(x)$ s.t. $f_i(x)\le0$, $i=
 
 A model of the type used (Svanberg 2002, "linear and separable quadratic approximation"; **the exact form is from memory of Svanberg and unverified**, the paper is not local and the course gives no handout):
 $$g_i(x)=f_i(x^k)+\nabla f_i(x^k)^T(x-x^k)+\frac{\rho_i}2\sum_j\frac{(x_j-x_j^k)^2}{\sigma_j^2},\qquad |x_j-x_j^k|\le\sigma_j,\ \rho_i>0 .$$
-$$\boxed{g_i(\hat x)\ge f_i(\hat x)\ \ \forall i\ \Longrightarrow\ \hat x\ \text{feasible (if } g_i(\hat x)\le0)\ \text{and}\ f_0(\hat x)\le f_0(x^k)}$$
+$$\boxed{g_i(\hat x)\ge f_i(\hat x)\ \ \forall i=0,\dots,I\ \Longrightarrow\ \hat x\ \text{feasible (if } g_i(\hat x)\le0)\ \text{and}\ f_0(\hat x)\le f_0(x^k)}$$
 
 Read it as: never trust an approximation further than you can prove it is pessimistic. Pessimistic (conservative) models keep every iterate feasible, so you can stop at any time with a usable design ("99% of optimal is fine, but feasibility is essential", course-pages.txt#lec28).
 

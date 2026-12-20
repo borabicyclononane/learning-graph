@@ -30,7 +30,7 @@ Read it as: optimisation error $D^2/(hT)$ falls with $h$, and noise error $h\sig
 4. **Tower, telescope, Jensen.** Take full expectation (tower property), sum $t=0..T-1$, and drop $\mathbb E\|x_T-x^*\|^2\ge0$: $h\sum_t\mathbb E[f(x_t)-f^*]\le D^2+h^2T\sigma^2$ (14). Convexity gives $f(\bar x_T)\le\frac1T\sum f(x_t)$, which yields (15).
 5. **Nonsmooth stochastic (Thm 3.3).** Same expansion. Use $\mathbb E[\langle g_t,x_t-x^*\rangle\mid x_t]\ge f(x_t)-f^*$ (the subgradient inequality applied to the expected subgradient) and $\mathbb E\|g_t\|^2\le M^2$. Telescope: $2\sum h_t\mathbb E[f(x_t)-f^*]\le D^2+M^2\sum h_t^2$. With constant $h=\frac D{M\sqrt T}$ this gives $\frac{D^2}{hT}=\frac{DM}{\sqrt T}$.
 6. **The residual picture** (lec19 §4). Let $\rho=\limsup_{x_t\to x^*}\mathbb E\|g_t\|^2$.
-   - Smooth deterministic: $\|\nabla f\|^2\le2L(f-f^*)\to0$, so $\rho=0$. The $h^2$ term is absorbed, $h=1/L$ runs forever, and the rate is $O(LD^2/T)$.
+   - Smooth deterministic: $\|\nabla f\|^2\le2L(f-f^*)\to0$, so $\rho=0$. The $h^2$ term is absorbed: the recursion becomes $-2h(1-hL)(f(x_t)-f^*)$, so any constant $h<1/L$ (e.g. $h=\frac1{2L}$, giving $-h(f-f^*)$) runs forever, and the rate is $O(LD^2/T)$. At exactly $h=1/L$ this bound degenerates to $0$; there use the co-coercivity split of step 3 with $\sigma=0$ instead (taught directly; lec19 §4 says $h_t\le1/L$).
    - Smooth stochastic: $\rho=\sigma^2$, rate $O(\sigma D/\sqrt T)$.
    - Nonsmooth deterministic: $\rho=\Theta(L^2)$ (e.g. $|x|$ at 0), rate $O(LD/\sqrt T)$.
    - Nonsmooth stochastic: $\rho=\Theta(M^2)$, rate $O(MD/\sqrt T)$.
@@ -61,7 +61,7 @@ Read it as: optimisation error $D^2/(hT)$ falls with $h$, and noise error $h\sig
 - **Stochastic subgradient rate** (lec19 Thm 3.3, Remark 3.4, p6).
 - **Exam review**: "Explain how stochastic gradient is different from deterministic gradient"; "Why is the rate $1/\sqrt T$ vs $1/T$ for deterministic GD?" (sources/6.7220/lec26-final-review.pdf#p7, #p17).
 
-Note (errata): lec19 Thm 3.3's proof cites "nonexpansiveness of projection" for an unprojected algorithm (true with equality; the projected version is meant). lec19 §4 Case 1 attributes $\|\nabla f\|^2\le2L(f-f^*)$ to Thm 2.2, but it comes from the descent lemma at $x-\frac1L\nabla f(x)$; rec09-sol p4 attributes it to co-coercivity, which also does not give it directly. rec09-sol Ex 1.2(c) writes "balancing $D^2/(hT)$ against $h\rho T$"; it should be $h\rho$ (or $D^2$ against $Th^2\rho$). rec09-sol numbers the exercises 1.1-1.2, while rec09 numbers them 2.1-2.2.
+Note (errata): lec19 Thm 3.3's proof cites "nonexpansiveness of projection" for an unprojected algorithm (true with equality; the projected version is meant). lec19 §4 Case 1 attributes $\|\nabla f\|^2\le2L(f-f^*)$ to Thm 2.2, but it comes from the descent lemma at $x-\frac1L\nabla f(x)$; rec09-sol p4 attributes it to co-coercivity, which also does not give it directly. lec19 §4 Case 1 says that with $h_t\le1/L$ the recursion "collapses (roughly)" to $-h(f-f^*)$ using only $\|\nabla f\|^2\le2L(f-f^*)$; that needs $h\le\frac1{2L}$ (at $h=1/L$ the bound gives no decrease), while $h=1/L$ is fine via the co-coercivity split. rec09-sol Ex 1.2(c) writes "balancing $D^2/(hT)$ against $h\rho T$"; it should be $h\rho$ (or $D^2$ against $Th^2\rho$). rec09-sol numbers the exercises 1.1-1.2, while rec09 numbers them 2.1-2.2.
 
 ## Facets
 

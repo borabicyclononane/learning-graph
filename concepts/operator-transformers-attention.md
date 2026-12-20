@@ -20,7 +20,7 @@ Read it as: every point $x$ averages the values $Vv(y)$ over the whole domain wi
 
 Cost (#p24, #p28-p29): $O(mnK^2)$ in the number $K$ of tokens; with $p\times p$ patches of an $H\times W$ image the token count is $N=HW/p^2$ and the cost is $O((HW)^2/p^4)$; with windows of $M$ patches it is $O(HW\,M^2/p^2)$. Windows are shifted from layer to layer so information still crosses window borders.
 
-Note (errata): the slide's continuous normaliser is written $\int_D\exp(\langle Qv(z),Kv(y)\rangle/\sqrt m)\,dz$, which normalises over the query variable with $y$ fixed. The discrete softmax normalises over the key index $j$, so the correct limit is the one boxed above (denominator integrates $Kv(z)$ with $x$ fixed). The text extraction of #p16-p17 shows the slide version. Likewise #p27 writes $\mathrm{MSA}(\mathrm{LN}(v))$ where the patch-embedded $\hat v$ is meant.
+Note (errata): the slide's continuous normaliser is written $\int_D\exp(\langle Qv(z),Kv(y)\rangle/\sqrt m)\,dz$, which normalises over the query variable with $y$ fixed. The discrete softmax normalises over the key index $j$, so the correct limit is the one boxed above (denominator integrates $Kv(z)$ with $x$ fixed). The text extraction of #p16-p17 shows the slide version. Likewise #p27 writes $\mathrm{MSA}(\mathrm{LN}(v))$ where the patch-embedded $\hat v$ is meant. #p14-p16 label the softmax $\mathrm{softmax}_k$; it normalises over the key index $j$ (as written above). #p22 says "permutation invariance"; the layers are permutation-*equivariant* (permuting inputs permutes outputs).
 
 ## Why it works
 

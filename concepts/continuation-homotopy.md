@@ -5,7 +5,7 @@ areas: [nonlinear-solvers]
 prereqs: [newton-local-convergence, implicit-differentiation]
 confusable: [pseudo-transient-continuation, natural-monotonicity-damping]
 shares_idea: [pseudo-transient-continuation, natural-monotonicity-damping, interior-point-barrier, implicit-differentiation, gaussian-elimination-schur, affine-invariant-newton]
-sources: [sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh5.ipynb#cell13, sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh5.ipynb#cell14, sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh5.ipynb#cell15, sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh5.ipynb#cell16, sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh5.ipynb#cell19, sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh1.ipynb#cell45, sources/6.7220/lec25-self-concordant-function-and-ipm.pdf#p9, sources/C6.4/farrell-notes.pdf (Bratu fold, section 12.7.3, see U13)]
+sources: [sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh5.ipynb#cell13, sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh5.ipynb#cell14, sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh5.ipynb#cell15, sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh5.ipynb#cell16, sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh5.ipynb#cell19, sources/nonlinear-solvers/kelley-notebooks/SIAMFANLCh1.ipynb#cell45, sources/6.7220/lec25-self-concordant-function-and-ipm.pdf#p9, sources/C6.4/farrell-notes.pdf#p93, sources/C6.4/farrell-notes.pdf#p103]
 ---
 
 ## Statement
@@ -39,7 +39,7 @@ Read it as: the extra equation is a hyperplane orthogonal to the predicted tange
 - **Tangent orientation.** Choose the sign of $(\dot x,\dot\lambda)$ so that the arc is traversed in one direction (positive inner product with the previous tangent), else the method turns around.
 - **Newton homotopy / Davidenko path (taught directly).** Embed $F(x)=0$ as $H(x,\lambda)=F(x)-(1-\lambda)F(x^0)$; the path satisfies $F'(x)\dot x=-F(x^0)$, equivalently the Davidenko ODE $\dot x=-F'(x)^{-1}F(x)$ in a rescaled parameter, and explicit Euler on it is damped Newton ([[natural-monotonicity-damping]]). Relation to [[pseudo-transient-continuation]]: $\Psi$tc marches pseudo-*time* on $\dot x=-F(x)$ to one steady state, it does not follow a family in a physical parameter.
 - **Vocabulary only.** A **simple fold** (turning point) is $\dim\mathcal N(F'_x)=1$, $F'_\lambda\notin\mathcal R(F'_x)$ and the arc stays regular. A **bifurcation** (pitchfork, as for $x^3-\lambda x$ or the buckling beam with $\lambda_c=\pi^2$) has $F'_\lambda\in\mathcal R(F'_x)$ and crossing arcs; detecting and switching branches is beyond Kelley's book, which points to BifurcationKit.jl (cells 13, 19). Polynomial homotopy methods (Bertini, HomotopyContinuation.jl) find all roots.
-- **Interior-point methods are continuation (taught directly; L25 p9).** The central path $\{x(\eta)\}$ is followed in the barrier parameter $\eta$ by Newton corrections with a step rule $\eta_{k+1}=(1+\tfrac1{8\sqrt\nu})\eta_k$; see [[interior-point-barrier]].
+- **Interior-point methods are continuation (6.7220 lec25 §7.2, sources/6.7220/lec25-self-concordant-function-and-ipm.pdf#p9; the "continuation" reading is taught directly).** The central path $\{x(\eta)\}$ is followed in the barrier parameter $\eta$ by Newton corrections with a step rule $\eta_{k+1}=(1+\tfrac1{8\sqrt\nu})\eta_k$; see [[interior-point-barrier]].
 
 ## Recognition
 
@@ -53,7 +53,7 @@ Read it as: the extra equation is a hyperplane orthogonal to the predicted tange
 - $H$-equation: structure of the two branches, the fold at $c=1$ with eigenfunction $\mu H(\mu)$ (taught directly beyond the notebook), natural continuation failing at $c=1$, regular-arc lemma, pseudo-arclength run on the upper branch with $\nu=100/N$, $ds=1/100$ (NB/SIAMFANLCh5.ipynb cells 13-16) [Kelley notebook, no official solution].
 - Pitchfork examples: the cubic $x^3-\lambda x$ (Ch1) and the buckling beam (Ch2-3) as bifurcation diagrams (NB/SIAMFANLCh5.ipynb cell 13; NB/SIAMFANLCh1s.ipynb cells 45-47).
 - Project: explore the $H$-equation and the buckling beam with BifurcationKit.jl (NB/SIAMFANLCh5.ipynb cell 19) [project].
-- Fold of the Bratu problem near $\lambda^*\approx3.5138$ and globalization by continuation (sources/C6.4/farrell-notes.pdf, section 12.7.3, from U13's survey; not re-verified here).
+- Fold of the Bratu problem: solutions only for $\lambda\le\lambda^*\approx3.5138$ (12.0.2) (sources/C6.4/farrell-notes.pdf#p93; see [[newton-kantorovich]] for the min/max erratum), and globalisation of Newton by continuation, "the computation of the bifurcation diagram of $F:V\times\mathbb R$" (§12.7, (12.7.3)) (sources/C6.4/farrell-notes.pdf#p103).
 - Interior-point path following and its $\sqrt\nu$ step rule (sources/6.7220/lec25-self-concordant-function-and-ipm.pdf p9-p10; sources/6.7220/rec12-sol.pdf p3 Ex 3.1(d); [[interior-point-barrier]]).
 - Exercise: for $F=x^2+\lambda-1$ compute the tangent at $(0.6,0.64)$ and show $\det\hat F'\neq0$ at the fold while $\det F'_x=0$ [exercise, worked above].
 

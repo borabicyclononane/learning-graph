@@ -10,11 +10,11 @@ sources: [sources/18.S995/optimization.pdf#p1, sources/18.S995/optimization.pdf#
 
 ## Statement
 
-The 11/5 (SGD), 11/10 (Schedules & Averaging) and 11/12 (Critical Batch Size) lectures have no posted notes; the optimization notes only promise that quadratics already show "the role of noise, learning rate schedules, weight averaging, critical batch sizes, and power laws" (sources/18.S995/optimization.pdf#p1). Everything below is from papers.
-
 The move (from paper: Zhang et al. 2019, "noisy quadratic model", arXiv:1907.04164 §3.1): model SGD near a minimum as GD on $\mathcal L=\frac12\theta^\top H\theta$ plus additive gradient noise of covariance $C/B$ ($H$, $C$ codiagonal, eigenvalues $h_i$, $c_i$; LR $\alpha$; batch $B$), and track each eigenmode's **mean and variance**. Per mode (eq. 2) $\theta_i(t+1)=(1-\alpha h_i)\theta_i(t)+\alpha\sqrt{c_i/B}\,\xi$, so (eq. 4)
 $$\mathbb E\ell_i(t)=(1-\alpha h_i)^{2t}\,\mathbb E\ell_i(0)+\big[1-(1-\alpha h_i)^{2t}\big]\,\boxed{\frac{\alpha c_i}{2B(2-\alpha h_i)}}.$$
 Read it as: **bias decays exactly as in GD; the variance settles at a floor proportional to the temperature $\alpha/B$.** Schedules, averaging, momentum, preconditioning and batch-size scaling are all moves in this bias-vs-floor trade.
+
+Provenance: The 11/5 (SGD), 11/10 (Schedules & Averaging) and 11/12 (Critical Batch Size) lectures have no posted notes; the optimization notes only promise that quadratics already show "the role of noise, learning rate schedules, weight averaging, critical batch sizes, and power laws" (sources/18.S995/optimization.pdf#p1). Everything below is from papers.
 
 ## Why it works
 

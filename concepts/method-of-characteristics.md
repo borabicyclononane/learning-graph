@@ -65,6 +65,8 @@ and $u(x,t)$ depends only on the data in $[x-ct,x+ct]$, the **domain of dependen
 - d'Alembert, walls by odd/even extension, planewaves, and the numerical domain of dependence (CFL), as under Variants (sources/18.303/Lecture25.pdf#p1; sources/18.303/github-2023/lecture_notes/lecture_15.pdf#p1-p2; sources/18.303/github-2023/lecture_notes/lecture_18.pdf#p6-p7).
 - Other 2023 material not read here (taught directly, not cited): odd/even 2-periodic extensions and the Neumann zero mode (2023 Lecture 16).
 
+Note (errata): 2023 Lecture 1 p4 names the curves $x=x(s)$, $y=y(s)$ and then uses $t(s)$ (the second variable is $t$ in that example).
+
 ## Facets
 
 - statement
@@ -83,8 +85,6 @@ and $u(x,t)$ depends only on the data in $[x-ct,x+ct]$, the **domain of dependen
 - odd-even-extension-walls
 - cfl-numerical-domain-of-dependence
 - continuity-equation-bridge
-
-Note (errata): 2023 Lecture 1 p4 names the curves $x=x(s)$, $y=y(s)$ and then uses $t(s)$ (the second variable is $t$ in that example).
 
 ## Miss notes
 

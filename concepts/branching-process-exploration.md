@@ -22,7 +22,7 @@ Read it as: the phase transition at $\mu=1$ is the base-$\mu$ exponential $\mu^\
 
 ## Why it works
 
-Self-similarity: the tree below each child is an independent copy, so $\Pr[\text{ext}]=\sum_k\xi(k)\Pr[\text{ext}]^k$ (lec02 p3). $\psi$ is increasing and convex, so it lies above its tangent at 1: if $\mu<1$ the only fixed point is 1 (also $\sum_\ell\mu^\ell<\infty$); if $\mu>1$ there is a second root $p^*<1$ (IVT plus strict convexity), and $\Pr[Z_\ell>0]\ge1/(1+\Theta(1))$ by the second moment method shows survival has positive probability.
+Self-similarity: the tree below each child is an independent copy, so $\Pr[\text{ext}]=\sum_k\xi(k)\Pr[\text{ext}]^k$ (lec02 p3). $\psi$ is increasing and convex, so it lies above its tangent at 1: if $\mu<1$ the only fixed point is 1 (also $\sum_\ell\mu^\ell<\infty$); if $\mu>1$ there is a second root $p^*<1$ (IVT plus strict convexity), and Paley-Zygmund with Lemma 2.1 gives $\Pr[Z_\ell>0]\ge\frac{\mu^{2\ell}}{\mathbb E Z_\ell^2}=\Big(1+\frac{\sigma^2}{\mu(\mu-1)}(1-\mu^{-\ell})\Big)^{-1}\ge\Big(1+\frac{\sigma^2}{\mu(\mu-1)}\Big)^{-1}$, uniformly in $\ell$, so survival has positive probability.
 
 **Exploration process (lec14 §1.1).** Keep Done, Frontier, Unexplored sets; pick a frontier vertex, reveal its edges to Unexplored (each present w.p. $p_n$), move it to Done. Then $|D_t|=t$, $|F_t|=|F_{t-1}|-1+X_t$, $X_t\sim\mathrm{Bin}(|U_t|,p_n)$, and $T=\min\{t:F_t=\emptyset\}=|C_v|$. The same process on a GW tree has $Y_t\sim\xi$ with no $U$. **Stochastic domination** $X\preceq Y$ iff $\Pr[X\ge t]\le\Pr[Y\ge t]\ \forall t$ (coupleable monotonically); chain the step couplings: while $|U_t|\le n$, $X_t\preceq\mathrm{Bin}(n-1,p_n)$, and while $|U_t|>n-s_n$, $X_t\succeq\mathrm{Bin}(n-s_n,p_n)$. Hence for $s_n=o(\sqrt n)$: $\Pr[Z^{lower}\ge s_n]\le\Pr[|C_v|\ge s_n]\le\Pr[Z^{upper}\ge s_n]$ (Prop 2.2).
 
@@ -47,6 +47,8 @@ Self-similarity: the tree below each child is an independent copy, so $\Pr[\text
 - Reconstruction on trees as percolation: sources/6.7720/lec03.pdf#p2.
 - Expected running time of the perfect local sampler: sources/6.7720/lec26.pdf#p3.
 - Worked example: Poisson$(d)$ offspring with $d=2$: $\psi(s)=e^{2(s-1)}$, fixed point $p^*\approx0.203$ (computed here; $\psi(0.203)=e^{-1.594}\approx0.203$), so the giant has relative size about 0.797 (taught directly).
+
+Note (errata): lec02 p4 ends the supercritical chain with $\ge1/(1+\sigma^2/\mu^2)$; the correct uniform bound is $1/(1+\sigma^2/(\mu(\mu-1)))$ (smaller, since $\mu(\mu-1)<\mu^2$). The conclusion (positive survival probability) is unaffected.
 
 ## Facets
 

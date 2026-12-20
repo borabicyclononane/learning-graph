@@ -71,7 +71,7 @@ The iterate crossed the root but reduced $|f|$, and later steps are full Newton 
 - **Line searches and Wolfe conditions for quasi-Newton optimization** (sources/18.335/lec30.pdf#p1, sources/18.335/lec30.pdf#p2).
 - **Newton with and without line search on $f=-\cos x\cos(y/10)$** [assignment]: with an exact line search Newton converges to the minimum only from points where the Hessian is positive definite, without it the radius is smaller still; no official solution (sources/inverse-problems/assignment2.pdf#p1).
 
-Note (errata): Kelley's §1.9 "Failure to Converge" says the theory "as stated in Theorem 1.4" implies the trichotomy; it is Theorem 1.5. Kelley's package comment: his old MATLAB `parab3p` handled the negative-curvature case wrongly.
+Note (errata): Kelley's §1.9 "Failure to Converge" says the theory "as stated in Theorem 1.4" implies the trichotomy; it is Theorem 1.5 (§1.6.1 likewise says "Theorem 1.4 states this precisely" just before stating Theorem 1.5). Kelley's package comment: his old MATLAB `parab3p` handled the negative-curvature case wrongly.
 
 ## Facets
 

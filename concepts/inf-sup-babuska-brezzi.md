@@ -79,6 +79,8 @@ The infinite-dimensional Brezzi theorem is the same argument; its closed-range s
 - **Linearised Bratu / bad Helmholtz** need inf-sup, not Lax-Milgram (sources/C6.4/farrell-notes.pdf#p102).
 - **6.7220 bridge**: mixed formulations are Lagrangian saddle points and the multiplier is the dual variable ([[lagrangian-duality]]); Uzawa and AL-Uzawa (Fortin-Glowinski 1983) as dual ascent / PPM on the dual ([[augmented-lagrangian-admm]]) (from the U07 proposal; taught directly).
 
+Note (errata): (14.8.3) drops the minus sign of (14.8.2) (harmless, the sum is zero); fn 13's "midpoint" quadrature on a triangle means the barycentre (one-point rule), which is exact for linears and gives the vertex average.
+
 ## Facets
 
 - statement

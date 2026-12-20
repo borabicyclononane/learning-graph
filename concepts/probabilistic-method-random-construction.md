@@ -24,7 +24,7 @@ Volume of a Hamming ball: $\sum_{k\le pn}\binom nk\le2^{H(p)n}$ for $p\le\frac12
 
 **Converse (volume).** A message with success probability $\ge\epsilon$ has $\ge2^{(H(p)-o(1))n}$ decoding preimages (the channel lands in the typical shell of weight $\approx pn$ by the weak law of large numbers, and those $\ge\frac\epsilon2$ typical outputs must decode to $m$); preimages partition $\{0,1\}^n$, so $2^k\cdot2^{(H(p)-o(1))n}\le2^n$.
 
-**Achievability.** Random $\mathrm{Enc}$ (independent uniform codewords), nearest-codeword decoder. Error needs either noise weight $>t=(p+\delta)n$ (probability $\epsilon(n)$ by the weak law) or some $m'\ne m$ with $d_H(\mathrm{BSC}(\mathrm{Enc}(m)),\mathrm{Enc}(m'))\le t$. Union bound over $m'$, swap expectations so the received word is fixed and $\mathrm{Enc}(m')$ is uniform: each term $\le2^{(H(p)-1+\delta)n}$, so total $\le\epsilon(n)+2^{k}2^{(H(p)-1+\delta)n}=o(1)$ for $k=rn$, $r<1-H(p)$.
+**Achievability.** Random $\mathrm{Enc}$ (independent uniform codewords), nearest-codeword decoder. Error needs either noise weight $>t=(p+\delta)n$ (probability $\epsilon(n)$ by the weak law) or some $m'\ne m$ with $d_H(\mathrm{BSC}(\mathrm{Enc}(m)),\mathrm{Enc}(m'))\le t$. Union bound over $m'$, swap expectations so the received word is fixed and $\mathrm{Enc}(m')$ is uniform: each term is $\Pr[\text{uniform word within }t\text{ of a fixed word}]\le2^{(H(p+\delta)-1)n}=2^{(H(p)-1+o(1))n}$ as $\delta=\delta(n)\to0$, so total $\le\epsilon(n)+2^{k}2^{(H(p)-1+o(1))n}=o(1)$ for $k=rn$, $r<1-H(p)$.
 
 ## Variants and scaling up
 
@@ -43,6 +43,8 @@ Volume of a Hamming ball: $\sum_{k\le pn}\binom nk\le2^{H(p)n}$ for $p\le\frac12
 - Shannon's noisy coding theorem: sources/6.7720/lec05.pdf#p2, sources/6.7720/lec05.pdf#p3, sources/6.7720/lec05.pdf#p4, sources/6.7720/lec05.pdf#p5. Worked example: $p=0.11$ gives $H(p)\approx0.5$ so rates below about $0.5$ are achievable.
 - Max-3SAT $\ge7m/8$: sources/6.7720/lec04.pdf#p2.
 - Ramsey lower bound $m\ge2^{k/2}$ from clique number $\approx2\log_2n$: sources/6.7720/lec12.pdf#p1.
+
+Note (errata): lec05 p4 writes the per-codeword bound as $2^{(H(p)-1+\delta(n))n}$; the ball has radius $(p+\delta)n$, so the exponent is $H(p+\delta)-1$, which is $H(p)-1+O(\delta\log\frac1p)$, not $H(p)-1+\delta$. Harmless since $\delta(n)\to0$.
 
 ## Facets
 

@@ -1,0 +1,16 @@
+adjoint-hessian-action
+adjoint-method
+bayesian-inversion-laplace
+edge-of-stability-central-flows
+gauss-newton-least-squares
+gd-quadratic-stability
+hermite-gaussian-expansion
+index-model-overlap-dynamics
+kernel-and-query-lower-bounds
+mean-field-particle-limit
+momentum-heavy-ball
+mup-width-scaling
+ntk-linearization
+sgd-noisy-quadratic
+spectral-bias
+tikhonov-regularization

@@ -37,7 +37,7 @@ Let $\psi(s)=-\log\mathbb{E}e^{-sX}$. Key claim (Prop 2.2): $\psi'(s)\ge\mu\,e^{
 - **Triangles in $G(n,p)$**: McDiarmid ($n-2$ Lipschitz per edge) is meaningful only for $p\gg n^{-1/3}$; Janson with $\Delta\asymp p^3n^3+p^5n^4$ gives $\exp(-\Theta_\delta(p^3n^3))$ for $p\lesssim n^{-1/2}$ and $\exp(-\Theta_\delta(pn^2))$ above, matching $\Pr[T=0]$: sources/6.7720/lec13.pdf#p2, sources/6.7720/lec13.pdf#p3.
 - Conditional statements: $\Pr[\text{Hamiltonian}\mid\text{perfect matching}]\ge\Pr[\text{Hamiltonian}]$: sources/6.7720/lec13.pdf#p1.
 
-Note (errata): the extracted text of lec13 p2 writes the $\Delta$ sum over $A\cap B=\emptyset$; the proof ($\sum_A\mathbb{E}[I_AY_A]$) and the triangle computation ($p^3$ diagonal term plus $p^5$ terms) need $A\cap B\ne\emptyset$.
+Note (errata): lec13 p2 defines $\Delta$ as a sum over $A\cap B=\emptyset$ (checked on the rendered PDF, not an extraction artifact); the proof ($\sum_A\mathbb{E}[I_AY_A]$) and the triangle computation ($p^3$ diagonal term plus $p^5$ terms) need $A\cap B\ne\emptyset$.
 
 ## Facets
 

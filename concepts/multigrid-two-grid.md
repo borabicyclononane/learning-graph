@@ -10,8 +10,6 @@ sources: [sources/18.335/github-fall2025/notes/Fall_18.335_Lecture10.pdf#p10, so
 
 ## Statement
 
-No course source teaches multigrid (2019 18.335 names it only as a preconditioner, course-pages.txt#lec21; Fall 2025 18.335 mentions it only as the place where Jacobi is used as a smoother, Lecture10#p10). Everything below is **(taught directly)**, derived here and checked numerically; the textbook treatment is **(optional depth: Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., ch. 13; Briggs-Henson-McCormick, *A Multigrid Tutorial*)**, neither local.
-
 The move: **split the error by frequency and give each half to the tool that kills it.** A relaxation sweep (damped Jacobi, Gauss-Seidel) kills *oscillatory* error by a constant factor independent of $h$, but is hopeless on *smooth* error ($\rho\approx1-O(h^2)$, [[stationary-iterations-splitting]]). Smooth error is well represented on a grid of spacing $H=2h$, where it costs a quarter (in 1D, half) as much and looks more oscillatory. So: smooth, restrict the residual, solve the coarse error equation (recursively = multigrid), interpolate the correction back, smooth again.
 
 Objects (fine grid $h$, coarse grid $H=2h$): $A_h$ fine operator; smoother $S=I-\omega D^{-1}A_h$; prolongation $P:\mathbb R^{N_H}\to\mathbb R^{N_h}$ (Saad's $I^h_H$); restriction $R$ (Saad's $I^H_h$), with $R=cP^T$ ($c=2^{-d}$ for full weighting); Galerkin coarse operator $A_H=RA_hP$. One two-grid cycle on the error:
@@ -21,6 +19,8 @@ $$\boxed{T\text{ is the }A_h\text{-orthogonal projector onto }(\mathrm{Ran}\,P)^
 given the **smoothing property** $\|Se\|_A^2\le\|e\|_A^2-\alpha\|A e\|_{D^{-1}}^2$ and the **approximation property** $\min_{e_H}\|e-Pe_H\|_D^2\le\beta\|e\|_A^2$.
 
 Read it as: the smoother handles everything that has a large residual relative to its energy ($\|Ae\|_{D^{-1}}$ big: rough), the coarse grid handles everything that interpolation can capture (small $\|e-Pe_H\|_D$: smooth), and the two properties say there is no third kind of error. For the 1D model problem with $\omega=\frac23$ the exact answer is $\|STS\|_A=\frac19$ per cycle, for every $h$.
+
+No course source teaches multigrid (2019 18.335 names it only as a preconditioner, course-pages.txt#lec21; Fall 2025 18.335 mentions it only as the place where Jacobi is used as a smoother, Lecture10#p10). Everything below is **(taught directly)**, derived here and checked numerically; the textbook treatment is **(optional depth: Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., ch. 13; Briggs-Henson-McCormick, *A Multigrid Tutorial*)**, neither local.
 
 ## Why it works
 
