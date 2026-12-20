@@ -69,6 +69,11 @@ by independence (the conditional law of $X_{>k}$ does not depend on $X_{\le k}$)
 
 Note (errata): lec11 Cor 3.2 proof writes $\sup_{p'_{k+1}}$ where $\sup_{p'_k}$ is meant; the $C(n,d)$ display on p4 is garbled (the intended values are $O(\log n)$ for $d=2$ and $O_d(n^{1-2/d})$ for $d>2$). lec09's second-moment martingale $(\sum_{k=0}^nX_k)^2-\sigma^2n$ has mean $\sigma^2$, not 0 (harmless offset; it is still a martingale). pset3 Ex3(b) prints the failure probability as $\exp(-O(\sqrt n))$; $\exp(-\Omega(\sqrt n))$ is meant.
 
+### From 6.7720 (lec12, lec13):
+
+- **Block-exposure Doob martingale with a restricted optimum (lec12 Claim 2.3):** for independent sets in $G(n,d/n)$, the restricted optimum $\beta(G)$ (one vertex per block of the partition; see [[second-moment-method]]) changes by $\le1$ when the edges at one block change, so exposing the $n_0=n/L$ blocks gives Azuma concentration of the form $\exp(-\Theta_d(\epsilon^2 n))$, which upgrades an exponentially small second-moment success probability to $1-o(1)$ (sources: sources/6.7720/lec12.pdf#p3, #p4).
+- Baseline that [[janson-inequality]] beats: McDiarmid for triangle counts is vacuous below $p\approx n^{-1/3}$ because each edge is $(n-2)$-Lipschitz (sources/6.7720/lec13.pdf#p2).
+
 ## Facets
 
 - statement

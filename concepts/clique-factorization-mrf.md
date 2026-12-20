@@ -1,11 +1,11 @@
 ---
 id: clique-factorization-mrf
 title: Clique factorization of MRFs
-areas: [6.7810]
+areas: [6.7810, 6.7720]
 prereqs: [undirected-graph-separation]
 confusable: [dag-factorization]
 shares_idea: [exponential-family]
-sources: [sources/6.7810/lec02-undirected.pdf#p2, sources/6.7810/lec02-undirected.pdf#p8]
+sources: [sources/6.7720/lec16.pdf#p1, sources/6.7720/lec16.pdf#p2, sources/6.7720/lec16.pdf#p3, sources/6.7810/lec02-undirected.pdf#p2, sources/6.7810/lec02-undirected.pdf#p8]
 ---
 
 ## Statement
@@ -44,6 +44,10 @@ Description size: $\sum_{C} |\mathcal{X}|^{|C|} \sim |G|\,|\mathcal{X}|^{\max_C 
 - rec01 Ex 2.2: hard constraints via zero-valued potentials, $\psi_{i,i+1}(x_i,x_{i+1})=k\,\mathbb 1_{x_i\ne x_{i+1}}$ on the chain, gives the uniform distribution on valid configurations without counting them (sources/6.7810/rec01.pdf#p3).
 - rec01 Ex 3.1: conditioning $\frac1Z\psi_{123}(x_1,x_2,x_3)\psi_{34}(x_3,x_4)$ on $x_3=a$: plug in $a$, absorb into $\tilde\psi_{12}(x_1,x_2)=\psi_{123}(x_1,x_2,a)$, $\tilde\phi_4(x_4)=\psi_{34}(a,x_4)$, $Z'=Z\,p_{x_3}(a)$ (sources/6.7810/rec01.pdf#p4).
 
+### From 6.7720 (lec16):
+
+Pairwise Gibbs distribution on a graph, $\mu(\sigma)=\frac1Z\prod_{uv\in E}B(\sigma(u),\sigma(v))$ with symmetric nonnegative $B\in\mathbb{R}^{q\times q}$ ("spin system"). Examples by choice of $B$: product measure ($B=\mathbf 1\mathbf 1^\top$), Ising ($B=\begin{pmatrix}e^\beta&1\\1&e^\beta\end{pmatrix}$, $\mu\propto\exp(\frac\beta2\sigma^\top A_G\sigma)$, cuts view $\exp(-2\beta|E(S,\bar S)|)$), Potts ($B=(e^\beta-1)I+\mathbf 1\mathbf 1^\top$, proper colourings at $\beta=-\infty$), hardcore ($B=\begin{pmatrix}0&1\\1&1\end{pmatrix}$, $\mu(I)\propto\lambda^{|I|}$, partition function = independence polynomial), monomer-dimer (hardcore on the line graph, matching polynomial). Operations: marginal $\mu_\Lambda$, **pinning** $\mu^\eta$ (condition on $\sigma_\Lambda=\eta$), **external field** $(\lambda\star\mu)(\sigma)\propto\mu(\sigma)\prod_v\lambda_{v,\sigma(v)}$ (pinning is the limit $\lambda_{v,c}\to\infty$). Fact 1.1: if $S$ separates $R$ from $T$ then $\mu^\eta=\mu^\eta_R\otimes\mu^\eta_T$ for every pinning $\eta$ of $S$ (global Markov). Fact 1.2 (informal): pairwise Gibbs measures are exactly the max-entropy (min KL to uniform) solutions under pairwise moment constraints (sources: sources/6.7720/lec16.pdf#p1, #p2, #p3). Used downstream in [[spatial-mixing-tree-recursion]].
+
 ## Facets
 
 - statement
@@ -56,6 +60,8 @@ Description size: $\sum_{C} |\mathcal{X}|^{|C|} \sim |G|\,|\mathcal{X}|^{\max_C 
 - parameter-count
 - gibbs-form
 - ising-model
+- pinning-and-external-field
+- spin-system-gallery
 
 ## Miss notes
 
