@@ -1,10 +1,10 @@
 ---
 id: time-reversal-diffusion
 title: Forward-backward (time-reversed) diffusions
-areas: [6.7810]
+areas: [6.7810, sciml]
 prereqs: [langevin-discretization, tweedie-denoising]
 confusable: [langevin-discretization, forward-backward-chains]
-shares_idea: [tweedie-denoising, langevin-discretization]
+shares_idea: [tweedie-denoising, langevin-discretization, flow-matching, diffusion-models-pde]
 sources: [sources/6.7810/lec23-diffusion-sampling.pdf#p3, sources/6.7810/lec23-diffusion-sampling.pdf#p4, sources/6.7810/lec23-diffusion-sampling.pdf#p5, sources/6.7810/lec23-diffusion-sampling.pdf#p6, sources/6.7810/lec23-diffusion-sampling.pdf#p7, sources/6.7810/lec23-diffusion-sampling.pdf#p8, sources/6.7810/lec23-diffusion-sampling.pdf#p9, sources/6.7810/lec23-diffusion-sampling.pdf#p10]
 ---
 
@@ -59,6 +59,12 @@ Read it as: no single noise level has to be both small (faithful) and large (lea
 
 Note (errata): the notes refer to "Lecture 17" for the discretized OU process and the Langevin SDE; that material is in the LD notes (lec21). In the appendix, (FB.1.2c) writes $q_t(y)$ inside a $\partial_s q_s$ equation; it should be $q_s(y)$.
 
+PDE applications: continuous-time VE/VP forms and deterministic counterparts, as used for PDE surrogates.
+
+- **VE and VP forward SDEs**: GenCFD uses $du_\tau=\sqrt{2\dot\sigma_\tau\sigma_\tau}\,dW_\tau$ (the $s_\tau=1$ case of its general forward SDE) with reverse drift $-2\dot\sigma_\tau\sigma_\tau\nabla\log p_\tau(u_\tau\mid\bar u)$, conditioned on the initial data and lead time, sampled by Euler-Maruyama with an exponential $\sigma$ schedule (from paper: arXiv:2409.18359 SI Eqs. 13, 15, 50-51; [[diffusion-models-pde]]). The AISE tutorial uses the VP SDE $dx=-\tfrac12\beta(t)x\,dt+\sqrt{\beta(t)}\,dw$ (tutorial 11 task 3; read by the U18 proposal, not re-checked here).
+- **Probability-flow ODE** (drop the Brownian term, keep the score drift): a deterministic transport with the same marginals; in PBDL's toy it gives smooth motions toward the modes, in SMDP the lowest reconstruction MSE but poor spectra (sources/sciml/pbdl-book/probmodels-sbisim.ipynb#cell50; sources/sciml/pbdl-book/probmodels-phys.md#score-matching-with-differentiable-physics; [[flow-matching]]).
+- **Physical dissipation as the forward process (SMDP)**: heat diffusion perturbs and destroys the state; reverse with an approximate inverse simulator plus a learned score correction, $x_m\approx x_{m+1}+\Delta t[\tilde{\mathcal P}^{-1}(x_{m+1})+s_\theta(x_{m+1},t_{m+1})]$ (sources/sciml/pbdl-book/probmodels-phys.md#score-matching-with-differentiable-physics; [[diffusion-posterior-guidance]]).
+
 ## Facets
 
 - statement
@@ -74,6 +80,9 @@ Note (errata): the notes refer to "Lecture 17" for the discretized OU process an
 - fokker-planck-marginal-matching
 - time-conditioned-network
 - error-sources
+- ve-vs-vp-schedules
+- probability-flow-ode
+- physical-time-as-diffusion-time
 
 ## Miss notes
 

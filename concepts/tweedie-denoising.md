@@ -1,10 +1,10 @@
 ---
 id: tweedie-denoising
 title: Tweedie's formula and denoising score matching
-areas: [6.7810]
+areas: [6.7810, sciml]
 prereqs: [langevin-discretization]
 confusable: [integration-by-parts-trick]
-shares_idea: [integration-by-parts-trick, time-reversal-diffusion, partition-function-free-surrogates]
+shares_idea: [integration-by-parts-trick, time-reversal-diffusion, partition-function-free-surrogates, diffusion-models-pde, flow-matching, diffusion-posterior-guidance]
 sources: [sources/6.7810/lec23-diffusion-sampling.pdf#p1, sources/6.7810/lec23-diffusion-sampling.pdf#p2, sources/6.7810/lec23-diffusion-sampling.pdf#p3, sources/6.7810/lec23-diffusion-sampling.pdf#p7]
 ---
 
@@ -51,6 +51,12 @@ Divide by $p_V(v)$: $v+\sigma^2\nabla\log p_V(v)=\int u\,\frac{q(v-u)p_U(u)}{p_V
 
 Note (errata): §FB.1.2 says the pairs $(V_i,U_i)$ come "from the noising model (FB.1.5b)"; it means the denoising model (FB.1.1a).
 
+PDE applications: the same denoiser appears as a score estimator for PDE solution fields and as the plug-in estimate of a clean state inside simulator guidance.
+
+- **GenCFD conditional denoiser (PDE)**: the score of the noised conditional law is $\nabla_u\log p_\tau(u_\tau\mid\bar u)\approx(D_\theta(u_\tau,\bar u,\sigma_\tau)-u_\tau)/\sigma_\tau^2$, the Tweedie relation with a denoiser $D_\theta$ conditioned on the initial data and the lead time; the denoiser objective is $\mathbb E\|D_\theta(u+\eta;\bar u,\sigma)-u\|^2$ (sources/sciml/aise-slides/AISE25Lect11.pdf#p10; from paper: arXiv:2409.18359 Main Eq. 2; [[diffusion-models-pde]]).
+- **Plug-in clean estimate for guidance**: $\hat x(x_t)=\mathbb E[x_0\mid x_t]=x_t+\sigma_t^2\nabla\log p_t(x_t)$ is evaluated through a simulator so that $\nabla_{x_t}\log p(y\mid x_t)\approx\nabla_{x_t}\log p(y\mid\hat x(x_t))$ (sources/sciml/pbdl-book/probmodels-phys.md#physics-guided-flow-matching; [[diffusion-posterior-guidance]]). Note (errata): PBDL prints this estimate as $(\mathbb E_q[x_0\mid x_t]-x_t)/t\sigma^2$, which is the score, not the estimate. The flow-matching analogue is $\hat x_1=x_t+(1-t)v_\theta(x_t,y,t)$ ([[flow-matching]]).
+- **Telling-apart, same fact with opposite verdicts**: "the $L^2$ minimiser is a conditional mean" gives the score in denoising (good), but makes a deterministic surrogate of a chaotic PDE regress to the ensemble mean (bad) (sources/sciml/aise-slides/AISE25Lect11.pdf#p5, #p12; [[diffusion-models-pde]]).
+
 ## Facets
 
 - statement
@@ -63,6 +69,9 @@ Note (errata): §FB.1.2 says the pairs $(V_i,U_i)$ come "from the noising model 
 - denoising-regression-objective
 - naive-sampler-sigma-tension
 - gaussian-shrinkage-example
+- pde-conditional-denoiser
+- plug-in-clean-estimate-for-guidance
+- mean-regression-vs-denoising-contrast
 
 ## Miss notes
 

@@ -1,10 +1,10 @@
 ---
 id: empirical-average-estimators
 title: Empirical-average estimators and their error analysis
-areas: [6.7810]
+areas: [6.7810, sciml]
 prereqs: []
 confusable: [moment-matching, change-of-measure]
-shares_idea: [moment-matching, change-of-measure, adjustment-backdoor, instrumental-variables, entropy-kl-mi]
+shares_idea: [moment-matching, change-of-measure, adjustment-backdoor, instrumental-variables, entropy-kl-mi, diffusion-models-pde]
 sources: [sources/6.7810/lec06-estimating-parameters.pdf#p2, sources/6.7810/lec06-estimating-parameters.pdf#p3, sources/6.7810/lec06-estimating-parameters.pdf#p4, sources/6.7810/lec06-estimating-parameters.pdf#p5, sources/6.7810/lec06-estimating-parameters.pdf#p8, sources/6.7810/lec17-sampling-monte-carlo.pdf#p2, sources/6.7810/lec17-sampling-monte-carlo.pdf#p3, sources/6.7810/lec17-sampling-monte-carlo.pdf#p4, sources/6.7810/lec05-causal-inference.pdf#p14, sources/6.7810/lec05-causal-inference.pdf#p15]
 ---
 
@@ -77,6 +77,10 @@ Note (errata): lec06 applies Bernstein with $M=B$. Strictly, $|z^k-\mathbb E z|\
 - Empirical entropies and MI from $\hat p_{u,v}$, used in the G-test and Chow–Liu (sources/6.7810/lec09-structure-learning.pdf#p4).
 - EM for a GMM: the M-step is weighted plug-in, $\pi_m=\frac1K\sum_k\gamma_{km}$ and $\mu_m=\sum_k\gamma_{km}x^k/\sum_k\gamma_{km}$ (sources/6.7810/lec11-latent-variables-em.pdf#p5, sources/6.7810/lec11-latent-variables-em.pdf#p6).
 
+PDE applications: ensemble statistics as ground truth for chaotic flows.
+
+- **Ensemble mean and standard deviation of perturbed runs** as the reference for chaotic PDE solutions: many simulations from perturbed initial data give empirical estimates of the mean and standard deviation of $\mathcal S(\bar u^*+\delta\bar u)$, to which a generative surrogate's sample statistics are compared (from paper: arXiv:2409.18359 SI Eqs. 58-59; sources/sciml/aise-slides/AISE25Lect11.pdf#p15-p16; [[diffusion-models-pde]]).
+
 ## Facets
 
 - statement
@@ -96,6 +100,7 @@ Note (errata): lec06 applies Bernstein with $M=B$. Strictly, $|z^k-\mathbb E z|\
 - self-normalised-ratio-estimate
 - randomized-ate-estimator
 - iv-covariance-ratio-plug-in
+- ensemble-statistics-pde-ground-truth
 
 ## Miss notes
 

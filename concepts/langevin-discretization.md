@@ -1,10 +1,10 @@
 ---
 id: langevin-discretization
 title: Langevin diffusion and its discretization (ULA, bias, MALA)
-areas: [6.7810]
+areas: [6.7810, sciml]
 prereqs: [markov-chain-basics, metropolis-hastings]
 confusable: [time-reversal-diffusion, metropolis-hastings]
-shares_idea: [time-reversal-diffusion, reversibility-detailed-balance]
+shares_idea: [time-reversal-diffusion, reversibility-detailed-balance, diffusion-posterior-guidance]
 sources: [sources/6.7810/lec21-langevin.pdf#p1, sources/6.7810/lec21-langevin.pdf#p2, sources/6.7810/lec21-langevin.pdf#p3, sources/6.7810/lec21-langevin.pdf#p4, sources/6.7810/lec21-langevin.pdf#p5, sources/6.7810/lec21-langevin.pdf#p9, sources/6.7810/lec21-langevin.pdf#p10, sources/6.7810/lec21-langevin.pdf#p11, sources/6.7810/lec21-langevin.pdf#p12, sources/6.7810/lec21-langevin.pdf#p13]
 ---
 
@@ -67,6 +67,11 @@ Note (errata): MALA step 2(b) says "otherwise, return to step (a)". Read as stan
 
 Note (errata): p1 writes $p^\star(x)\propto(-f(x))$, missing the $\exp$.
 
+PDE applications: Langevin updates as the sampler behind score-based generative surrogates.
+
+- **PBDL Langevin and annealed Langevin with a noise-conditional score network**: $x_{i+1}\leftarrow x_i+\epsilon\nabla_x\log p(x)+\sqrt{2\epsilon}\,z_i$ converges to samples of $p$ as $K\to\infty$, $\epsilon\to0$; a single noise level $\sigma$ either gives no usable score (too small) or blurs details (too large), so $\sigma$ is annealed downward with a score network conditioned on $\sigma$; trajectories of a regular grid of points are visualised (sources/sciml/pbdl-book/probmodels-score.ipynb#cell13, #cell19, #cell23).
+- **SMDP inference as a Langevin-type step**: the Euler-Maruyama update of $dx=[-\tilde{\mathcal P}^{-1}(x)+Cs_\theta(x,t)]dt+g(t)dW$ has an inverse-physics drift in place of a pure score drift (sources/sciml/pbdl-book/probmodels-phys.md#score-matching-with-differentiable-physics; [[diffusion-posterior-guidance]]).
+
 ## Facets
 
 - statement
@@ -83,6 +88,8 @@ Note (errata): p1 writes $p^\star(x)\propto(-f(x))$, missing the $\exp$.
 - normalizer-free
 - mala-asymmetric-proposal-ratio
 - mala-reject-means-stay
+- annealed-langevin-score-network
+- inverse-physics-drift-sampler
 
 ## Miss notes
 

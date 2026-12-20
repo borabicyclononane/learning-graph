@@ -1,10 +1,10 @@
 ---
 id: wasserstein-distance
 title: Wasserstein-2 distance as optimal coupling (LP, matching)
-areas: [6.7810]
+areas: [6.7810, sciml]
 prereqs: [coupling-method]
 confusable: [coupling-method]
-shares_idea: [coupling-method, synchronous-coupling-ula]
+shares_idea: [coupling-method, synchronous-coupling-ula, diffusion-models-pde]
 sources: [sources/6.7810/lec21-langevin.pdf#p6, sources/6.7810/lec21-langevin.pdf#p7, sources/6.7810/rec11.pdf#p1, sources/6.7810/rec11.pdf#p2, sources/6.7810/rec11.pdf#p3, sources/6.7810/rec11.pdf#p4, sources/6.7810/lec19-mcmc-mixing.pdf#p9]
 ---
 
@@ -51,6 +51,11 @@ Read it as: TV is optimal coupling with Hamming cost; $W_2$ is optimal coupling 
 - **Origin as Hamming→Euclidean swap** in the coupling form of TV (sources/6.7810/lec19-mcmc-mixing.pdf#p9, sources/6.7810/lec19-mcmc-mixing.pdf#p10).
 - Quiz coverage: none.
 
+PDE applications: $W_1$ (not $W_2$) as the metric for generated flow statistics.
+
+- **GenCFD's main metric**: the spatially integrated 1-Wasserstein distance between the generated and the reference conditional marginals at each point, reported alongside mean and standard-deviation errors (sources/sciml/aise-slides/AISE25Lect11.pdf#p19; from paper: arXiv:2409.18359 Fig. 2; the exact SI 6.9 metric formulas were not read). The SI bounds the denoiser error by $C\,L^*\,W_1(\mu^\Delta,\mu)$ for a Lipschitz-constrained network via Kantorovich duality (from paper: SI Prop. 7.12, Lemma 7.19, proofs only partly read; [[diffusion-models-pde]]).
+- **Optimal-transport view of flow matching**: for Gaussian endpoints the straight conditional path is the optimal transport map (sources/sciml/pbdl-book/probmodels-flowmatching.ipynb#cell0; [[flow-matching]]).
+
 ## Facets
 
 - statement
@@ -65,6 +70,7 @@ Read it as: TV is optimal coupling with Hamming cost; $W_2$ is optimal coupling 
 - matching-reduction
 - empirical-w2-sample-quality
 - tv-vs-w2-disjoint-support
+- w1-metric-for-pde-statistics
 
 ## Miss notes
 

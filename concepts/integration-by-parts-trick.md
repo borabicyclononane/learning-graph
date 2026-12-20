@@ -1,7 +1,7 @@
 ---
 id: integration-by-parts-trick
 title: Integration by parts: Stein identity and score matching
-areas: [6.7810]
+areas: [6.7810, sciml]
 prereqs: []
 confusable: [score-function-identities, tweedie-denoising]
 shares_idea: [tweedie-denoising, partition-function-free-surrogates, score-function-identities]
@@ -59,6 +59,10 @@ Note (errata): the proof of Prop LS.1 (LS.1.8) expands $\|s_p-s_q\|^2$ with $+2\
 
 Note (errata): the proof of Prop LS.2 says "$a\to+\infty$"; it is $a\to-\infty$. In §1.2.2* "$S_{\mathcal G}(p\|q)=0$ since each $g$ is $p$-Stein" should read $S_{\mathcal G}(p\|p)=0$.
 
+PDE applications: the score toy used to build intuition for PDE generative models.
+
+- **PBDL score-matching notebook**: a Gaussian-mixture toy with analytic scores, a learned score network compared with the reference score field, and the observation that the score avoids the normalising constant: only samples are needed, and denoising score matching (perturbing samples by Gaussian noise, Vincent 2011) supplies the targets (sources/sciml/pbdl-book/probmodels-score.ipynb#cell0, #cell5, #cell10; notebook, no official solution).
+
 ## Facets
 
 - statement
@@ -77,6 +81,7 @@ Note (errata): the proof of Prop LS.2 says "$a\to+\infty$"; it is $a\to-\infty$.
 - stein-discrepancy-as-score-inner-product
 - fisher-as-stein-discrepancy
 - gaussian-moment-recursion
+- score-toy-gaussian-mixture
 
 ## Miss notes
 
