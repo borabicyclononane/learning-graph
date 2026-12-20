@@ -68,3 +68,10 @@ Total ~260 h. Core path if time runs short: trimmed Phase 0, 18.303 + 18.335, AI
 ## Status
 
 - 2026-12-19: plan agreed; sources for 6.7720 and 6.7220 committed; ingest proposals drafted (see plans/ingest-pde/). Concepts written only after Aryan approves.
+
+## Level policy (Aryan, 2026-12-19)
+
+- A target is a minimum, not a ceiling. Good resting levels are 0, 2, 4, 5. If a diagnostic or session shows a concept at 1 or 3, push it up opportunistically when it's cheap (3 -> 4 especially): more level 4 strengthens everything connected to it. Letting something fall back is rare (Aryan's interests are broad).
+- "Concise" means fewer concepts held at level 4, not cut content. Level 2 resting on strong level-4/5 prereqs and taught as an extension of them acts like ~3.5.
+- 6.7720 trimmed lectures are kept as level-2 concepts (not just an index).
+- ETH AISE slides (all 14 lectures) are local in sources/sciml/aise-slides/.
