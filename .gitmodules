@@ -14,3 +14,12 @@
 	path = sources/18.335/github-spring19
 	url = https://github.com/mitmath/18335
 	branch = spring19
+[submodule "sources/sciml/pbdl-book"]
+	path = sources/sciml/pbdl-book
+	url = https://github.com/tum-pbs/pbdl-book
+[submodule "sources/nonlinear-solvers/kelley-notebooks"]
+	path = sources/nonlinear-solvers/kelley-notebooks
+	url = https://github.com/ctkelley/NotebookSIAMFANL
+[submodule "sources/nonlinear-solvers/SIAMFANLEquations"]
+	path = sources/nonlinear-solvers/SIAMFANLEquations
+	url = https://github.com/ctkelley/SIAMFANLEquations.jl
