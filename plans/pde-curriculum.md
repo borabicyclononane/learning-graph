@@ -67,6 +67,8 @@ Total ~260 h. Core path if time runs short: trimmed Phase 0, 18.303 + 18.335, AI
 
 ## Status
 
+- Working plan for studying: plans/winter-break-plan.md ("teach me the winter break material properly").
+
 - 2026-12-19: plan agreed; sources for 6.7720 and 6.7220 committed; ingest proposals drafted (see plans/ingest-pde/). Concepts written only after Aryan approves.
 
 ## Level policy (Aryan, 2026-12-19)

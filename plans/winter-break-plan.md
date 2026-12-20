@@ -1,0 +1,66 @@
+# Plan: winter break plan (the "winter break material")
+
+Scope id: `winter-break-plan`. When Aryan says "teach me the winter break material (properly)", this is the plan: full-learning mode over the PDE / numerics / SciML curriculum, winter 2026-27.
+
+The design lives in `plans/pde-curriculum.md`: the two streams, the hour and usefulness estimates, one home per topic, the level-5 targets, the cross-stream bridges, the level policy, and the target level of every concept (the "Target levels" list at the end). This file is the working plan: the order, the rules for running sessions, and the levels and progress as they change. Read both at the start of every session; update this one.
+
+## Rules for this scope
+
+- **Diagnostic first, always.** Every new unit (a lecture block, a course, a stream switch) starts with a 3-6 question diagnostic and no teaching, even if he says "teach me". He took 6.7720, 6.7220 and 18.S995 but does not remember the later parts well, so diagnose and don't assume. If he doesn't know a term, ask about the idea without the name.
+- **Targets are minimums.** Level 5 for the level-5 targets, level 4 for the core, level 2 floor for boundary material. Good resting levels are 0, 2, 4 and 5. A 1 or a 3 found along the way gets pushed up when it's cheap (3 -> 4 especially). Never half-cover: a concept is either taken to its tier or recorded as not reached.
+- **Level 2 is taught as an extension** of its level-4/5 prerequisites (each level-2 concept has a "Builds on:" line). Teach it from that base; don't teach it from scratch.
+- **Brand-new math goes slowly:** term by term, what each piece of an equation does and why. Intuition alone isn't enough. For half-known material, content first and then a quiz is fine.
+- **Two streams.** Each session stays in one region of the graph, and consecutive sessions alternate between the two active units. Spaced review from both streams runs alongside, and the cross-stream bridges (`shares_idea` edges) are the natural cold re-test questions.
+- **Errata are part of the material.** Many concepts record places where the course notes are wrong; when a question touches one, the concept file is right and the notes are not.
+- Provenance labels: "(taught directly)" and "(from paper)" content is less verified. "(optional depth)" is above the target and only for when it's useful.
+
+## Order
+
+Each phase runs two units in parallel (A = numerics stream, B = optimization -> solvers -> ML stream). Areas are the `lg.py` area ids; list a unit's concepts with `lg.py queue --area <area> --hops 0`.
+
+**Phase 0: review (start here).**
+- B1: `6.7720` (concentration, martingales, Markov chains / mixing / Poincare; trimmed lectures at level 2) alongside
+- B2: `6.7220` (whole course; GD hierarchy, Nesterov, Newton, self-concordance, duality / KKT, proximal / splitting are the heavy parts).
+- Then `18.S995` (NTK, spectral bias, GD stability, edge of stability, muP / mean field).
+
+**Phase 1.**
+- A: `18.303` (Laplacian spectra, eigenfunction expansions, Green's functions, FD / FEM basics, stability; waves / PML / dispersion at level 2).
+- B: `nonlinear-solvers`, local part: Newton convergence, globalization (line search, damping, continuation), Broyden, Anderson. Can start once 6.7220's Newton block is solid.
+
+**Phase 2.**
+- A: `18.335` (conditioning, LU / QR / least squares, Arnoldi / Lanczos, CG, GMRES, preconditioning, Chebyshev, stationary iterations, multigrid, FFT, adjoints first exposure).
+- B: `nonlinear-solvers`, Krylov part: inexact Newton, forcing terms, Newton-Krylov / JFNK, vector extrapolation. Starts only after 18.335's Krylov block (sync point).
+
+**Phase 3.**
+- A: `C6.4` (weak form, Lax-Milgram, Galerkin / Cea, error estimates, Aubin-Nitsche, Newton-Kantorovich, mixed / inf-sup; elasticity and Argyris skipped).
+- B: `sciml`, first half: PINNs and their error analysis, operator learning, FNO, DeepONet, neural-operator theory (AISE L1-L7).
+
+**Phase 4.**
+- A: `inverse-problems` (adjoint method, Hessian actions, Gauss-Newton, Bayesian inversion at level 2).
+- B: `sciml`, second half: transformers / graph operators, foundation models, diffusion / flow matching for PDEs, differentiable physics, solver-in-the-loop (AISE L8-L14 + PBDL).
+
+If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, AISE, adjoints. Spring: 18.336 for credit, which then works as review.
+
+## Session start
+
+1. Pull, read this file and `plans/pde-curriculum.md`, check due reviews (`lg.py due`).
+2. Pick up from "Where it stopped". If nothing has started, begin Phase 0 with the 6.7720 diagnostic.
+3. Mix due reviews from other units in as the quick questions.
+
+## Levels
+
+(Fill in after each diagnostic: `id: level (what's missing)`, e.g. `gmres: 3 (hint: Arnoldi relation)`.)
+
+## Misconceptions / habits seen
+
+## Come back to
+
+## Open items (not blocking)
+
+- Deuflhard constants in affine-invariant-newton and natural-monotonicity-damping are from memory ("taught directly"): h0 < 2, the 1 - lambda/4 test, the ">= 4 lambda" retry, the 2/(1+sqrt(1+2h)) step. Check when the Deuflhard PDF is in sources/nonlinear-solvers/.
+- inf-sup-babuska-brezzi: the 1D mixed-Poisson results and one slide erratum cite C6.4 slides that aren't local.
+- martingale-concentration keeps one high-probability SGD application line; drop it if Aryan says so.
+
+## Where it stopped
+
+Not started (graph complete and reviewed 2026-12-20). Next: Phase 0, 6.7720 diagnostic.
