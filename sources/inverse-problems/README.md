@@ -9,3 +9,5 @@ Ghattas & Stadler, Computational and Variational Methods for Inverse Problems (U
 - assignment1-5.pdf (no solutions): 1 deblurring and parameter choice; 2 unconstrained optimization; 3 FEniCS + calculus of variations; 4 gradient and Hessian action for frequency-domain inverse wave propagation; 5 inverse problem for Burgers viscosity
 - intro_to_FEniCS/ notebooks (data only)
 Missing: notes ch.2 and the adjoint / sensitivity notes; no assignment solutions.
+
+- ghattas-willcox-acta-2021.pdf: Ghattas & Willcox, "Learning physics-based models from data: perspectives from inverse problems and model reduction", Acta Numerica 30 (2021) 445-554, open access. Part 2: large-scale inverse problems (ill-posedness, adjoint gradients and Hessians, Newton-CG, Bayesian inversion, Laplace approximation); Part 3: model reduction (optional).
