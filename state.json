@@ -732,14 +732,25 @@
       "result": "fail",
       "seconds": 269.8,
       "ts": "2026-12-21T22:01:58.950452+00:00"
+    },
+    {
+      "concept": "chernoff-mgf-method",
+      "expected": 180.0,
+      "facet": "optimize-s",
+      "kind": "core",
+      "note": "Narrowing 3: found quadratic cost, proved cosh x <= e^{x^2} by coefficients unaided; slip at s=1/n (gain is c sqrt n, not cn), guessed s instead of optimizing",
+      "ratio": 10.96,
+      "result": "fail",
+      "seconds": 1973.2,
+      "ts": "2026-12-21T22:34:52.345571+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-21T22:01:59.100958+00:00",
+    "asked_at": "2026-12-21T22:34:52.498058+00:00",
     "concept": "chernoff-mgf-method",
-    "expected": 180.0,
+    "expected": 150.0,
     "kind": "core",
-    "label": "diag1 narrowing 3: does cost scale linearly in s",
+    "label": "diag1 close: fix s, optimize",
     "paused_at": null,
     "paused_seconds": 0.0
   },

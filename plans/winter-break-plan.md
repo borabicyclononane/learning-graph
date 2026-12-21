@@ -51,9 +51,12 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 (Fill in after each diagnostic: `id: level (what's missing)`, e.g. `gmres: 3 (hint: Arnoldi relation)`.)
 
+- chernoff-mgf-method: 3 (hints: free parameter s, cost quadratic in s for small s; unaided: tensorizing, exponential family, cosh x <= e^{x^2})
+
 ## Misconceptions / habits seen
 
 - 2026-12-21 (Q1): expected the centred per-edge MGF factor to be < 1; stopped before comparing it with the threshold e^t; used s = 1 only. Used P[X > t] = 1/2 P[X^2 > t^2] without stating symmetry.
+- 2026-12-21 (Q1): plugged in s = 1/n by guess and mis-evaluated s*n^{3/2}; didn't optimize or check the scaling.
 
 ## Come back to
 
