@@ -101,3 +101,4 @@ Note (errata): lec11 Cor 3.2 proof writes $\sup_{p'_{k+1}}$ where $\sup_{p'_k}$ 
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-21 (core, recognition): Empty bins: saw independence breaks, indicators negatively correlated, guessed the bound still holds; no proof route offered (no bounded differences / Doob)

@@ -754,14 +754,25 @@
       "result": "pass",
       "seconds": 174.4,
       "ts": "2026-12-21T22:37:46.929211+00:00"
+    },
+    {
+      "concept": "martingale-concentration",
+      "expected": 240.0,
+      "facet": "recognition",
+      "kind": "core",
+      "note": "Empty bins: saw independence breaks, indicators negatively correlated, guessed the bound still holds; no proof route offered (no bounded differences / Doob)",
+      "ratio": 0.52,
+      "result": "fail",
+      "seconds": 124.5,
+      "ts": "2026-12-21T22:39:51.579265+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-21T22:37:47.093256+00:00",
+    "asked_at": "2026-12-21T22:39:51.739463+00:00",
     "concept": "martingale-concentration",
     "expected": 240.0,
     "kind": "core",
-    "label": "diag2: empty bins, dependence",
+    "label": "diag2 narrowing: what is independent, how to use it",
     "paused_at": null,
     "paused_seconds": 0.0
   },
