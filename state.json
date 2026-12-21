@@ -699,9 +699,28 @@
       "result": "fail",
       "seconds": 520.2,
       "ts": "2026-12-18T13:25:31.459605+00:00"
+    },
+    {
+      "concept": "chernoff-mgf-method",
+      "expected": 240.0,
+      "facet": "optimize-s",
+      "kind": "core",
+      "note": "Rebuilt Chebyshev from Markov and tensorized via independence unaided; stuck at s=1 (no free parameter), expected per-edge MGF factor <1, dropped the e^t denominator",
+      "ratio": 5.06,
+      "result": "fail",
+      "seconds": 1214.2,
+      "ts": "2026-12-21T21:41:12.641101+00:00"
     }
   ],
-  "pending": null,
+  "pending": {
+    "asked_at": "2026-12-21T21:41:12.756656+00:00",
+    "concept": "chernoff-mgf-method",
+    "expected": 180.0,
+    "kind": "core",
+    "label": "diag1 narrowing: full bound at s=1",
+    "paused_at": null,
+    "paused_seconds": 0.0
+  },
   "prereq_checks": {},
   "relearn": [
     {

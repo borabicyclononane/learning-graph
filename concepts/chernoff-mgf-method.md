@@ -103,3 +103,4 @@ Note (errata): Thm 2.2 (p2) prints the threshold as $(1+\frac1{2\sqrt n})\frac{n
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-21 (core, optimize-s): Rebuilt Chebyshev from Markov and tensorized via independence unaided; stuck at s=1 (no free parameter), expected per-edge MGF factor <1, dropped the e^t denominator

@@ -53,6 +53,8 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 ## Misconceptions / habits seen
 
+- 2026-12-21 (Q1): expected the centred per-edge MGF factor to be < 1; stopped before comparing it with the threshold e^t; used s = 1 only. Used P[X > t] = 1/2 P[X^2 > t^2] without stating symmetry.
+
 ## Come back to
 
 ## Open items (not blocking)
@@ -63,4 +65,4 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 ## Where it stopped
 
-Not started (graph complete and reviewed 2026-12-20). Next: Phase 0, 6.7720 diagnostic.
+2026-12-21: Phase 0, 6.7720 diagnostic started. Q1 (max cut, Chebyshev vs Chernoff) in progress: see chernoff-mgf-method level below once settled.
