@@ -743,14 +743,25 @@
       "result": "fail",
       "seconds": 1973.2,
       "ts": "2026-12-21T22:34:52.345571+00:00"
+    },
+    {
+      "concept": "chernoff-mgf-method",
+      "expected": 150.0,
+      "facet": "optimize-s",
+      "kind": "core",
+      "note": "Closed max cut: s=1/sqrt n by scaling, c > ln2 + 1/16 (correct). Practice, not a check: same session as hints. Did not minimize over s; ask cold later for the tail's shape in t",
+      "ratio": 1.16,
+      "result": "pass",
+      "seconds": 174.4,
+      "ts": "2026-12-21T22:37:46.929211+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-21T22:34:52.498058+00:00",
-    "concept": "chernoff-mgf-method",
-    "expected": 150.0,
+    "asked_at": "2026-12-21T22:37:47.093256+00:00",
+    "concept": "martingale-concentration",
+    "expected": 240.0,
     "kind": "core",
-    "label": "diag1 close: fix s, optimize",
+    "label": "diag2: empty bins, dependence",
     "paused_at": null,
     "paused_seconds": 0.0
   },

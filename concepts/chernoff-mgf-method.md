@@ -107,3 +107,4 @@ Note (errata): Thm 2.2 (p2) prints the threshold as $(1+\frac1{2\sqrt n})\frac{n
 - 2026-12-21 (core, optimize-s): Narrowing 1: recovered denominator and exponent Bn^2/4 - Cn^1.5 correctly, saw numerator wins; did not find the free parameter s
 - 2026-12-21 (core, optimize-s): Narrowing 2: derived the exponential family e^{sx} via Cauchy unaided; omitted monotone g (s>0); claimed s scales cost and gain equally
 - 2026-12-21 (core, optimize-s): Narrowing 3: found quadratic cost, proved cosh x <= e^{x^2} by coefficients unaided; slip at s=1/n (gain is c sqrt n, not cn), guessed s instead of optimizing
+- 2026-12-21 (core, optimize-s): Closed max cut: s=1/sqrt n by scaling, c > ln2 + 1/16 (correct). Practice, not a check: same session as hints. Did not minimize over s; ask cold later for the tail's shape in t

@@ -60,6 +60,8 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 ## Come back to
 
+- chernoff-mgf-method, cold, later session: general tail P[X >= t] by minimizing over s, and what shape it has in t vs a fixed s; why centring kills the linear cost.
+
 ## Open items (not blocking)
 
 - Deuflhard constants in affine-invariant-newton and natural-monotonicity-damping are from memory ("taught directly"): h0 < 2, the 1 - lambda/4 test, the ">= 4 lambda" retry, the 2/(1+sqrt(1+2h)) step. Check when the Deuflhard PDF is in sources/nonlinear-solvers/.
@@ -68,4 +70,4 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 ## Where it stopped
 
-2026-12-21: Phase 0, 6.7720 diagnostic started. Q1 (max cut, Chebyshev vs Chernoff) in progress: see chernoff-mgf-method level below once settled.
+2026-12-21: Phase 0, 6.7720 diagnostic started. Q1 (max cut, Chernoff) done; Q2 (empty bins, bounded differences) asked. Remaining: optional stopping, mixing / spectral gap / Poincare, conductance.
