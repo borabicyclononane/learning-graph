@@ -721,14 +721,25 @@
       "result": "fail",
       "seconds": 976.3,
       "ts": "2026-12-21T21:57:29.039371+00:00"
+    },
+    {
+      "concept": "chernoff-mgf-method",
+      "expected": 240.0,
+      "facet": "optimize-s",
+      "kind": "core",
+      "note": "Narrowing 2: derived the exponential family e^{sx} via Cauchy unaided; omitted monotone g (s>0); claimed s scales cost and gain equally",
+      "ratio": 1.12,
+      "result": "fail",
+      "seconds": 269.8,
+      "ts": "2026-12-21T22:01:58.950452+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-21T21:57:29.179719+00:00",
+    "asked_at": "2026-12-21T22:01:59.100958+00:00",
     "concept": "chernoff-mgf-method",
-    "expected": 240.0,
+    "expected": 180.0,
     "kind": "core",
-    "label": "diag1 narrowing 2: which g allowed besides e^x",
+    "label": "diag1 narrowing 3: does cost scale linearly in s",
     "paused_at": null,
     "paused_seconds": 0.0
   },
