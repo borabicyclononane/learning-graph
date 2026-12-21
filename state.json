@@ -710,14 +710,25 @@
       "result": "fail",
       "seconds": 1214.2,
       "ts": "2026-12-21T21:41:12.641101+00:00"
+    },
+    {
+      "concept": "chernoff-mgf-method",
+      "expected": 180.0,
+      "facet": "optimize-s",
+      "kind": "core",
+      "note": "Narrowing 1: recovered denominator and exponent Bn^2/4 - Cn^1.5 correctly, saw numerator wins; did not find the free parameter s",
+      "ratio": 5.42,
+      "result": "fail",
+      "seconds": 976.3,
+      "ts": "2026-12-21T21:57:29.039371+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-21T21:41:12.756656+00:00",
+    "asked_at": "2026-12-21T21:57:29.179719+00:00",
     "concept": "chernoff-mgf-method",
-    "expected": 180.0,
+    "expected": 240.0,
     "kind": "core",
-    "label": "diag1 narrowing: full bound at s=1",
+    "label": "diag1 narrowing 2: which g allowed besides e^x",
     "paused_at": null,
     "paused_seconds": 0.0
   },
