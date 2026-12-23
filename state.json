@@ -886,14 +886,25 @@
       "result": "pass",
       "seconds": 677.1,
       "ts": "2026-12-23T22:16:49.123905+00:00"
+    },
+    {
+      "concept": "conductance-cheeger",
+      "expected": 300.0,
+      "facet": null,
+      "kind": "core",
+      "note": "Theta(m^2) right via lumping by symmetry to 4 states and a two-state approximation, unaided; no general lower-bound argument (flow across the cut / conductance not mentioned); bridge degree is m, not m-1",
+      "ratio": 4.18,
+      "result": "fail",
+      "seconds": 1253.2,
+      "ts": "2026-12-23T22:37:42.481625+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-23T22:16:49.250178+00:00",
+    "asked_at": "2026-12-23T22:37:42.584809+00:00",
     "concept": "conductance-cheeger",
-    "expected": 300.0,
+    "expected": 240.0,
     "kind": "core",
-    "label": "diag5: barbell, lower bound without eigenvectors",
+    "label": "diag5 narrowing: union bound on crossing from pi restricted to A",
     "paused_at": null,
     "paused_seconds": 0.0
   },

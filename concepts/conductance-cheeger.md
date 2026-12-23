@@ -81,3 +81,4 @@ Note (errata): lec20 p4 says "$\Phi(P)>0$ if and only if $P$ is irreversible"; i
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-23 (core): Theta(m^2) right via lumping by symmetry to 4 states and a two-state approximation, unaided; no general lower-bound argument (flow across the cut / conductance not mentioned); bridge degree is m, not m-1
