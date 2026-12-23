@@ -776,14 +776,25 @@
       "result": "fail",
       "seconds": 155532.8,
       "ts": "2026-12-23T17:52:04.584430+00:00"
+    },
+    {
+      "concept": "martingale-concentration",
+      "expected": 300.0,
+      "facet": "doob-martingale-construction",
+      "kind": "core",
+      "note": "Narrowing 2: M_0, M_n and mean-zero step right (stated unconditionally); no size bound or product step; asked why D_k not independent if M is Markov (conflated Markov with independent increments)",
+      "ratio": 16.32,
+      "result": "fail",
+      "seconds": 4897.4,
+      "ts": "2026-12-23T19:13:42.094964+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-23T17:52:04.692410+00:00",
+    "asked_at": "2026-12-23T19:13:42.196878+00:00",
     "concept": "martingale-concentration",
     "expected": 300.0,
     "kind": "core",
-    "label": "diag2 narrowing 2: reveal balls, running prediction",
+    "label": "diag2 narrowing 3: step size + peel last factor",
     "paused_at": null,
     "paused_seconds": 0.0
   },

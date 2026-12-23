@@ -58,6 +58,8 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 - 2026-12-21 (Q1): expected the centred per-edge MGF factor to be < 1; stopped before comparing it with the threshold e^t; used s = 1 only. Used P[X > t] = 1/2 P[X^2 > t^2] without stating symmetry.
 - 2026-12-21 (Q1): plugged in s = 1/n by guess and mis-evaluated s*n^{3/2}; didn't optimize or check the scaling.
 
+- 2026-12-23 (Q2): Markov vs independent increments mixed up (M_k is Markov here, D_k still dependent); defaults to computing the variance when an exponential tail is wanted.
+
 ## Come back to
 
 - chernoff-mgf-method, cold, later session: general tail P[X >= t] by minimizing over s, and what shape it has in t vs a fixed s; why centring kills the linear cost.
