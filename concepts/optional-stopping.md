@@ -102,3 +102,4 @@ Note (errata, lec10): p4 "when initialized at $\tau_k$" should read "initialized
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-23 (core): Right picture (rare huge loss balances sure +1), 100/101 right; justification 'stops at a finite time' also holds in the unbounded game, so it doesn't separate them; said exponential loss (it is ~sqrt k with prob ~1/sqrt k)

@@ -831,14 +831,25 @@
       "result": "fail",
       "seconds": 1269.8,
       "ts": "2026-12-23T19:54:03.470094+00:00"
+    },
+    {
+      "concept": "optional-stopping",
+      "expected": 150.0,
+      "facet": null,
+      "kind": "core",
+      "note": "Right picture (rare huge loss balances sure +1), 100/101 right; justification 'stops at a finite time' also holds in the unbounded game, so it doesn't separate them; said exponential loss (it is ~sqrt k with prob ~1/sqrt k)",
+      "ratio": 20.82,
+      "result": "fail",
+      "seconds": 3123.2,
+      "ts": "2026-12-23T20:46:06.853308+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-23T19:54:03.609019+00:00",
+    "asked_at": "2026-12-23T20:46:06.966888+00:00",
     "concept": "optional-stopping",
     "expected": 150.0,
     "kind": "core",
-    "label": "diag3: stop when ahead by 1",
+    "label": "diag3 pushback: what separates the two games",
     "paused_at": null,
     "paused_seconds": 0.0
   },
