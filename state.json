@@ -809,14 +809,25 @@
       "result": "pass",
       "seconds": 648.8,
       "ts": "2026-12-23T19:30:42.492555+00:00"
+    },
+    {
+      "concept": "martingale-concentration",
+      "expected": 150.0,
+      "facet": "optimize-s",
+      "kind": "core",
+      "note": "Close: inverted the vertex (s = n/4t instead of t/n), no sanity check in t; skipped the general statement",
+      "ratio": 0.87,
+      "result": "fail",
+      "seconds": 131.0,
+      "ts": "2026-12-23T19:32:53.567768+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-23T19:30:42.615420+00:00",
+    "asked_at": "2026-12-23T19:32:53.668659+00:00",
     "concept": "martingale-concentration",
     "expected": 150.0,
     "kind": "core",
-    "label": "diag2 close: optimize s, state general theorem",
+    "label": "diag2 close retry: vertex via sanity check + general theorem",
     "paused_at": null,
     "paused_seconds": 0.0
   },

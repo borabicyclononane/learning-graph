@@ -106,3 +106,4 @@ Note (errata): lec11 Cor 3.2 proof writes $\sup_{p'_{k+1}}$ where $\sup_{p'_k}$ 
 - 2026-12-23 (core, doob-martingale-construction): Narrowing 2: M_0, M_n and mean-zero step right (stated unconditionally); no size bound or product step; asked why D_k not independent if M is Markov (conflated Markov with independent increments)
 - 2026-12-23 (core, conditional-hoeffding-peeling): Narrowing 3: |D_k|<=1 by moving one ball with the rest fixed (coupling) unaided; saw only D_n is random given first n-1 balls; stuck on removing the conditioning (tower property)
 - 2026-12-23 (core, conditional-hoeffding-peeling): Uniform bound over pasts, tower and induction to e^{ns^2/2} done himself after the narrowing. Practice, not a check. Stopped at exp(ns^2/2 - st) without choosing s
+- 2026-12-23 (core, optimize-s): Close: inverted the vertex (s = n/4t instead of t/n), no sanity check in t; skipped the general statement

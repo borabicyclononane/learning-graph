@@ -60,7 +60,7 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 - 2026-12-21 (Q1): plugged in s = 1/n by guess and mis-evaluated s*n^{3/2}; didn't optimize or check the scaling.
 
 - 2026-12-23 (Q2): Markov vs independent increments mixed up (M_k is Markov here, D_k still dependent); defaults to computing the variance when an exponential tail is wanted.
-- 2026-12-23: stops at exp(cost - gain) without choosing s (Q1 and Q2).
+- 2026-12-23: stops at exp(cost - gain) without choosing s (Q1 and Q2); when minimizing, inverted the vertex and didn't sanity-check the result in t.
 
 ## Come back to
 
