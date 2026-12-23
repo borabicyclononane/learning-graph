@@ -99,3 +99,4 @@ Note (errata, 6.7720): lec20 Thm 1.5 writes $T_{mix}(\epsilon;\delta_x,P)$ with 
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-23 (core): Knew second eigenvalue controls the error and that 1 is the stationary one; no rate lambda_2^t, no value, no n^2. Tried l1 contraction via sign cancellation (correct but local; l1 not halved for TV)

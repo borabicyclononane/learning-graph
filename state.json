@@ -853,14 +853,25 @@
       "result": "pass",
       "seconds": 142.8,
       "ts": "2026-12-23T20:48:29.774161+00:00"
+    },
+    {
+      "concept": "spectral-contraction",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": "Knew second eigenvalue controls the error and that 1 is the stationary one; no rate lambda_2^t, no value, no n^2. Tried l1 contraction via sign cancellation (correct but local; l1 not halved for TV)",
+      "ratio": 14.17,
+      "result": "fail",
+      "seconds": 3401.1,
+      "ts": "2026-12-23T21:45:11.036998+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-23T20:48:29.887829+00:00",
+    "asked_at": "2026-12-23T21:45:11.147761+00:00",
     "concept": "spectral-contraction",
     "expected": 240.0,
     "kind": "core",
-    "label": "diag4: lazy walk on n-cycle, mixing via eigenvalues",
+    "label": "diag4 narrowing: shapes the averaging only rescales",
     "paused_at": null,
     "paused_seconds": 0.0
   },
