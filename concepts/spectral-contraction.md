@@ -100,3 +100,4 @@ Note (errata, 6.7720): lec20 Thm 1.5 writes $T_{mix}(\epsilon;\delta_x,P)$ with 
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
 - 2026-12-23 (core): Knew second eigenvalue controls the error and that 1 is the stationary one; no rate lambda_2^t, no value, no n^2. Tried l1 contraction via sign cancellation (correct but local; l1 not halved for TV)
+- 2026-12-23 (core): Narrowing 1: saw shapes ordered by number of antinodes (more = smaller eigenvalue), even count, rotation degeneracy, link to PDEs, all unaided; set up the 3-term relation with a on the wrong side; didn't recognise it as a linear recurrence; guessed 1-a = o(1/n)

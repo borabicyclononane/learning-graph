@@ -864,14 +864,25 @@
       "result": "fail",
       "seconds": 3401.1,
       "ts": "2026-12-23T21:45:11.036998+00:00"
+    },
+    {
+      "concept": "spectral-contraction",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": "Narrowing 1: saw shapes ordered by number of antinodes (more = smaller eigenvalue), even count, rotation degeneracy, link to PDEs, all unaided; set up the 3-term relation with a on the wrong side; didn't recognise it as a linear recurrence; guessed 1-a = o(1/n)",
+      "ratio": 5.09,
+      "result": "fail",
+      "seconds": 1220.8,
+      "ts": "2026-12-23T22:05:31.925080+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-23T21:45:11.147761+00:00",
+    "asked_at": "2026-12-23T22:05:32.020378+00:00",
     "concept": "spectral-contraction",
     "expected": 240.0,
     "kind": "core",
-    "label": "diag4 narrowing: shapes the averaging only rescales",
+    "label": "diag4 narrowing 2: solve p_{j+1} = 2a p_j - p_{j-1}, close the cycle",
     "paused_at": null,
     "paused_seconds": 0.0
   },
