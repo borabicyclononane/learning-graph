@@ -55,6 +55,8 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 - martingale-concentration: 2 (told: the reveal-one-at-a-time prediction M_k; his: |D_k| <= 1 by moving one ball, M_0/M_n, tower + induction after a nudge; told: general statement, he said increments must be independent of the past)
 - optional-stopping: 3 (hint: a.s. finite T is not enough; told: how to formalize via P(T > k); his: E M_T = 0 gives 100/101, boundedness)
 - spectral-contraction: 3 (hints: error evolves linearly by P so look for shapes it only rescales; write it as p_{j+1} = 2a p_j - p_{j-1}; his: second eigenvalue, antinode ordering, transfer matrix, a = cos(2 pi k/n), n^2)
+- conductance-cheeger: 2 (told: lower bound via P(X_s = v) <= pi(v)/pi(S) at every time + union bound over steps; his: m^2 by lumping to 4 states, pi_A = 2 pi, what needed showing)
+- not probed yet: markov-chain-basics, reversibility-detailed-balance, coupling-method (relearn queue), min-max-rayleigh, dirichlet-form-poincare, subgaussian-subexponential, union-bound-epsilon-net, lipschitz-concentration-isoperimetry, path-coupling-dobrushin, gibbs-sampling, metropolis-hastings, data-augmentation-chains, and the level-2 trimmed block
 
 ## Misconceptions / habits seen
 
@@ -63,9 +65,11 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 - 2026-12-23 (Q2): Markov vs independent increments mixed up (M_k is Markov here, D_k still dependent); defaults to computing the variance when an exponential tail is wanted.
 - 2026-12-23: stops at exp(cost - gain) without choosing s (Q1 and Q2); when minimizing, inverted the vertex and didn't sanity-check the result in t.
+- Diagnostic overall: rebuilds from scratch well (Chebyshev, one-ball swap bound, transfer matrix, lumping); needed the opening move given (reveal one at a time, shapes P rescales, flow across the cut); uses a statement without checking it applies (s scales both, E M_T = 0). Answer times include breaks, so don't read them as fluency.
 
 ## Come back to
 
+- conductance-cheeger, cold: slow-mixing proof for a new bottleneck; why the stationary start makes the bound hold at every time.
 - spectral-contraction, cold: eigenvectors of the n-cycle / path from scratch, and why laziness is needed (eigenvalue -1 for even n). Bridge to discrete-laplacian-spectrum.
 - martingale-concentration, cold, later session: what replaces independence in Azuma (conditional mean zero + uniform bound), where independence of the inputs is used, on a new function (e.g. LCS or chromatic number).
 - chernoff-mgf-method, cold, later session: general tail P[X >= t] by minimizing over s, and what shape it has in t vs a fixed s; why centring kills the linear cost.
@@ -78,4 +82,4 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 ## Where it stopped
 
-2026-12-21: Phase 0, 6.7720 diagnostic started. Q1 (max cut, Chernoff) done; Q2 (empty bins, bounded differences) done; Q3 (optional stopping) done; Q4 (lazy walk on the n-cycle) done; Q5 (two cliques joined by an edge, conductance / Poincare; last one) asked, then propose where to start teaching. Covers mixing / spectral gap / Poincare, conductance.
+2026-12-23: 6.7720 diagnostic finished (5 questions). Proposed next: teach dirichlet-form-poincare (level-5 target), starting with a cold check of reversibility / self-adjointness and the Rayleigh quotient, then conductance-cheeger. Concentration half (chernoff, martingale, optional stopping): cold re-tests in a later session. 6.7220 diagnostic is the alternating unit after that.

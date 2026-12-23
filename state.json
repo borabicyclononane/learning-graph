@@ -897,17 +897,20 @@
       "result": "fail",
       "seconds": 1253.2,
       "ts": "2026-12-23T22:37:42.481625+00:00"
+    },
+    {
+      "concept": "conductance-cheeger",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": "Knew pi_A = 2 pi on A and what had to be shown (P(X_s = bridge) <= pi(bridge)/pi(A)); told the step (apply P^s to pi_A <= pi/pi(A) entrywise), the union bound over time and the conductance statement",
+      "ratio": 3.27,
+      "result": "fail",
+      "seconds": 784.7,
+      "ts": "2026-12-23T22:50:47.257774+00:00"
     }
   ],
-  "pending": {
-    "asked_at": "2026-12-23T22:37:42.584809+00:00",
-    "concept": "conductance-cheeger",
-    "expected": 240.0,
-    "kind": "core",
-    "label": "diag5 narrowing: union bound on crossing from pi restricted to A",
-    "paused_at": null,
-    "paused_seconds": 0.0
-  },
+  "pending": null,
   "prereq_checks": {},
   "relearn": [
     {
