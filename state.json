@@ -820,14 +820,25 @@
       "result": "fail",
       "seconds": 131.0,
       "ts": "2026-12-23T19:32:53.567768+00:00"
+    },
+    {
+      "concept": "martingale-concentration",
+      "expected": 150.0,
+      "facet": "statement",
+      "kind": "core",
+      "note": "Close retry: s=t/n, exp(-t^2/2n), sqrt n typical all right; but said the differences must be INDEPENDENT of the past (needs only conditional mean zero + uniform bound). Told the general theorem",
+      "ratio": 8.47,
+      "result": "fail",
+      "seconds": 1269.8,
+      "ts": "2026-12-23T19:54:03.470094+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-23T19:32:53.668659+00:00",
-    "concept": "martingale-concentration",
+    "asked_at": "2026-12-23T19:54:03.609019+00:00",
+    "concept": "optional-stopping",
     "expected": 150.0,
     "kind": "core",
-    "label": "diag2 close retry: vertex via sanity check + general theorem",
+    "label": "diag3: stop when ahead by 1",
     "paused_at": null,
     "paused_seconds": 0.0
   },

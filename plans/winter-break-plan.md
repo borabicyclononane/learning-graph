@@ -52,7 +52,7 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 (Fill in after each diagnostic: `id: level (what's missing)`, e.g. `gmres: 3 (hint: Arnoldi relation)`.)
 
 - chernoff-mgf-method: 3 (hints: free parameter s, cost quadratic in s for small s; unaided: tensorizing, exponential family, cosh x <= e^{x^2})
-- martingale-concentration: 2 (told: the reveal-one-at-a-time prediction M_k; his: |D_k| <= 1 by moving one ball, M_0/M_n, tower + induction after a nudge)
+- martingale-concentration: 2 (told: the reveal-one-at-a-time prediction M_k; his: |D_k| <= 1 by moving one ball, M_0/M_n, tower + induction after a nudge; told: general statement, he said increments must be independent of the past)
 
 ## Misconceptions / habits seen
 
@@ -64,6 +64,7 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 ## Come back to
 
+- martingale-concentration, cold, later session: what replaces independence in Azuma (conditional mean zero + uniform bound), where independence of the inputs is used, on a new function (e.g. LCS or chromatic number).
 - chernoff-mgf-method, cold, later session: general tail P[X >= t] by minimizing over s, and what shape it has in t vs a fixed s; why centring kills the linear cost.
 
 ## Open items (not blocking)
@@ -74,4 +75,4 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 ## Where it stopped
 
-2026-12-21: Phase 0, 6.7720 diagnostic started. Q1 (max cut, Chernoff) done; Q2 (empty bins, bounded differences) nearly closed. Remaining: optional stopping, mixing / spectral gap / Poincare, conductance.
+2026-12-21: Phase 0, 6.7720 diagnostic started. Q1 (max cut, Chernoff) done; Q2 (empty bins, bounded differences) done; Q3 (optional stopping) asked. Remaining: mixing / spectral gap / Poincare, conductance.
