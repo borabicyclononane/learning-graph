@@ -52,6 +52,7 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 (Fill in after each diagnostic: `id: level (what's missing)`, e.g. `gmres: 3 (hint: Arnoldi relation)`.)
 
 - chernoff-mgf-method: 3 (hints: free parameter s, cost quadratic in s for small s; unaided: tensorizing, exponential family, cosh x <= e^{x^2})
+- martingale-concentration: 2 (told: the reveal-one-at-a-time prediction M_k; his: |D_k| <= 1 by moving one ball, M_0/M_n, tower + induction after a nudge)
 
 ## Misconceptions / habits seen
 
@@ -59,6 +60,7 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 - 2026-12-21 (Q1): plugged in s = 1/n by guess and mis-evaluated s*n^{3/2}; didn't optimize or check the scaling.
 
 - 2026-12-23 (Q2): Markov vs independent increments mixed up (M_k is Markov here, D_k still dependent); defaults to computing the variance when an exponential tail is wanted.
+- 2026-12-23: stops at exp(cost - gain) without choosing s (Q1 and Q2).
 
 ## Come back to
 
@@ -72,4 +74,4 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 ## Where it stopped
 
-2026-12-21: Phase 0, 6.7720 diagnostic started. Q1 (max cut, Chernoff) done; Q2 (empty bins, bounded differences) asked. Remaining: optional stopping, mixing / spectral gap / Poincare, conductance.
+2026-12-21: Phase 0, 6.7720 diagnostic started. Q1 (max cut, Chernoff) done; Q2 (empty bins, bounded differences) nearly closed. Remaining: optional stopping, mixing / spectral gap / Poincare, conductance.

@@ -798,14 +798,25 @@
       "result": "fail",
       "seconds": 371.4,
       "ts": "2026-12-23T19:19:53.609259+00:00"
+    },
+    {
+      "concept": "martingale-concentration",
+      "expected": 300.0,
+      "facet": "conditional-hoeffding-peeling",
+      "kind": "core",
+      "note": "Uniform bound over pasts, tower and induction to e^{ns^2/2} done himself after the narrowing. Practice, not a check. Stopped at exp(ns^2/2 - st) without choosing s",
+      "ratio": 2.16,
+      "result": "pass",
+      "seconds": 648.8,
+      "ts": "2026-12-23T19:30:42.492555+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-23T19:19:53.731251+00:00",
+    "asked_at": "2026-12-23T19:30:42.615420+00:00",
     "concept": "martingale-concentration",
-    "expected": 300.0,
+    "expected": 150.0,
     "kind": "core",
-    "label": "diag2 narrowing 4: tower, iterate, optimize s",
+    "label": "diag2 close: optimize s, state general theorem",
     "paused_at": null,
     "paused_seconds": 0.0
   },
