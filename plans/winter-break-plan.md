@@ -53,6 +53,7 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 - chernoff-mgf-method: 3 (hints: free parameter s, cost quadratic in s for small s; unaided: tensorizing, exponential family, cosh x <= e^{x^2})
 - martingale-concentration: 2 (told: the reveal-one-at-a-time prediction M_k; his: |D_k| <= 1 by moving one ball, M_0/M_n, tower + induction after a nudge; told: general statement, he said increments must be independent of the past)
+- optional-stopping: 3 (hint: a.s. finite T is not enough; told: how to formalize via P(T > k); his: E M_T = 0 gives 100/101, boundedness)
 
 ## Misconceptions / habits seen
 
@@ -75,4 +76,4 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 ## Where it stopped
 
-2026-12-21: Phase 0, 6.7720 diagnostic started. Q1 (max cut, Chernoff) done; Q2 (empty bins, bounded differences) done; Q3 (optional stopping) asked. Remaining: mixing / spectral gap / Poincare, conductance.
+2026-12-21: Phase 0, 6.7720 diagnostic started. Q1 (max cut, Chernoff) done; Q2 (empty bins, bounded differences) done; Q3 (optional stopping) done; Q4 (lazy walk on the n-cycle, eigenvalues and mixing) asked. Remaining after it: rest of mixing / spectral gap / Poincare, conductance.

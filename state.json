@@ -842,14 +842,25 @@
       "result": "fail",
       "seconds": 3123.2,
       "ts": "2026-12-23T20:46:06.853308+00:00"
+    },
+    {
+      "concept": "optional-stopping",
+      "expected": 150.0,
+      "facet": null,
+      "kind": "core",
+      "note": "After pushback: boundedness is what separates the games (his); told how to formalize (difference supported on T>k). Practice, not a check",
+      "ratio": 0.95,
+      "result": "pass",
+      "seconds": 142.8,
+      "ts": "2026-12-23T20:48:29.774161+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-23T20:46:06.966888+00:00",
-    "concept": "optional-stopping",
-    "expected": 150.0,
+    "asked_at": "2026-12-23T20:48:29.887829+00:00",
+    "concept": "spectral-contraction",
+    "expected": 240.0,
     "kind": "core",
-    "label": "diag3 pushback: what separates the two games",
+    "label": "diag4: lazy walk on n-cycle, mixing via eigenvalues",
     "paused_at": null,
     "paused_seconds": 0.0
   },
