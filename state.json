@@ -787,14 +787,25 @@
       "result": "fail",
       "seconds": 4897.4,
       "ts": "2026-12-23T19:13:42.094964+00:00"
+    },
+    {
+      "concept": "martingale-concentration",
+      "expected": 300.0,
+      "facet": "conditional-hoeffding-peeling",
+      "kind": "core",
+      "note": "Narrowing 3: |D_k|<=1 by moving one ball with the rest fixed (coupling) unaided; saw only D_n is random given first n-1 balls; stuck on removing the conditioning (tower property)",
+      "ratio": 1.24,
+      "result": "fail",
+      "seconds": 371.4,
+      "ts": "2026-12-23T19:19:53.609259+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-23T19:13:42.196878+00:00",
+    "asked_at": "2026-12-23T19:19:53.731251+00:00",
     "concept": "martingale-concentration",
     "expected": 300.0,
     "kind": "core",
-    "label": "diag2 narrowing 3: step size + peel last factor",
+    "label": "diag2 narrowing 4: tower, iterate, optimize s",
     "paused_at": null,
     "paused_seconds": 0.0
   },
