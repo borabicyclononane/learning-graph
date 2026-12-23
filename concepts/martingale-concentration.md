@@ -102,3 +102,4 @@ Note (errata): lec11 Cor 3.2 proof writes $\sup_{p'_{k+1}}$ where $\sup_{p'_k}$ 
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
 - 2026-12-21 (core, recognition): Empty bins: saw independence breaks, indicators negatively correlated, guessed the bound still holds; no proof route offered (no bounded differences / Doob)
+- 2026-12-23 (core, doob-martingale-construction): Narrowing 1: identified ball placements as the independent inputs; wrote Z as the count of NONempty bins (complement slip); fell back to Var(Z). Elapsed time includes a 2-day break, ignore
