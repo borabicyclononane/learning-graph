@@ -875,14 +875,25 @@
       "result": "fail",
       "seconds": 1220.8,
       "ts": "2026-12-23T22:05:31.925080+00:00"
+    },
+    {
+      "concept": "spectral-contraction",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": "Transfer matrix, |eigenvalues| = 1, closing condition gives a = cos(2 pi k/n), gap ~ 1/n^2, Theta(n^2) steps: all his once the recurrence was written down. Practice, not a check",
+      "ratio": 2.82,
+      "result": "pass",
+      "seconds": 677.1,
+      "ts": "2026-12-23T22:16:49.123905+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-23T22:05:32.020378+00:00",
-    "concept": "spectral-contraction",
-    "expected": 240.0,
+    "asked_at": "2026-12-23T22:16:49.250178+00:00",
+    "concept": "conductance-cheeger",
+    "expected": 300.0,
     "kind": "core",
-    "label": "diag4 narrowing 2: solve p_{j+1} = 2a p_j - p_{j-1}, close the cycle",
+    "label": "diag5: barbell, lower bound without eigenvectors",
     "paused_at": null,
     "paused_seconds": 0.0
   },
