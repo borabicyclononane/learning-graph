@@ -88,3 +88,4 @@ Note (6.7720): lec17 p4 writes $\mu_G(u)P_G(u\to v)=A_G(u,v)$, dropping the fact
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
 - 2026-12-24 (core): Saw the eigenvectors as cosine modes (right), no weighted inner product / stationary distribution, no detailed balance
 - 2026-12-24 (core): Found weights (1,2,1) and recognised the stationary distribution at once. Practice, not a check
+- 2026-12-24 (core): Derived detailed balance from self-adjointness by relabelling, and orthogonality of eigenvectors, both unaided; name not recalled ('regularity'); asked for a hint on why SRW on any graph satisfies it
