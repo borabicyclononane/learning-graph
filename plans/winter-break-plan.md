@@ -83,3 +83,5 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 ## Where it stopped
 
 2026-12-23: 6.7720 diagnostic finished (5 questions). Proposed next: teach dirichlet-form-poincare (level-5 target), starting with a cold check of reversibility / self-adjointness and the Rayleigh quotient, then conductance-cheeger. Concentration half (chernoff, martingale, optional stopping): cold re-tests in a later session. 6.7220 diagnostic is the alternating unit after that.
+
+2026-12-24: Poincare block started. Diagnostic Q1 (reversibility / self-adjointness on the 3-vertex path) asked; next Rayleigh quotient, then derive the energy form.

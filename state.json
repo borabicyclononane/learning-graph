@@ -910,7 +910,15 @@
       "ts": "2026-12-23T22:50:47.257774+00:00"
     }
   ],
-  "pending": null,
+  "pending": {
+    "asked_at": "2026-12-24T20:33:21.741447+00:00",
+    "concept": "reversibility-detailed-balance",
+    "expected": 240.0,
+    "kind": "core",
+    "label": "poincare diag1: path of 3, eigenvectors orthogonal in which sense",
+    "paused_at": null,
+    "paused_seconds": 0.0
+  },
   "prereq_checks": {},
   "relearn": [
     {
