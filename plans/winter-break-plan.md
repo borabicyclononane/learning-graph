@@ -56,7 +56,8 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 - optional-stopping: 3 (hint: a.s. finite T is not enough; told: how to formalize via P(T > k); his: E M_T = 0 gives 100/101, boundedness)
 - spectral-contraction: 3 (hints: error evolves linearly by P so look for shapes it only rescales; write it as p_{j+1} = 2a p_j - p_{j-1}; his: second eigenvalue, antinode ordering, transfer matrix, a = cos(2 pi k/n), n^2)
 - conductance-cheeger: 2 (told: lower bound via P(X_s = v) <= pi(v)/pi(S) at every time + union bound over steps; his: m^2 by lumping to 4 states, pi_A = 2 pi, what needed showing)
-- not probed yet: markov-chain-basics, reversibility-detailed-balance, coupling-method (relearn queue), min-max-rayleigh, dirichlet-form-poincare, subgaussian-subexponential, union-bound-epsilon-net, lipschitz-concentration-isoperimetry, path-coupling-dobrushin, gibbs-sampling, metropolis-hastings, data-augmentation-chains, and the level-2 trimmed block
+- reversibility-detailed-balance: 3 (hints: weights in the inner product, pi ~ degree; his: detailed balance from self-adjointness, orthogonality, cycle-product criterion; recall: the name)
+- not probed yet: markov-chain-basics, coupling-method (relearn queue), min-max-rayleigh, dirichlet-form-poincare, subgaussian-subexponential, union-bound-epsilon-net, lipschitz-concentration-isoperimetry, path-coupling-dobrushin, gibbs-sampling, metropolis-hastings, data-augmentation-chains, and the level-2 trimmed block
 
 ## Misconceptions / habits seen
 
@@ -84,4 +85,4 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 2026-12-23: 6.7720 diagnostic finished (5 questions). Proposed next: teach dirichlet-form-poincare (level-5 target), starting with a cold check of reversibility / self-adjointness and the Rayleigh quotient, then conductance-cheeger. Concentration half (chernoff, martingale, optional stopping): cold re-tests in a later session. 6.7220 diagnostic is the alternating unit after that.
 
-2026-12-24: Poincare block started. Diagnostic Q1 (reversibility / self-adjointness on the 3-vertex path) asked; next Rayleigh quotient, then derive the energy form.
+2026-12-24: Poincare block started. Diagnostic Q1 (reversibility / self-adjointness on the 3-vertex path) done; Q2 (Rayleigh quotient) asked, then derive the energy form.

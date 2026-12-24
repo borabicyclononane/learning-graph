@@ -941,14 +941,25 @@
       "result": "pass",
       "seconds": 1155.4,
       "ts": "2026-12-24T21:07:17.834264+00:00"
+    },
+    {
+      "concept": "reversibility-detailed-balance",
+      "expected": 120.0,
+      "facet": null,
+      "kind": "core",
+      "note": "pi ~ deg gives constant flow per edge; stated Kolmogorov's cycle-product criterion on his own but only for SRW, did not apply it to the biased cycle (did not say uniform / not reversible)",
+      "ratio": 3.34,
+      "result": "pass",
+      "seconds": 401.1,
+      "ts": "2026-12-24T21:13:59.136765+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-24T21:07:18.017521+00:00",
-    "concept": "reversibility-detailed-balance",
-    "expected": 120.0,
+    "asked_at": "2026-12-24T21:13:59.287929+00:00",
+    "concept": "min-max-rayleigh",
+    "expected": 150.0,
     "kind": "core",
-    "label": "poincare diag1c: SRW pi from degrees; biased cycle",
+    "label": "poincare diag2: minimize <f,(I-P)f>/<f,f> over mean-zero f",
     "paused_at": null,
     "paused_seconds": 0.0
   },
