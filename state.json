@@ -908,14 +908,25 @@
       "result": "fail",
       "seconds": 784.7,
       "ts": "2026-12-23T22:50:47.257774+00:00"
+    },
+    {
+      "concept": "reversibility-detailed-balance",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": "Saw the eigenvectors as cosine modes (right), no weighted inner product / stationary distribution, no detailed balance",
+      "ratio": 0.64,
+      "result": "fail",
+      "seconds": 152.5,
+      "ts": "2026-12-24T20:35:54.234826+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-24T20:33:21.741447+00:00",
+    "asked_at": "2026-12-24T20:35:54.388698+00:00",
     "concept": "reversibility-detailed-balance",
-    "expected": 240.0,
+    "expected": 150.0,
     "kind": "core",
-    "label": "poincare diag1: path of 3, eigenvectors orthogonal in which sense",
+    "label": "poincare diag1 narrowing: find the weights",
     "paused_at": null,
     "paused_seconds": 0.0
   },

@@ -86,3 +86,4 @@ Note (6.7720): lec17 p4 writes $\mu_G(u)P_G(u\to v)=A_G(u,v)$, dropping the fact
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-24 (core): Saw the eigenvectors as cosine modes (right), no weighted inner product / stationary distribution, no detailed balance
