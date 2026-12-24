@@ -974,14 +974,25 @@
       "result": "pass",
       "seconds": 1686.4,
       "ts": "2026-12-24T22:06:09.844971+00:00"
+    },
+    {
+      "concept": "conductance-cheeger",
+      "expected": 240.0,
+      "facet": "derivation",
+      "kind": "core",
+      "note": "Indicator test function gives gap upper bound, 1/m^2 on the barbell, and indicators do not certify fast mixing: all his. Used Phi for the un-normalised flow Q(S,S^c), so an extra 1/pi(S)",
+      "ratio": 5.44,
+      "result": "pass",
+      "seconds": 1305.2,
+      "ts": "2026-12-24T22:27:55.141540+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-24T22:06:09.952544+00:00",
+    "asked_at": "2026-12-24T22:27:55.247552+00:00",
     "concept": "conductance-cheeger",
     "expected": 240.0,
     "kind": "core",
-    "label": "test function 1_S: gap <= 2 Phi(S)",
+    "label": "cycle: best cut gives 2/n, true gap pi^2/n^2, find better f",
     "paused_at": null,
     "paused_seconds": 0.0
   },

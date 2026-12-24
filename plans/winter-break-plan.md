@@ -69,6 +69,7 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 - 2026-12-23 (Q2): Markov vs independent increments mixed up (M_k is Markov here, D_k still dependent); defaults to computing the variance when an exponential tail is wanted.
 - 2026-12-23: stops at exp(cost - gain) without choosing s (Q1 and Q2); when minimizing, inverted the vertex and didn't sanity-check the result in t.
 - Diagnostic overall: rebuilds from scratch well (Chebyshev, one-ball swap bound, transfer matrix, lumping); needed the opening move given (reveal one at a time, shapes P rescales, flow across the cut); uses a statement without checking it applies (s scales both, E M_T = 0). Answer times include breaks, so don't read them as fluency.
+- 2026-12-24: drops normalisations (conductance vs flow across the cut, minus signs in the energy); the structure is right each time.
 
 ## Come back to
 
@@ -87,4 +88,4 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 2026-12-23: 6.7720 diagnostic finished (5 questions). Proposed next: teach dirichlet-form-poincare (level-5 target), starting with a cold check of reversibility / self-adjointness and the Rayleigh quotient, then conductance-cheeger. Concentration half (chernoff, martingale, optional stopping): cold re-tests in a later session. 6.7220 diagnostic is the alternating unit after that.
 
-2026-12-24: Poincare block started. Diagnostic Q1 (reversibility / self-adjointness on the 3-vertex path) done; Q2 (Rayleigh quotient) done; energy form derived; indicator test function (gap <= 2 Phi) asked. Next: variance in pair form, Poincare inequality for all f (fast mixing), chi^2 decay.
+2026-12-24: Poincare block started. Diagnostic Q1 (reversibility / self-adjointness on the 3-vertex path) done; Q2 (Rayleigh quotient) done; energy form derived; indicator test function (gap <= 2 Phi) done; cycle example (cuts vs smooth f, Cheeger's square) asked. Next: variance in pair form, Poincare inequality for all f (fast mixing), chi^2 decay.
