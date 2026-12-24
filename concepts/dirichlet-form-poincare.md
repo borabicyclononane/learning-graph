@@ -95,3 +95,4 @@ Note (errata): lec21 p1 states $\mathrm{Var}_\mu(f)\le L/\gamma$ for transition-
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-24 (core, derivation): Derived the pair form unaided (sign and pi(x)^2 typos in the middle line), read it correctly as small change over likely transitions, chose the +-1 test function for the barbell himself

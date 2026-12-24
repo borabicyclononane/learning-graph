@@ -58,7 +58,8 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 - conductance-cheeger: 2 (told: lower bound via P(X_s = v) <= pi(v)/pi(S) at every time + union bound over steps; his: m^2 by lumping to 4 states, pi_A = 2 pi, what needed showing)
 - reversibility-detailed-balance: 3 (hints: weights in the inner product, pi ~ degree; his: detailed balance from self-adjointness, orthogonality, cycle-product criterion; recall: the name)
 - min-max-rayleigh: 3 (unaided, awaiting pushback: why the max is at an eigenvector)
-- not probed yet: markov-chain-basics, coupling-method (relearn queue), dirichlet-form-poincare, subgaussian-subexponential, union-bound-epsilon-net, lipschitz-concentration-isoperimetry, path-coupling-dobrushin, gibbs-sampling, metropolis-hastings, data-augmentation-chains, and the level-2 trimmed block
+- dirichlet-form-poincare: 3 (unaided so far: energy pair form, +-1 test function; still to do: variance pair form, Poincare as a statement for all f, chi^2 contraction, pushback)
+- not probed yet: markov-chain-basics, coupling-method (relearn queue), subgaussian-subexponential, union-bound-epsilon-net, lipschitz-concentration-isoperimetry, path-coupling-dobrushin, gibbs-sampling, metropolis-hastings, data-augmentation-chains, and the level-2 trimmed block
 
 ## Misconceptions / habits seen
 
@@ -86,4 +87,4 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 2026-12-23: 6.7720 diagnostic finished (5 questions). Proposed next: teach dirichlet-form-poincare (level-5 target), starting with a cold check of reversibility / self-adjointness and the Rayleigh quotient, then conductance-cheeger. Concentration half (chernoff, martingale, optional stopping): cold re-tests in a later session. 6.7220 diagnostic is the alternating unit after that.
 
-2026-12-24: Poincare block started. Diagnostic Q1 (reversibility / self-adjointness on the 3-vertex path) done; Q2 (Rayleigh quotient) done; pretest on the energy form (sum of squared differences) asked.
+2026-12-24: Poincare block started. Diagnostic Q1 (reversibility / self-adjointness on the 3-vertex path) done; Q2 (Rayleigh quotient) done; energy form derived; indicator test function (gap <= 2 Phi) asked. Next: variance in pair form, Poincare inequality for all f (fast mixing), chi^2 decay.

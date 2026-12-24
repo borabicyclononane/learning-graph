@@ -963,14 +963,25 @@
       "result": "pass",
       "seconds": 1444.0,
       "ts": "2026-12-24T21:38:03.316320+00:00"
+    },
+    {
+      "concept": "dirichlet-form-poincare",
+      "expected": 240.0,
+      "facet": "derivation",
+      "kind": "core",
+      "note": "Derived the pair form unaided (sign and pi(x)^2 typos in the middle line), read it correctly as small change over likely transitions, chose the +-1 test function for the barbell himself",
+      "ratio": 7.03,
+      "result": "pass",
+      "seconds": 1686.4,
+      "ts": "2026-12-24T22:06:09.844971+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-24T21:38:03.485283+00:00",
-    "concept": "dirichlet-form-poincare",
+    "asked_at": "2026-12-24T22:06:09.952544+00:00",
+    "concept": "conductance-cheeger",
     "expected": 240.0,
     "kind": "core",
-    "label": "poincare pretest: write <f,(I-P)f> as sum of squared differences",
+    "label": "test function 1_S: gap <= 2 Phi(S)",
     "paused_at": null,
     "paused_seconds": 0.0
   },
