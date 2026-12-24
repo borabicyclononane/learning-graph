@@ -919,14 +919,25 @@
       "result": "fail",
       "seconds": 152.5,
       "ts": "2026-12-24T20:35:54.234826+00:00"
+    },
+    {
+      "concept": "reversibility-detailed-balance",
+      "expected": 150.0,
+      "facet": null,
+      "kind": "core",
+      "note": "Found weights (1,2,1) and recognised the stationary distribution at once. Practice, not a check",
+      "ratio": 4.85,
+      "result": "pass",
+      "seconds": 727.9,
+      "ts": "2026-12-24T20:48:02.278885+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-24T20:35:54.388698+00:00",
+    "asked_at": "2026-12-24T20:48:02.469105+00:00",
     "concept": "reversibility-detailed-balance",
-    "expected": 150.0,
+    "expected": 180.0,
     "kind": "core",
-    "label": "poincare diag1 narrowing: find the weights",
+    "label": "poincare diag1b: derive detailed balance from self-adjointness",
     "paused_at": null,
     "paused_seconds": 0.0
   },
