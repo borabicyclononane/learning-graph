@@ -73,6 +73,7 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 ## Come back to
 
+- Recall bundle, start of next session (cheat sheet with errors): reversible vs symmetric P; Phi(S) conditional on being in S vs flow; test functions bound the gap from above; energy and variance ignore constants; Cheeger's two sides.
 - conductance-cheeger, cold: slow-mixing proof for a new bottleneck; why the stationary start makes the bound hold at every time.
 - spectral-contraction, cold: eigenvectors of the n-cycle / path from scratch, and why laziness is needed (eigenvalue -1 for even n). Bridge to discrete-laplacian-spectrum.
 - martingale-concentration, cold, later session: what replaces independence in Azuma (conditional mean zero + uniform bound), where independence of the inputs is used, on a new function (e.g. LCS or chromatic number).
@@ -88,4 +89,4 @@ If time runs short, the core path is Phase 0 trimmed, 18.303 + 18.335, Kelley, A
 
 2026-12-23: 6.7720 diagnostic finished (5 questions). Proposed next: teach dirichlet-form-poincare (level-5 target), starting with a cold check of reversibility / self-adjointness and the Rayleigh quotient, then conductance-cheeger. Concentration half (chernoff, martingale, optional stopping): cold re-tests in a later session. 6.7220 diagnostic is the alternating unit after that.
 
-2026-12-24: Poincare block started. Diagnostic Q1 (reversibility / self-adjointness on the 3-vertex path) done; Q2 (Rayleigh quotient) done; energy form derived; indicator test function (gap <= 2 Phi) done; cycle example (cuts vs smooth f, Cheeger's square) asked. Next: variance in pair form, Poincare inequality for all f (fast mixing), chi^2 decay.
+2026-12-24: Poincare block started. Diagnostic Q1 (reversibility / self-adjointness on the 3-vertex path) done; Q2 (Rayleigh quotient) done; energy form derived; indicator test function (gap <= 2 Phi) done; cycle example (cuts vs smooth f, Cheeger's square) done; density h_t = p_t/pi and variance decay (fast mixing) asked. Next: a Poincare inequality proved for all f (variance pair form / paths), then pushback.

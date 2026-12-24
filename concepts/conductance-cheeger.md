@@ -84,3 +84,4 @@ Note (errata): lec20 p4 says "$\Phi(P)>0$ if and only if $P$ is irreversible"; i
 - 2026-12-23 (core): Theta(m^2) right via lumping by symmetry to 4 states and a two-state approximation, unaided; no general lower-bound argument (flow across the cut / conductance not mentioned); bridge degree is m, not m-1
 - 2026-12-23 (core): Knew pi_A = 2 pi on A and what had to be shown (P(X_s = bridge) <= pi(bridge)/pi(A)); told the step (apply P^s to pi_A <= pi/pi(A) entrywise), the union bound over time and the conductance statement
 - 2026-12-24 (core, derivation): Indicator test function gives gap upper bound, 1/m^2 on the barbell, and indicators do not certify fast mixing: all his. Used Phi for the un-normalised flow Q(S,S^c), so an extra 1/pi(S)
+- 2026-12-24 (core): Cycle: half arc, Phi = 1/n, cosine spreads the change so n edges x (1/n)^2, no single limiting edge: all his. Told Cheeger's inequality as the general statement (lower half not proved)

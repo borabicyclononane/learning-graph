@@ -985,14 +985,25 @@
       "result": "pass",
       "seconds": 1305.2,
       "ts": "2026-12-24T22:27:55.141540+00:00"
+    },
+    {
+      "concept": "conductance-cheeger",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": "Cycle: half arc, Phi = 1/n, cosine spreads the change so n edges x (1/n)^2, no single limiting edge: all his. Told Cheeger's inequality as the general statement (lower half not proved)",
+      "ratio": 4.61,
+      "result": "pass",
+      "seconds": 1105.9,
+      "ts": "2026-12-24T22:46:21.117185+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-24T22:27:55.247552+00:00",
-    "concept": "conductance-cheeger",
-    "expected": 240.0,
+    "asked_at": "2026-12-24T22:46:21.228834+00:00",
+    "concept": "dirichlet-form-poincare",
+    "expected": 300.0,
     "kind": "core",
-    "label": "cycle: best cut gives 2/n, true gap pi^2/n^2, find better f",
+    "label": "h_t = p_t/pi evolves by P; variance decay; mixing time",
     "paused_at": null,
     "paused_seconds": 0.0
   },
