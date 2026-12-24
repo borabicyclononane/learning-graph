@@ -100,3 +100,4 @@ Note (errata): sources/18.303/minmax.pdf#p1 writes "$\lambda_{min}\le R\{u\}\le\
 ## Miss notes
 
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
+- 2026-12-24 (core): Unaided: min R = 1 - lambda_2, constants excluded by mean zero, any test f upper-bounds the gap. Asserted 'max at an eigenvector' without the expansion; not yet challenged

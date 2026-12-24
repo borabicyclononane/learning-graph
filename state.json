@@ -952,14 +952,25 @@
       "result": "pass",
       "seconds": 401.1,
       "ts": "2026-12-24T21:13:59.136765+00:00"
+    },
+    {
+      "concept": "min-max-rayleigh",
+      "expected": 150.0,
+      "facet": null,
+      "kind": "core",
+      "note": "Unaided: min R = 1 - lambda_2, constants excluded by mean zero, any test f upper-bounds the gap. Asserted 'max at an eigenvector' without the expansion; not yet challenged",
+      "ratio": 9.63,
+      "result": "pass",
+      "seconds": 1444.0,
+      "ts": "2026-12-24T21:38:03.316320+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-24T21:13:59.287929+00:00",
-    "concept": "min-max-rayleigh",
-    "expected": 150.0,
+    "asked_at": "2026-12-24T21:38:03.485283+00:00",
+    "concept": "dirichlet-form-poincare",
+    "expected": 240.0,
     "kind": "core",
-    "label": "poincare diag2: minimize <f,(I-P)f>/<f,f> over mean-zero f",
+    "label": "poincare pretest: write <f,(I-P)f> as sum of squared differences",
     "paused_at": null,
     "paused_seconds": 0.0
   },
