@@ -1007,14 +1007,25 @@
       "result": "fail",
       "seconds": 86989.2,
       "ts": "2026-12-25T22:56:10.434901+00:00"
+    },
+    {
+      "concept": "dirichlet-form-poincare",
+      "expected": 240.0,
+      "facet": null,
+      "kind": "core",
+      "note": "Eigenbasis split right; per-step factor stated as 1 - lambda_2 (not lambda_2^2 on the variance); Var(h_0) computed for the indicator, not indicator/pi, so got pi(1-pi) instead of 1/pi - 1; read gamma as the decrement factor",
+      "ratio": 5.28,
+      "result": "fail",
+      "seconds": 1268.3,
+      "ts": "2026-12-25T23:17:18.828181+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-25T22:56:10.555322+00:00",
+    "asked_at": "2026-12-25T23:17:18.934657+00:00",
     "concept": "dirichlet-form-poincare",
-    "expected": 240.0,
+    "expected": 150.0,
     "kind": "core",
-    "label": "variance decay narrowing: Var(Ph) in the eigenbasis, starting value, steps",
+    "label": "variance decay narrowing 2: sanity check start value, squared factor",
     "paused_at": null,
     "paused_seconds": 0.0
   },

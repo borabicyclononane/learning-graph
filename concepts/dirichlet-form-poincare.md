@@ -97,3 +97,4 @@ Note (errata): lec21 p1 states $\mathrm{Var}_\mu(f)\le L/\gamma$ for transition-
 <!-- lg.py and Claude append short notes here about what went wrong in reviews. -->
 - 2026-12-24 (core, derivation): Derived the pair form unaided (sign and pi(x)^2 typos in the middle line), read it correctly as small change over likely transitions, chose the +-1 test function for the barbell himself
 - 2026-12-25 (core): h = 1 at stationarity, linked Var(h) to KL himself; skipped h_{t+1} = P h_t as routine without saying where reversibility enters; did not get the per-step factor for Var(Ph)
+- 2026-12-25 (core): Eigenbasis split right; per-step factor stated as 1 - lambda_2 (not lambda_2^2 on the variance); Var(h_0) computed for the indicator, not indicator/pi, so got pi(1-pi) instead of 1/pi - 1; read gamma as the decrement factor
