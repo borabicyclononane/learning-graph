@@ -996,14 +996,25 @@
       "result": "pass",
       "seconds": 1105.9,
       "ts": "2026-12-24T22:46:21.117185+00:00"
+    },
+    {
+      "concept": "dirichlet-form-poincare",
+      "expected": 300.0,
+      "facet": null,
+      "kind": "core",
+      "note": "h = 1 at stationarity, linked Var(h) to KL himself; skipped h_{t+1} = P h_t as routine without saying where reversibility enters; did not get the per-step factor for Var(Ph)",
+      "ratio": 289.96,
+      "result": "fail",
+      "seconds": 86989.2,
+      "ts": "2026-12-25T22:56:10.434901+00:00"
     }
   ],
   "pending": {
-    "asked_at": "2026-12-24T22:46:21.228834+00:00",
+    "asked_at": "2026-12-25T22:56:10.555322+00:00",
     "concept": "dirichlet-form-poincare",
-    "expected": 300.0,
+    "expected": 240.0,
     "kind": "core",
-    "label": "h_t = p_t/pi evolves by P; variance decay; mixing time",
+    "label": "variance decay narrowing: Var(Ph) in the eigenbasis, starting value, steps",
     "paused_at": null,
     "paused_seconds": 0.0
   },
