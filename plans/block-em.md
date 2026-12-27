@@ -21,4 +21,8 @@ Scope id: `block-em`. Target: level 5, whole paper including appendices. Propose
 
 ## Where it stopped
 
-Diagnostic done (5 questions). Teaching Part 1 (A.1).
+Diagnostic done (5 questions). Part 1 (A.1) did not land first time: asked for the motivation of SAEs, the contamination problem and superposition. Re-teaching from the 3-features-in-2D toy. Come back to: the sub-threshold check question (score -3 -> -0.5: penalty and gradient both zero).
+
+## Requests
+
+- 2026-12-27: his gap in experiment design is not knowing the field's standard building blocks. Name each standard experiment when it appears and keep a running toolkit.
