@@ -19,6 +19,13 @@ Scope id: `block-em`. Target: level 5, whole paper including appendices. Propose
 
 - 2026-12-27, superposition toy (2D, 3 concepts): needed the write/read/score setup spelled out, and two narrowing rounds (first put co-occurring concepts at 0 degrees). Then his: z1_hat = 1 + <d1,d2>, so 90 degrees, and opposite placement for exclusive concepts. Come back cold: which pairs may overlap and why (co-occurrence, not similarity of meaning); why sparsity makes collisions rare.
 
+- 2026-12-28, SAE objective and threshold blind spot: got it (penalty 0 although h moves). Unaided: measure pre-ReLU scores on tokens where both models are off; move base h to the sub-threshold value; diagnosed low power himself. Told: pair by prompt instead of z-test/ANOVA. Asked next: higher-power intervention + control (repair direction, joint set, random-direction control).
+
+## Toolkit (claim -> run -> outcomes decided in advance)
+
+- Measure: read activations, no change; correlational. Compare two models as paired differences per prompt.
+- Intervene: edit activations, watch behaviour; causal.
+
 ## Habits seen
 
 - 2026-12-27: concedes a causal claim before asking which model it was tested on. Says his empirical ML experiment design is inexperienced: for each experiment, practise "claim -> run -> what each outcome would mean".
