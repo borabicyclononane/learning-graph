@@ -15,6 +15,10 @@ Scope id: `block-em`. Target: level 5, whole paper including appendices. Propose
 
 1 foundations (A.1, B) . 2 finding latents (3.1, A.2-A.4) . 3 blocking loss (3.2, A.5) . 4 evidence (4, C-E) . 5 re-emergence (5, F) . 6 critique
 
+## Covered
+
+- 2026-12-27, superposition toy (2D, 3 concepts): needed the write/read/score setup spelled out, and two narrowing rounds (first put co-occurring concepts at 0 degrees). Then his: z1_hat = 1 + <d1,d2>, so 90 degrees, and opposite placement for exclusive concepts. Come back cold: which pairs may overlap and why (co-occurrence, not similarity of meaning); why sparsity makes collisions rare.
+
 ## Habits seen
 
 - 2026-12-27: concedes a causal claim before asking which model it was tested on. Says his empirical ML experiment design is inexperienced: for each experiment, practise "claim -> run -> what each outcome would mean".
